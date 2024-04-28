@@ -23,12 +23,19 @@ python
 curl
 wget
 unzip
+file
 ungoogled-chromium
+glibc
 glibc-locales
+binutils
+
 htop
+python-httplib2
+python-pyparsing
 
 clojure
 docker
+distrobox
 
 pkg-config
 
@@ -62,4 +69,9 @@ sudo ./linux-install.sh
 ### To install in a custom location
 
 sudo ./linux-install.sh --prefix /opt/infrastructure/clojure
+
+## Distrobox
+sudo sh -c 'echo \'{"default": [{"type":"insecureAcceptAnything"}]\' > /etc/containers/policy.json'
+sudo sh -c 'echo "{}" > /etc/containers/policy.json'
+distrobox create -n ubu-box -i quay.io/toolbx/ubuntu-toolbox:latest -Y
 
