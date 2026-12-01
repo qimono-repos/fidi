@@ -105,3 +105,13 @@ After wiring DNS, verify:
 ```bash
 curl -fsSL https://qimono.online/install | head -5   # should show the script
 ```
+
+## Local-first operational telemetry (Qimono27)
+
+- `sh scripts/fleet-health.sh`: macOS and Linux/Guix/Omarchy-compatible host snapshot (run from repository root).
+- `powershell -File scripts/fleet-health.ps1`: Windows 11 host snapshot.
+- `sh scripts/fleet-monitor.sh 300`: foreground Unix logger, Ctrl+C to stop. Default file: `$XDG_STATE_HOME/qimono/fleet-health.log` or `~/.local/state/qimono/fleet-health.log`. Rotate manually; do not commit logs. On Windows, use repeated manual snapshots until a scheduled logging policy is designed.
+
+No bootstrap integration, auto-upload, or privileged changes. Battery runtime depends on firmware and workload; absent sensors are not zero battery. ICMP and example.com HTTPS checks are separate signals, neither guarantees availability of MIT/GitHub/AI services. Network checks contact public endpoints. Test on each physical host, not merely a container. Scripts are initial untested-on-fleet implementations.
+
+December transition goals: one native Guix System citizen host plus removable rescue lobby; stage Omarchy replacement of Ubuntu only after backups, hardware/architecture compatibility checks and rollback validation. Existing Ubuntu bootstrap and lobby recovery instructions remain operational until replacement is tested. Offline clones, reference materials and notebooks are the outage fallback.
