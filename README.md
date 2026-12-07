@@ -60,3 +60,47 @@ This connects a concrete verification process with an interface designed for bot
 FIDI is part of the Qimono ecosystem.
 
 **Trust, made verifiable.**
+## Qimono quantum-ready badge
+
+FIDI is designed so other developers can win the **Qimono quantum-ready badge** with minimal effort.
+
+- Use the `with-pqc-verified-source` utility (or depend on the FIDI suite).
+- Provide a signature that `sequoia-sq verify` accepts.
+- The build hard-fails if verification fails.
+- The quantum-ready property becomes part of the package graph.
+
+See `Qimono-quantum-ready-badge.md` for the draft protocol.
+
+## Verification tool
+
+FIDI uses the full **Sequoia OpenPGP CLI** (`sequoia-sq`).
+
+- Hard-fail verification still works: a non-zero exit from `sq verify` aborts the build.
+- The richer CLI lets future MCP tools expose more commands (verify, inspect, sign, etc.).
+
+## MCP interface (planned)
+
+MCP (Model Context Protocol) lets language models call tools. FIDI will expose:
+
+- A high-level tool: `/fidi is this quantum ready?` → `⚛️ Yes. this is Quantum Ready : This tool uses sequoia-sq`
+- One tool per useful `sequoia-sq` subcommand so the CLI becomes agent-reachable.
+
+The script `scripts/check-quantum-ready.scm` is the first seed of that idea.
+
+## Guix channel
+
+This repository is a Guix channel. Recommended name when you add it:
+
+```scheme
+(channel
+  (name 'qimono-guix-channel)
+  (url "https://github.com/qimono-repos/fidi.git")
+  (branch "trunk"))
+```
+
+Modules live under `.guix/modules`.
+
+## Public key
+
+For simplicity the first version embeds the public key material.  
+A later update path can fetch a keyring from a well-known HTTPS URL on `www.qimono.online` (e.g. `https://www.qimono.online/fidi/keyring.pgp`).

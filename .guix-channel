@@ -1,0 +1,8 @@
+;; Guix channel metadata for FIDI
+;; Recommended channel name when users add it: qimono-guix-channel
+;; (the name is chosen by the user in their channels.scm; this file only
+;; tells Guix where the modules live).
+
+(channel
+  (version 0)
+  (directory ".guix/modules"))
