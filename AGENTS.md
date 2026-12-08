@@ -41,3 +41,12 @@ The check script is the first concrete seed of that idea.
 - Prefer the word **utility** over “helper”.
 - Clear comments explaining *why* a phase or procedure exists.
 - Prefer small, focused modules.
+
+## Kotlin MCP
+
+The MCP server lives in `mcp/` and uses the official Kotlin SDK (`io.modelcontextprotocol:kotlin-sdk-server`).
+
+Primary tool: `fidi_is_quantum_ready`.
+Additional seeds: `sq_verify`, `sq_inspect`, `sq_version`.
+
+Prefer extending these tools rather than creating a parallel implementation in another language.

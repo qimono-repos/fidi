@@ -104,3 +104,13 @@ Modules live under `.guix/modules`.
 
 For simplicity the first version embeds the public key material.  
 A later update path can fetch a keyring from a well-known HTTPS URL on `www.qimono.online` (e.g. `https://www.qimono.online/fidi/keyring.pgp`).
+
+## Kotlin MCP server
+
+FIDI includes a Kotlin MCP server (official SDK) under `mcp/`.
+
+It exposes tools so an LLM can ask “/fidi is this quantum ready?” and receive:
+
+> ⚛️ Yes. this is Quantum Ready : This tool uses sequoia-sq
+
+See `mcp/README.md` for how to run it (STDIO) and the list of tools.
