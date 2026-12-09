@@ -44,6 +44,7 @@ Runbook: [`../UBUNTU-26.10-UPGRADE.md`](../UBUNTU-26.10-UPGRADE.md) ·
 script: `scripts/upgrade-ubuntu-release.sh`.
 
 ### Pre-flight
+- [ ] `sudo bash scripts/upgrade-ubuntu-release.sh --policy` — confirms LTS-first choice; interim only as last resort
 - [ ] `sudo bash scripts/upgrade-ubuntu-release.sh --preflight` — reports OS, reboot gate, swap, SSH, target
 - [ ] `test -f /var/run/reboot-required` — must be **absent** before upgrading (reboot #1 if present)
 - [ ] `swapon --show` — swap present (script creates/persists `/swapfile` 4G if missing)

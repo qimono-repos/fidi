@@ -30,14 +30,22 @@ usage() {
 Reusable Ubuntu release upgrade for Qimono VPS hosts (quantum-ready fleet).
 Encodes the two-reboot model learned on vps-ubuntu (26.04 LTS -> 26.10).
 
+POLICY (always stay current, LTS-first):
+  1. Prefer the newest LTS that is quantum-ready.
+  2. Use a short-life (interim) release ONLY as a last resort, when quantum
+     readiness is needed and no quantum-ready LTS exists yet (the 26.10 case).
+  3. Then keep moving forward: plan the hop to the next LTS when it lands.
+
 Usage:
   sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --preflight
+  sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --policy
   sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --run [--interim] [--force]
   sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --verify
 
 Modes:
   --preflight  Read-only report: OS, quantum-ready floor, reboot gate, swap, disk,
                backups, SSH, upgrade target.
+  --policy     Print the LTS-first upgrade policy and a recommendation for this host.
   --run        Idempotent. If the host is already on the quantum-ready floor
                (>= 26.10) it prints "System already updated to Ubuntu 26.10 or
                later" and exits 0. Otherwise: backups + swap + SSH anti-lockout,
@@ -61,7 +69,7 @@ ALLOW_INTERIM=0
 FORCE=0
 for arg in "$@"; do
   case "$arg" in
-    --preflight|--run|--verify) MODE="$arg" ;;
+    --preflight|--run|--verify|--policy) MODE="$arg" ;;
     --interim) ALLOW_INTERIM=1 ;;
     --force)   FORCE=1 ;;
     -h|--help) usage; exit 0 ;;
@@ -87,6 +95,10 @@ current_version() { . /etc/os-release; printf '%s\n' "${VERSION_ID:-0}"; }
 ver_ge() { printf '%s\n%s\n' "$2" "$1" | sort -V -C >/dev/null 2>&1; }
 
 quantum_ready() { ver_ge "$(current_version)" "$QUANTUM_FLOOR"; }
+
+# Ubuntu LTS ships in April (xx.04); interim releases in October (xx.10).
+rel_type() { case "$1" in *.04) echo LTS ;; *.10) echo interim ;; *) echo unknown ;; esac; }
+is_lts() { [[ "$(rel_type "$(current_version)")" == LTS ]]; }
 
 detect_target() {
   local out
@@ -155,7 +167,8 @@ preflight() {
   say "== Upgrade target =="
   ensure_interim_prompt
   local target; target="$(detect_target)"
-  [[ -n "$target" ]] && info "offered: $target (do-release-upgrade)" || info "no new release currently offered"
+  [[ -n "$target" ]] && info "offered: $target (do-release-upgrade) [$(rel_type "$target")]" || info "no new release currently offered"
+  policy_hint "$(current_version)" "$target"
 
   say "== Provider console =="
   info "Keep VNC / serial / web console open. This operation can interrupt SSH."
@@ -282,8 +295,40 @@ verify() {
   fi
 }
 
+policy_hint() {
+  local cur="$1" offered="${2:-}" ctype otype
+  ctype="$(rel_type "$cur")"; otype=""
+  [[ -n "$offered" ]] && otype="$(rel_type "$offered")"
+  if quantum_ready; then
+    if [[ "$ctype" == interim ]]; then
+      info "recommendation: interim ($cur) is a short-life stepping stone — plan the hop to the next LTS (xx.04) when it lands."
+    else
+      info "recommendation: on a quantum-ready LTS ($cur) — stay current; prefer future LTS hops."
+    fi
+  elif [[ "${otype:-}" == LTS ]]; then
+    info "recommendation: upgrade to the offered LTS ($offered) — preferred path."
+  else
+    info "recommendation: no quantum-ready LTS offered — an interim release is the justified last resort (use --interim)."
+  fi
+}
+
+policy() {
+  say "== Upgrade policy (quantum-ready fleet) =="
+  info "1) Always stay current; prefer the newest LTS that is quantum-ready."
+  info "2) Use a short-life interim release ONLY as a last resort (quantum need + no ready LTS)."
+  info "3) Keep moving forward; plan the hop to the next LTS when it lands."
+  echo
+  say "== This host =="
+  info "current: $(current_version) [$(rel_type "$(current_version)")]"
+  if quantum_ready; then info "quantum-ready floor ($QUANTUM_FLOOR): YES"; else info "quantum-ready floor ($QUANTUM_FLOOR): NO"; fi
+  local t; t="$(detect_target)"
+  [[ -n "$t" ]] && info "offered: $t [$(rel_type "$t")]" || info "offered: none"
+  policy_hint "$(current_version)" "$t"
+}
+
 case "$MODE" in
   --preflight) preflight ;;
+  --policy)    policy ;;
   --run)       need_root; preflight >/dev/null; run_upgrade ;;
   --verify)    verify ;;
 esac

@@ -33,6 +33,20 @@ Winget selects the ARM64 or AMD64 package. See
 Other packs are one operating system, not a pair: `ubuntu-hp-pro`,
 `ubuntu-mini-pc`, `darwin`, `fedora`.
 
+## Fleet OS policy (quantum-ready)
+
+Always keep hosts **current**, but choose the target deliberately:
+
+1. **Prefer the newest LTS that is quantum-ready.** LTS is the default for always-on servers.
+2. **Use a short-life (interim) release only as a last resort** — when quantum readiness is
+   required and no quantum-ready LTS exists yet. (The VPS went `26.04 LTS -> 26.10` for exactly
+   this reason.)
+3. **Keep moving forward** — on an interim release, plan the hop to the next LTS (`xx.04`).
+
+When a user asks about upgrades, proactively recommend this path (and the reusable tooling):
+`vps-ubuntu/scripts/upgrade-ubuntu-release.sh` (`--policy` / `--preflight` / `--run` / `--verify`)
+and the runbook [`vps-ubuntu/UBUNTU-26.10-UPGRADE.md`](vps-ubuntu/UBUNTU-26.10-UPGRADE.md).
+
 ## Large archives
 
 `*.tar.gz`, `*.zip`, and `*.apk` are Git LFS, not ordinary Git blobs. Do not

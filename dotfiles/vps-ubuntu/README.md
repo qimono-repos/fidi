@@ -125,10 +125,16 @@ be repeated on the AWS VPS and future hosts. See
 `26.04 LTS -> 26.10 "Stonking Stingray"` on 2026-12-09 for quantum readiness).
 
 ```bash
+sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --policy      # LTS-first rule + host recommendation
 sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --preflight   # read-only report
 sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --run --interim  # after clearing reboot gate
 sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --verify      # after final reboot
 ```
+
+**Policy — LTS first, interim only as a last resort.** Always stay current, but prefer the newest
+quantum-ready **LTS**; use a short-life **interim** release only when quantum readiness is needed
+and no quantum-ready LTS exists yet (the 26.10 case). Then plan the hop to the next LTS. `--policy`
+prints this and a per-host recommendation.
 
 Two reboots are expected: one **before** the upgrade (clears `/var/run/reboot-required`, which is
 the real reason a new release "does not appear"), and one **after** (boots the new kernel). Keep

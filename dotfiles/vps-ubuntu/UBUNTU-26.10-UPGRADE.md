@@ -7,6 +7,23 @@ kernel `7.3.0-15-generic`, system Python **3.14.8**.
 > This folder — `vps-ubuntu/` — documents **this** VPS. The runbook below is written so the
 > same operation can be repeated on Qimono's **AWS VPS** and on **future** VPS hosts.
 
+## Upgrade policy — LTS first, interim only as a last resort
+
+This is the standing rule for the quantum-ready fleet. Always stay current, but choose the
+target deliberately:
+
+1. **Prefer the newest LTS that is quantum-ready.** LTS releases carry long support and are
+   the default for always-on servers.
+2. **Use a short-life interim release ONLY as a last resort** — when quantum readiness is
+   needed and no quantum-ready LTS exists yet. **26.10 is exactly that case:** no quantum-ready
+   LTS was available, so an interim release was the justified last resort.
+3. **Keep moving forward.** On an interim release, plan the hop to the next LTS (`xx.04`) when
+   it lands; interim releases have ~9 months of support and are stepping stones, not a home.
+
+The script encodes this: `--policy` prints the rule plus a recommendation for the current host,
+and `--preflight` prints the same recommendation inline. Ubuntu is LTS when `VERSION_ID` ends in
+`.04`, interim when it ends in `.10`.
+
 ## 1. Why this upgrade — the quantum jump
 
 The release upgrade was **required for quantum readiness**, not cosmetic. Ubuntu 26.10 ships a
