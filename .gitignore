@@ -1,0 +1,18 @@
+# Never commit secret key material or local signing experiments.
+# Only the public certificate belongs in keys/ (keys/README.md).
+*.key
+*.sec
+*.rev
+*-secret.pgp
+*.sig
+*.pq.sig
+keys/private/
+
+# Build and test leftovers
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.log
+*.go

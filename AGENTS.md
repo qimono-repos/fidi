@@ -1,52 +1,57 @@
 # AGENTS.md — working on FIDI
 
-This repository is the **quantum-ready libre suite** by Qimono (FIDI = Esperanto *fidi*, “to trust”).
+Rules for any AI agent or human contributor (Claude, ChatGPT, Gemini, Grok,
+local models, people). `CLAUDE.md` points here.
+
+This repository is the **quantum-ready libre suite** by Qimono (TM)
+(FIDI = Esperanto *fidi*, "to trust"). It is a monorepo on branch `trunk`:
+the Guix channel and FIDI's Guile runtime at the root, suite members in
+subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code).
 
 ## Core principles
 
-1. **Hard fail** — if the post-quantum signature does not verify, the build/activation must fail.
-2. **Declarative** — users should not need extra manual commands. Adding the package or service is enough.
-3. **Composable** — expose utilities (e.g. `with-pqc-verified-source`) so other developers can opt into the Qimono quantum-ready badge with minimal effort.
-4. **Full CLI** — use the full `sequoia-sq` OpenPGP CLI so future MCP tools can expose its richer command set.
-5. **Guix-first** — the primary delivery vehicle is a Guix channel. Other package managers are secondary.
+1. **Hard fail.** If the post-quantum signature does not verify, the build must fail.
+2. **Declarative.** Adding the package or channel is enough; no extra manual commands.
+3. **Composable.** Expose utilities (`pqc-verified-origin`) so other developers can join the Qimono (TM) quantum-ready badge with minimal effort.
+4. **Full CLI.** Use the full `sequoia-sq` CLI so MCP tools can expose its commands.
+5. **Guix-first.** The primary delivery vehicle is the Guix channel `qimono-guix-channel`.
+6. **Honest status.** "Quantum-ready" is always computed, never a constant string. Quantum-safe (signatures) and quantum-capable (runs quantum algorithms) are different claims and are never mixed up.
+7. **Build from signed releases.** Guix packages use signed release tarballs, not the channel tree, because channel authentication is classical only.
 
-## Current goal
+## Languages
 
-- Use `sequoia-sq` as the verification tool (still hard-fail).
-- Ship a working Guix channel skeleton with a custom build phase that calls `sq verify`.
-- Provide small Guile utilities users can call to re-verify later.
-- Prepare MCP-style tools that expose `sequoia-sq` commands and a high-level “is this quantum ready?” check.
+- FIDI's own code (channel, utilities, runtime, MCP server) is **Guile**.
+- Suite members may use other languages where the ecosystem requires it
+  (ARANGXU uses Python for NumPy and SciPy). The proposed Qimono (TM)
+  language rule is in `docs/proposals/language-rule.md` (not yet adopted).
+- Do not reintroduce a JVM/Gradle build: Guix cannot build modern Kotlin from source.
 
 ## Key files
 
-- `.guix-channel` — channel metadata
-- `.guix/modules/fidi/packages/suite.scm` — main package with verification phase
-- `.guix/modules/fidi/packages/utilities.scm` — composable utilities
-- `scripts/check-quantum-ready.scm` — simple status script (future MCP tool seed)
-- `Qimono-quantum-ready-badge.md` — badge protocol notes
-- `README.md` — user-facing docs
-
-## MCP note (for agents and humans)
-
-MCP (Model Context Protocol) lets an LLM call tools. In FIDI we plan one tool per useful `sequoia-sq` subcommand plus a high-level tool:
-
-- Tool: `fidi_is_quantum_ready` → answers “⚛️ Yes. this is Quantum Ready : This tool uses sequoia-sq”
-- Other tools will wrap `sq verify`, `sq sign`, `sq inspect`, etc.
-
-The check script is the first concrete seed of that idea.
+- `.guix-channel`, `.guix/modules/fidi/packages/*.scm`: channel, packages, `pqc-verified-origin`, pinned certificate
+- `guile/fidi/check.scm`: computed suite status; `guile/fidi/mcp.scm`: MCP server
+- `bin/fidi`: `fidi check [--json]`, `fidi mcp`, `fidi version`
+- `Qimono-quantum-ready-badge.md`: badge level 1 criteria
+- `docs/plan.md`: agreed decisions and phases; `docs/proposals/`: ideas not adopted yet
+- `docs/key-policy.md`, `docs/release.md`, `docs/licensing.md`
 
 ## Style
 
-- Scheme / Guile for Guix code.
-- Prefer the word **utility** over “helper”.
-- Clear comments explaining *why* a phase or procedure exists.
-- Prefer small, focused modules.
+- Scheme / Guile for Guix and FIDI code. Prefer the word **utility** over "helper".
+- Comments explain *why* a phase or procedure exists.
+- Small, focused modules. Standard output of `fidi mcp` is protocol data only; logs go to stderr.
+- Write "Qimono (TM)" in prose. Do not name people other than Albert Gruning; use roles or `[NAME]`.
+- No em dashes or double dashes in new prose (existing branding text by Albert stays as he wrote it).
+- Dates and times in Paramaribo time (UTC-3).
 
-## Kotlin MCP
+## Security
 
-The MCP server lives in `mcp/` and uses the official Kotlin SDK (`io.modelcontextprotocol:kotlin-sdk-server`).
+- Never commit secret keys, revocation certificates, `*.key`, or local `*.sig` experiments. Only the public certificate goes in `keys/`.
+- The release secret key never touches a networked machine (docs/key-policy.md).
 
-Primary tool: `fidi_is_quantum_ready`.
-Additional seeds: `sq_verify`, `sq_inspect`, `sq_version`.
+## Commits and verification
 
-Prefer extending these tools rather than creating a parallel implementation in another language.
+- Agent commits use the author `Claude_at_Qimono <claude@qimono.vip>` unless the human committing says otherwise.
+- Tests: `guile -L guile tests/test-mcp.scm` and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
+- Report exactly what ran. Say plainly what could not be verified (for example Guix package definitions when no `guix` is available).
+- Finish substantial work with a HANDOFF block (Task, Completed, Files changed, Commands run and results, Decisions, Open questions, Next step).

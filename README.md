@@ -1,11 +1,16 @@
 ![FIDI Logo](fidi-logo.png)
 # FIDI — A quantum-ready software suite by Qimono
 
-**A Guix package suite with Sequoia-backed signature validation and an MCP interface.**
+**A Guix package suite with Sequoia-backed post-quantum signature validation and an MCP interface.**
 
-FIDI brings together a suite of Guix packages whose software signatures can be validated through Sequoia. Its validation process checks the packages included in the suite and succeeds only when every included package has a valid Sequoia signature.
+FIDI brings together a suite of Guix packages whose software signatures can be validated through Sequoia. Its validation process checks the packages included in the suite and succeeds only when every included package has a valid post-quantum signature from the pinned Qimono (TM) release key.
 
 FIDI also exposes this capability through an MCP server, allowing users and AI agents to ask whether the package suite is quantum-ready, trigger the validation, and receive the result in natural language.
+
+> **Status (2026-12-09, Paramaribo UTC-3): badge level 0, honestly.**
+> The verification machinery is real, but the Qimono (TM) release key has not
+> been generated yet and no release has been signed, so `fidi check` answers
+> "Not yet" with the reasons. See [docs/plan.md](docs/plan.md).
 
 ## About the name
 
@@ -21,71 +26,69 @@ FIDI names an action rather than an abstract concept. Trust is something the sui
 
 ## The FIDI claim
 
-Unlike names that describe a particular algorithm or implementation, FIDI describes the claim behind the suite:
-
 **Software whose origin and integrity are validated for quantum-readiness, and whose status can be checked at any time.**
 
-FIDI makes that claim operational. Its validation script checks the Sequoia signatures of the packages included in the suite. Validation succeeds only when every included package passes the signature requirement.
+"Quantum-ready" in FIDI means **quantum-safe**: each release is signed with an
+ML-DSA-65+Ed25519 key (OpenPGP, RFC 9980), a signature a future quantum
+computer cannot forge, and Guix refuses to build the package unless that
+signature verifies. The exact criteria are in
+[Qimono-quantum-ready-badge.md](Qimono-quantum-ready-badge.md).
 
-The same check is available through FIDI's Model Context Protocol (MCP) interface. Users and AI agents can ask whether the package suite is quantum-ready; FIDI performs the validation and communicates the result in natural language.
+## The suite
+
+| Member | What it is | Language | Guix package |
+|---|---|---|---|
+| FIDI | trust layer: verifier, suite check, MCP server, Guix utilities | Guile | `fidi` |
+| [ARANGXU](arangxu/README.md) | lowest-energy arrangements: H2 ground state with exact diagonalization and VQE (fleet routing with QAOA next) | Python (NumPy, SciPy) | `python-arangxu` |
+
+`fidi-suite` installs every member and builds only when every member verifies.
+
+ARANGXU is also **quantum-capable** (it runs quantum algorithms on a simulator).
+That is a different property from quantum-safe; see
+[docs/proposals/label-quantum-capable.md](docs/proposals/label-quantum-capable.md).
+
+## Repository layout (monorepo, branch `trunk`)
+
+```
+.guix-channel, .guix/modules/fidi/packages/   the Guix channel (Guile)
+guile/fidi/                                   FIDI runtime: suite check, MCP server
+bin/fidi                                      command line: fidi check | fidi mcp
+arangxu/                                      ARANGXU, a suite member (Python)
+keys/                                         public release certificate (no secrets, ever)
+docs/                                         plan, key policy, release, licensing, proposals
+tests/                                        Guile tests
+```
 
 ## Sequoia-backed validation
 
-FIDI uses Sequoia's OpenPGP signature-verification tooling as the foundation of its package validation workflow.
+FIDI uses Sequoia's OpenPGP tooling (`sequoia-sq`) as the foundation of its validation workflow.
 
-The validation process applies a clear rule across the suite: every included package must have a valid Sequoia signature. The suite's validation succeeds only when that requirement is met.
-
-This makes signature verification part of the package ecosystem rather than a separate manual task.
+- `pqc-verified-origin` (in `(fidi packages utilities)`) wraps a release tarball and its detached signature in a derivation that runs `sq verify` against the pinned certificate. Hard fail: if verification fails, nothing builds.
+- Packages build from **signed release tarballs**, not from the channel's working tree, because Guix authenticates channel commits with classical signatures only.
+- Post-quantum verification needs Sequoia's OpenSSL backend (OpenSSL 3.5 or later). Guix's own `sequoia-sq` uses Nettle, so FIDI ships a `sequoia-sq-pqc` variant (phase P1, [spec](docs/proposals/sequoia-sq-pqc-package.md)).
 
 FIDI is an independent Qimono project that uses Sequoia tooling.
 
-## Guix and a declarative package suite
+## The FIDI MCP (Guile)
 
-FIDI is built around a suite of Guix packages.
+`fidi mcp` is a Model Context Protocol server written in Guile directly against
+the protocol (JSON-RPC 2.0 over stdio, revision 2025-11-25 lifecycle). Tools:
 
-Guix provides the declarative package-management foundation, while FIDI adds a shared validation workflow and an MCP interface for querying the suite's quantum-readiness status.
+| Tool | Does |
+|---|---|
+| `fidi_is_quantum_ready` | computes the badge status of the whole suite, with reasons |
+| `sq_version`, `sq_inspect`, `sq_verify` | the Sequoia CLI, made agent-reachable (`sq_verify` is hard fail) |
+| `arangxu_chem_h2`, `arangxu_chem_scan` | ARANGXU chemistry results as JSON |
 
-The result is a package suite that can be inspected and checked consistently, whether the validation is initiated directly or requested through an AI assistant.
+Example MCP client entry:
 
-## The FIDI MCP
+```json
+{ "command": "fidi", "args": ["mcp"] }
+```
 
-FIDI exposes its validation capability through the Model Context Protocol (MCP).
-
-An MCP-compatible assistant can ask FIDI about the suite's quantum-readiness status. FIDI runs the package validation and returns the result in natural language.
-
-This connects a concrete verification process with an interface designed for both people and AI agents.
-
-## FIDI — by Qimono
-
-FIDI is part of the Qimono ecosystem.
-
-**Trust, made verifiable.**
-## Qimono quantum-ready badge
-
-FIDI is designed so other developers can win the **Qimono quantum-ready badge** with minimal effort.
-
-- Use the `with-pqc-verified-source` utility (or depend on the FIDI suite).
-- Provide a signature that `sequoia-sq verify` accepts.
-- The build hard-fails if verification fails.
-- The quantum-ready property becomes part of the package graph.
-
-See `Qimono-quantum-ready-badge.md` for the draft protocol.
-
-## Verification tool
-
-FIDI uses the full **Sequoia OpenPGP CLI** (`sequoia-sq`).
-
-- Hard-fail verification still works: a non-zero exit from `sq verify` aborts the build.
-- The richer CLI lets future MCP tools expose more commands (verify, inspect, sign, etc.).
-
-## MCP interface (planned)
-
-MCP (Model Context Protocol) lets language models call tools. FIDI will expose:
-
-- A high-level tool: `/fidi is this quantum ready?` → `⚛️ Yes. this is Quantum Ready : This tool uses sequoia-sq`
-- One tool per useful `sequoia-sq` subcommand so the CLI becomes agent-reachable.
-
-The script `scripts/check-quantum-ready.scm` is the first seed of that idea.
+From a checkout: `bin/fidi mcp` (needs `guile` and `guile-json`; set
+`FIDI_ARANGXU="python3 -m arangxu"` and `PYTHONPATH=arangxu/src` to run ARANGXU
+from source).
 
 ## Guix channel
 
@@ -98,19 +101,32 @@ This repository is a Guix channel. Recommended name when you add it:
   (branch "trunk"))
 ```
 
-Modules live under `.guix/modules`.
+A channel introduction (first signed commit and key fingerprint) will be
+published with the first release, after the key ceremony.
 
 ## Public key
 
-For simplicity the first version embeds the public key material.  
-A later update path can fetch a keyring from a well-known HTTPS URL on `www.qimono.online` (e.g. `https://www.qimono.online/fidi/keyring.pgp`).
+The release certificate is embedded in the channel
+(`(fidi packages keyring)`) and published at
+`https://www.qimono.online/fidi/keyring.pgp`. Its fingerprint is listed on
+www.qimono.online and in this README, two independent places. The secret key
+lives offline on an encrypted SD card and is only used inside the Guix lobby
+([docs/key-policy.md](docs/key-policy.md)).
 
-## Kotlin MCP server
+## Qimono quantum-ready badge
 
-FIDI includes a Kotlin MCP server (official SDK) under `mcp/`.
+FIDI is designed so other developers can win the **Qimono quantum-ready badge**
+with minimal effort: wrap your source with `pqc-verified-origin`, sign your
+release with a post-quantum key that `sq verify` accepts, and the quantum-ready
+property becomes part of the package graph.
 
-It exposes tools so an LLM can ask “/fidi is this quantum ready?” and receive:
+## Licence
 
-> ⚛️ Yes. this is Quantum Ready : This tool uses sequoia-sq
+AGPL-3.0-or-later for the whole repository ([LICENSE](LICENSE),
+[docs/licensing.md](docs/licensing.md)).
 
-See `mcp/README.md` for how to run it (STDIO) and the list of tools.
+## FIDI — by Qimono
+
+FIDI is part of the Qimono ecosystem.
+
+**Trust, made verifiable.**

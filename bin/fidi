@@ -1,0 +1,11 @@
+#!/bin/sh
+# FIDI command line by Qimono (TM). SPDX-License-Identifier: AGPL-3.0-or-later
+#   fidi check [--json]   compute the suite's quantum-ready status
+#   fidi mcp              MCP server over stdio
+#   fidi version
+# FIDI_ROOT defaults to the directory above this script (repository checkout
+# or installed share directory).
+here=$(cd "$(dirname "$0")" && pwd)
+: "${FIDI_ROOT:=$(cd "$here/.." && pwd)}"
+export FIDI_ROOT
+exec guile -L "$FIDI_ROOT/guile" --no-auto-compile -e main -s "$here/fidi.scm" "$@"

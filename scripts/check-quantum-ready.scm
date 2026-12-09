@@ -1,14 +1,13 @@
-#!/usr/bin/env guile
+#!/usr/bin/env -S guile --no-auto-compile -L guile -s
 !#
-
-;;; Minimal check script — seed of a future MCP tool.
-;;; Usage: guile scripts/check-quantum-ready.scm
+;;; FIDI: a quantum-ready software suite by Qimono (TM)
+;;; SPDX-License-Identifier: AGPL-3.0-or-later
 ;;;
-;;; Intended MCP mapping:
-;;;   User/LLM: "/fidi is this quantum ready?"
-;;;   Tool:     fidi_is_quantum_ready
-;;;   Reply:    the string below
+;;; Print the computed quantum-ready status of the suite (same answer as the
+;;; MCP tool fidi_is_quantum_ready and `fidi check`).
+;;; Usage, from the repository root: guile -L guile scripts/check-quantum-ready.scm
 
-(use-modules (fidi packages utilities))
-
-(format #t "~a~%" (quantum-ready-status))
+(use-modules (fidi check))
+(let ((result (check-suite)))
+  (display (check-result->text result))
+  (exit (if (assq-ref result 'ready) 0 1)))
