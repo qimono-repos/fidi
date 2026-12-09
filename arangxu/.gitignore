@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+reports/
+
+# Private signing material and local signatures never go into git.
+# Public certificates may be committed under keys/public/.
+keys/private/
+*.sec
+*.key
+*-secret.pgp
+*.pem
+!keys/public/*.pem
+*.sig
+*.pq.sig
+*.sha256
+*.sig.json

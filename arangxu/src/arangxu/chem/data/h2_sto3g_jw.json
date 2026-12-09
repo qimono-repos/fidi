@@ -1,0 +1,3980 @@
+{
+ "schema": "arangxu.hamiltonian-set/1",
+ "molecule": "H2",
+ "basis": "sto-3g",
+ "mapping": "jordan-wigner",
+ "spin_orbital_order": "interleaved-alpha-beta",
+ "n_qubits": 4,
+ "n_electrons": 2,
+ "hf_bitstring": "0011",
+ "doubly_excited_bitstring": "1100",
+ "entries": [
+  {
+   "bond_length_angstrom": 0.3,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.3
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 1.7639240364000002,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 1.3007238601106885
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04020462980098236
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04020462980098236
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04020462980098236
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04020462980098236
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.2586915430145133
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1880046389941309
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.14527088795921816
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.18547551776020055
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.25869154301451336
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.18547551776020055
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.14527088795921816
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.5499573668944482
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.19623437361621332
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.5499573668944482
+    }
+   ],
+   "hf_energy_hartree": -0.5938277585357272,
+   "fci_energy_hartree": -0.6018037107656871
+  },
+  {
+   "bond_length_angstrom": 0.35,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.35
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 1.5119348883428574,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 0.98693526622362
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.040643306191070955
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.040643306191070955
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.040643306191070955
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.040643306191070955
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.24679198273477512
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.18619133805033367
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.1428310793388748
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.18347438552994574
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.24679198273477515
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.18347438552994574
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.1428310793388748
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.5006238398258498
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1938610685134119
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.5006238398258498
+    }
+   ],
+   "hf_energy_hartree": -0.7804549020715259,
+   "fci_energy_hartree": -0.7892693924044136
+  },
+  {
+   "bond_length_angstrom": 0.4,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.4
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 1.3229430273,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 0.7407725017525896
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.041128856005641416
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.041128856005641416
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.041128856005641416
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.041128856005641416
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.23528824323720401
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.18421983822358828
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.14020450306151966
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.18133335906716108
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.23528824323720413
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.18133335906716108
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.14020450306151966
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.4535311863272884
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1913608492466294
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.45353118632728834
+    }
+   ],
+   "hf_energy_hartree": -0.9043613941635389,
+   "fci_energy_hartree": -0.9141497046270839
+  },
+  {
+   "bond_length_angstrom": 0.45,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.45
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 1.1759493576,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 0.5424334795681047
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04165535028116723
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04165535028116723
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04165535028116723
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04165535028116723
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.2243240187828897
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.18212216148583413
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.13744312738137585
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1790984776625431
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.22432401878288968
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1790984776625431
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.13744312738137585
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.4095657639761135
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.18879399684467082
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.4095657639761135
+    }
+   ],
+   "hf_energy_hartree": -0.9875131377072344,
+   "fci_energy_hartree": -0.9984155960160179
+  },
+  {
+   "bond_length_angstrom": 0.5,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.5
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 1.05835442184,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 0.37983135178095345
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04221755692243381
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04221755692243381
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04221755692243381
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04221755692243381
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.21393531024521306
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.17992650976405958
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.13459240346368834
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.17680996038612215
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.21393531024521295
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.17680996038612215
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.13459240346368834
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.36914431524376556
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1862098425924711
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.36914431524376556
+    }
+   ],
+   "hf_energy_hartree": -1.042996274540095,
+   "fci_energy_hartree": -1.0551597944706248
+  },
+  {
+   "bond_length_angstrom": 0.55,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.55
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.962140383490909,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 0.2450065090650123
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.042811129341238215
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.042811129341238215
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.042811129341238215
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.042811129341238215
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.20410662085502457
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.17765708418632653
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.13169001486041437
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.17450114420165258
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.20410662085502446
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.17450114420165258
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.13169001486041437
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.3323821637338462
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.18364555787307957
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.3323821637338462
+    }
+   ],
+   "hf_energy_hartree": -1.0790507361774564,
+   "fci_energy_hartree": -1.0926299067451062
+  },
+  {
+   "bond_length_angstrom": 0.6,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.6
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.8819620182000001,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 0.13236616802789536
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04343266093641467
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04343266093641467
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04343266093641467
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04343266093641467
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.19480867735025123
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1753344322876267
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.12876561341512974
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.17219827435154442
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.19480867735025126
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.17219827435154442
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.12876561341512974
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.2992051092361138
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.18112650612285497
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.2992051092361138
+    }
+   ],
+   "hf_energy_hartree": -1.1011282422677013,
+   "fci_energy_hartree": -1.11628600686954
+  },
+  {
+   "bond_length_angstrom": 0.65,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.65
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.8141187860307693,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": 0.037751103946455096
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04407961290255175
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04407961290255175
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04407961290255175
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04407961290255175
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.18601648886230598
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.172976101307451
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.12584136558006323
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.169920978482615
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.18601648886230596
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.169920978482615
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.12584136558006323
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.2694169314163195
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.17866777775953382
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.26941693141631956
+    }
+   ],
+   "hf_energy_hartree": -1.1129965456691677,
+   "fci_energy_hartree": -1.129904784322913
+  },
+  {
+   "bond_length_angstrom": 0.7,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.7
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.7559674441714287,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.042078976477821786
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.044750144015351614
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.044750144015351614
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.044750144015351614
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.044750144015351614
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.1777128746513994
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1705973832880104
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.122933050561838
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.16768319457718964
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.17771287465139934
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.16768319457718964
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.122933050561838
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.24274280513140495
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.17627640804319608
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.24274280513140495
+    }
+   ],
+   "hf_energy_hartree": -1.117349034990279,
+   "fci_energy_hartree": -1.1361894540659225
+  },
+  {
+   "bond_length_angstrom": 0.735,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.735
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.7199689944489797,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.09057898608834769
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04523279994605784
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04523279994605784
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04523279994605784
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04523279994605784
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.1721839326191555
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.16892753870087907
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.12091263261776627
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1661454325638241
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.17218393261915552
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1661454325638241
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.12091263261776627
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.22575349222402397
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.17464343068300453
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.22575349222402402
+    }
+   ],
+   "hf_energy_hartree": -1.1169989967540035,
+   "fci_energy_hartree": -1.1373060357534
+  },
+  {
+   "bond_length_angstrom": 0.75,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.75
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.70556961456,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.10973055606700655
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04544288414432618
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04544288414432618
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04544288414432618
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04544288414432618
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.1698845202794037
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.16821198673715718
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.12005143072546026
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.16549431486978644
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.1698845202794037
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.16549431486978644
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.12005143072546026
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.21886306781219633
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1739537877649413
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.21886306781219633
+    }
+   ],
+   "hf_energy_hartree": -1.1161514489386022,
+   "fci_energy_hartree": -1.1371170673457316
+  },
+  {
+   "bond_length_angstrom": 0.8,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.8
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.66147151365,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.16733398905695257
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.0461566958890153
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.0461566958890153
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.0461566958890153
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.0461566958890153
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.16251648748871633
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1658325372159039
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.1172036472019584
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.16336034309097372
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.16251648748871628
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.16336034309097372
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.1172036472019584
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.19744293699755797
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1716978839228672
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.19744293699755797
+    }
+   ],
+   "hf_energy_hartree": -1.1108503974765949,
+   "fci_energy_hartree": -1.134147666677094
+  },
+  {
+   "bond_length_angstrom": 0.85,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.85
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.6225614246117648,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.21663471132531592
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04689046197969497
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04689046197969497
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04689046197969497
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04689046197969497
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.15558861175218713
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.16347087453497847
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.1143944604511039
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.16128492243079884
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.1555886117521871
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.16128492243079884
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.1143944604511039
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.1781578832274674
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.16950503858885735
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.1781578832274674
+    }
+   ],
+   "hf_energy_hartree": -1.1025105539245945,
+   "fci_energy_hartree": -1.1283618784581113
+  },
+  {
+   "bond_length_angstrom": 0.9,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.9
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.5879746788,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.2590541222133727
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.0476429234398162
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.0476429234398162
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.0476429234398162
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.0476429234398162
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.1490747884473152
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1611381637816487
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.11162723403394141
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1592701574737576
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.14907478844731517
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1592701574737576
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.11162723403394141
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.16071249108067276
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.16737125948304077
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.16071249108067276
+    }
+   ],
+   "hf_energy_hartree": -1.091914041020057,
+   "fci_energy_hartree": -1.1205602812999882
+  },
+  {
+   "bond_length_angstrom": 0.95,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.95
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.5570286430736843,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.2957391564902464
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04841257924631099
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04841257924631099
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04841257924631099
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04841257924631099
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.1429445515098967
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1588448661169383
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.10890463103240325
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.15731721027871423
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.1429445515098968
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.15731721027871423
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.10890463103240325
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.1448514384286755
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.16529302466231524
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.14485143842867557
+    }
+   ],
+   "hf_energy_hartree": -1.0796369282103724,
+   "fci_energy_hartree": -1.1113394177361497
+  },
+  {
+   "bond_length_angstrom": 1.0,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.52917721092,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.3276081896748092
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.04919764587136753
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.04919764587136753
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.04919764587136753
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.04919764587136753
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.13716572937099503
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1566006248823794
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.10622904490856074
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.15542669077992827
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.13716572937099508
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.15542669077992827
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.10622904490856074
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.13036292057109083
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.16326768673564335
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.13036292057109083
+    }
+   ],
+   "hf_energy_hartree": -1.0661086493179366,
+   "fci_energy_hartree": -1.1011503302326187
+  },
+  {
+   "bond_length_angstrom": 1.05,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.05
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.5039782961142857,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.3553944797244105
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.049996066633991657
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.049996066633991657
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.049996066633991657
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.049996066633991657
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.13170706302781238
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1544141184425433
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.10360281663923838
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.15359888327323004
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.1317070630278124
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.15359888327323004
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.10360281663923838
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.11707622672736971
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.16129358497033092
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.11707622672736977
+    }
+   ],
+   "hf_energy_hartree": -1.051656755646838,
+   "fci_energy_hartree": -1.0903421765127623
+  },
+  {
+   "bond_length_angstrom": 1.1,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.1
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.4810701917454545,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.3796856952521555
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.05080555665516239
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.05080555665516239
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.05080555665516239
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.05080555665516239
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.1265401094889287
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.15229291963430913
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.10102830027478377
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.15183385692994616
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.12654010948892863
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.15183385692994616
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.10102830027478377
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.10485576765626253
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1593699692885088
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.10485576765626259
+    }
+   ],
+   "hf_energy_hartree": -1.0365388750291795,
+   "fci_energy_hartree": -1.0791929449690745
+  },
+  {
+   "bond_length_angstrom": 1.15,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.15
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.46015409645217403,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.40095779970646195
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.05162366870603875
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.05162366870603875
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.05162366870603875
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.05162366870603875
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.12164022048855339
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.15024338793068023
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.09850783540671242
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.15013150411275117
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.1216402204885534
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.15013150411275117
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.09850783540671242
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.0935937166543741
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.15749682152066963
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.09359371665437409
+    }
+   ],
+   "hf_energy_hartree": -1.0209641435798942,
+   "fci_energy_hartree": -1.0679296589128588
+  },
+  {
+   "bond_length_angstrom": 1.2,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.2
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.44098100910000004,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.4196023680504881
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.052447867155611345
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.052447867155611345
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.052447867155611345
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.052447867155611345
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.11698671435313035
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.14827060785303872
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.09604367370419037
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1484915408598017
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.11698671435313032
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1484915408598017
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.09604367370419037
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.08320286241642832
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.15567463629606135
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.08320286241642832
+    }
+   ],
+   "hf_energy_hartree": -1.005106706568489,
+   "fci_energy_hartree": -1.0567407463052572
+  },
+  {
+   "bond_length_angstrom": 1.25,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.25
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.42334176873600005,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.43594741538039655
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.053275600328537724
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.053275600328537724
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.053275600328537724
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.053275600328537724
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.11256250957859604
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.14637837738223203
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.0936378928997946
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.14691349322833233
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.11256250957859604
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.14691349322833233
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.0936378928997946
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.07361059362136166
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.15390420256344192
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.07361059362136166
+    }
+   ],
+   "hf_energy_hartree": -0.9891138140908916,
+   "fci_energy_hartree": -1.0457831445498016
+  },
+  {
+   "bond_length_angstrom": 1.3,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.3
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.40705939301538463,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.4502725579035203
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.0541043649059368
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.0541043649059368
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.0541043649059368
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.0541043649059368
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.10835349970300565
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1445692434209869
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.09129231879464908
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1453966837005859
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.10835349970300566
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1453966837005859
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.09129231879464908
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.06475435325883672
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.15218640961911015
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.06475435325883669
+    }
+   ],
+   "hf_energy_hartree": -0.9731106157775778,
+   "fci_energy_hartree": -1.0351862664342542
+  },
+  {
+   "bond_length_angstrom": 1.35,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.35
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.39198311919999995,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.4628196806898969
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.054931758933984706
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.054931758933984706
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.054931758933984706
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.054931758933984706
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.10434788320799677
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.14284457732764588
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.0890084657133505
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1439402246473352
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.10434788320799676
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1439402246473352
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.0890084657133505
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.0565785068817644
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.15052208918841475
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.0565785068817644
+    }
+   ],
+   "hf_energy_hartree": -0.95720317507473,
+   "fci_energy_hartree": -1.0250543624687882
+  },
+  {
+   "bond_length_angstrom": 1.4,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.4
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.37798372208571435,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.47380031596093647
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.055755522268678685
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.055755522268678685
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.055755522268678685
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.055755522268678685
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.10053557435398473
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.14120468151365037
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.08678749878785735
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.14254302105653605
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.10053557435398473
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.14254302105653605
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.08678749878785735
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.04903236441486018
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.14891189696596427
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.04903236441486018
+    }
+   ],
+   "hf_energy_hartree": -0.9414806547077981,
+   "fci_energy_hartree": -1.015468249288245
+  },
+  {
+   "bond_length_angstrom": 1.45,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.45
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.3649498006344828,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.4834007681909399
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.05657356483590335
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.05657356483590335
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.05657356483590335
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.05657356483590335
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.09690774496047529
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1396489174570883
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.0846302171483899
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.14120378198429323
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.09690774496047533
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.14120378198429323
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.0846302171483899
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.0420690344520374
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1473562320860926
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.042069034452037427
+    }
+   ],
+   "hf_energy_hartree": -0.9260171757381511,
+   "fci_energy_hartree": -1.0064869318291216
+  },
+  {
+   "bond_length_angstrom": 1.5,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.5
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.35278480728,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.4917857773035376
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.057383984014925456
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.057383984014925456
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.057383984014925456
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.057383984014925456
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.09345649667701604
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.13817584576560327
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.08253705488832755
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.139921038903253
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.09345649667701604
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.139921038903253
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.08253705488832755
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.03564481621009492
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.14585519030093097
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.03564481621009491
+    }
+   ],
+   "hf_energy_hartree": -0.9108735545943865,
+   "fci_energy_hartree": -0.9981493534714101
+  },
+  {
+   "bond_length_angstrom": 1.55,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.55
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.3414046522064516,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.4991012695664726
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.058185072904416164
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.058185072904416164
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.058185072904416164
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.058185072904416164
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.09017463800761978
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.13678336980838446
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.08050809586040616
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13869316876482235
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.09017463800761968
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13869316876482235
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.08050809586040616
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.029718899355746772
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.14440854541033699
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.02971889935574675
+    }
+   ],
+   "hf_energy_hartree": -0.896098958324941,
+   "fci_energy_hartree": -0.9904763409366262
+  },
+  {
+   "bond_length_angstrom": 1.6,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.6
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.330735756825,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5054765479794221
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.05897532134962703
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.05897532134962703
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.05897532134962703
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.05897532134962703
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.08705553358137146
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.13546887571547922
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.07854309838088279
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13751841973050982
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.08705553358137152
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13751841973050982
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.07854309838088279
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.024253213726949926
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.1430157531573147
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.02425321372694994
+    }
+   ],
+   "hf_energy_hartree": -0.8817324499460564,
+   "fci_energy_hartree": -0.9834727290331731
+  },
+  {
+   "bond_length_angstrom": 1.65,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.65
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.3207134611636364,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5110261311271694
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.05975341152085312
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.05975341152085312
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.05975341152085312
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.05975341152085312
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.08409299705506024
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.13422936305373515
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.07664152635765004
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13639493787850315
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.08409299705506032
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13639493787850315
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.07664152635765004
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.01921233267443992
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.14167597200352366
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.01921233267443992
+    }
+   ],
+   "hf_energy_hartree": -0.8678043840012173,
+   "fci_energy_hartree": -0.9771296161660867
+  },
+  {
+   "bond_length_angstrom": 1.7,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.7
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.3112807123058824,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5158513562713064
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06051820962977732
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06051820962977732
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06051820962977732
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06051820962977732
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.0812812072674585
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.13306156209547268
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.07480258395852887
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13532079358830618
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.08128120726745848
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13532079358830618
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.07480258395852887
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.014563379422210226
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.14038809569754956
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.01456337942221024
+    }
+   ],
+   "hf_energy_hartree": -0.854337626951292,
+   "fci_energy_hartree": -0.9714266884583406
+  },
+  {
+   "bond_length_angstrom": 1.75,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.75
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.3023869776685715,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5200418070610199
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.061268755115719706
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.061268755115719706
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.061268755115719706
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.061268755115719706
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.07861463580930578
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.13196203517481567
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.07302525155284363
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13429400666856334
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.07861463580930576
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13429400666856334
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.07302525155284363
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.01027591585308485
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13915079319952034
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.010275915853084863
+    }
+   ],
+   "hf_energy_hartree": -0.841348598454279,
+   "fci_energy_hartree": -0.9663345447803093
+  },
+  {
+   "bond_length_angstrom": 1.8,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.8
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.2939873394,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5236765964271144
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06200424836988479
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06200424836988479
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06200424836988479
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06200424836988479
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.07608798101621014
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.13092726106989191
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.07130832122282468
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13331256959270948
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.07608798101621007
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13331256959270948
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.07130832122282468
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.006321810572774228
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13796255223928247
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.006321810572774228
+    }
+   ],
+   "hf_energy_hartree": -0.8288481479269775,
+   "fci_energy_hartree": -0.9618169527925805
+  },
+  {
+   "bond_length_angstrom": 1.85,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.85
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.2860417356324324,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5268255210190349
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06272403781693457
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06272403781693457
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06272403781693457
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06272403781693457
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.0736961079018967
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12995370257395297
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.06965043062599749
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13237446844293205
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.07369610790189669
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13237446844293205
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.06965043062599749
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": -0.002675091684754466
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13682172350537036
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": -0.0026750916847544243
+    }
+   ],
+   "hf_energy_hartree": -0.8168422922508728,
+   "fci_energy_hartree": -0.9578329678685787
+  },
+  {
+   "bond_length_angstrom": 1.9,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.9
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.27851432153684214,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5295500979123509
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06342760695315354
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06342760695315354
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06342760695315354
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06342760695315354
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.07143399587157707
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1290378583727449
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.06805009439139964
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.13147770134455317
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.07143399587157703
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.13147770134455317
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.06805009439139964
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.0006882073552806067
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13572656315082712
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.0006882073552805928
+    }
+   ],
+   "hf_energy_hartree": -0.8053328448932777,
+   "fci_energy_hartree": -0.9543388539987274
+  },
+  {
+   "bond_length_angstrom": 1.95,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      1.95
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.2713729286769231,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5319044927852833
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.0641145617548317
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.0641145617548317
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.0641145617548317
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.0641145617548317
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.06929669667903632
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12817630100988037
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.06650573255704781
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1306202943118795
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.06929669667903629
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1306202943118795
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.06650573255704781
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.0037902007106850044
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13467527193502904
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.0037902007106850044
+    }
+   ],
+   "hf_energy_hartree": -0.7943179655149313,
+   "fci_energy_hartree": -0.9512897588020881
+  },
+  {
+   "bond_length_angstrom": 2.0,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.0
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.26458860546,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5339363487727403
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06478461872026418
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06478461872026418
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06478461872026418
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06478461872026418
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.06727930458983429
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12736570310657455
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.06501569581211991
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.12980031453238408
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.06727930458983429
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.12980031453238408
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.06501569581211991
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.006651295687574582
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13366602988233986
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.006651295687574527
+    }
+   ],
+   "hf_energy_hartree": -0.7837926542773528,
+   "fci_energy_hartree": -0.9486411121761853
+  },
+  {
+   "bond_length_angstrom": 2.05,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.05
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.2581352248390244,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5356875254552993
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06543759369208661
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06543759369208661
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06543759369208661
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06543759369208661
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.06537693961229561
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12660285413978858
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.06357828750341737
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.129015881195504
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.06537693961229565
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.129015881195504
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.06357828750341737
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.009290326856338849
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13269702581942372
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.009290326856338849
+    }
+   ],
+   "hf_energy_hartree": -0.7737492084058434,
+   "fci_energy_hartree": -0.9463497373256128
+  },
+  {
+   "bond_length_angstrom": 2.1,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.1
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.25198914805714284,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5371947573937573
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06607339151989056
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06607339151989056
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06607339151989056
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06607339151989056
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.06358474337832981
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12588467002099288
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.0621917825101323
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.12826517403002285
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.06358474337832981
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.12826517403002285
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.0621917825101323
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.011724677021415136
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13176648155010712
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.011724677021415136
+    }
+   ],
+   "hf_energy_hartree": -0.7641776516167973,
+   "fci_energy_hartree": -0.9443746811197424
+  },
+  {
+   "bond_length_angstrom": 2.15,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.15
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.24612893531162794,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5384902411573599
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06669199656191993
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06669199656191993
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06669199656191993
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06669199656191993
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.06189788609579554
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1252081975101653
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.060854443191201174
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1275464397531211
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.061897886095795523
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1275464397531211
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.060854443191201174
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.013970385068963809
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13087267074065978
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.013970385068963781
+    }
+   ],
+   "hf_energy_hartree": -0.7550661408488436,
+   "fci_energy_hartree": -0.9426777856962744
+  },
+  {
+   "bond_length_angstrom": 2.2,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.2
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.24053509587272726,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5396021590007141
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06729346398462126
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06729346398462126
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06729346398462126
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06729346398462126
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.06031158213589059
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12457061519960463
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.0595645326727298
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.12685799665735106
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.060311582135890655
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.12685799665735106
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.0595645326727298
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.016042241959038583
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.13001393282381646
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.016042241959038583
+    }
+   ],
+   "hf_energy_hartree": -0.746401349991159,
+   "fci_energy_hartree": -0.9412240336932618
+  },
+  {
+   "bond_length_angstrom": 2.25,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.25
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.23518987152,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.540555146369876
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06787791179563206
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06787791179563206
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06787791179563206
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06787791179563206
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.05882111134397065
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.123969232457392
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.058320325775810464
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1261982375714425
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.05882111134397065
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1261982375714425
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.058320325775810464
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.017953876828029625
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.12918868239397738
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.017953876828029625
+    }
+   ],
+   "hf_energy_hartree": -0.7381688272448945,
+   "fci_energy_hartree": -0.9399817052005892
+  },
+  {
+   "bond_length_angstrom": 2.3,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.3
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.23007704822608702,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5413707094106087
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06844551353541539
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06844551353541539
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06844551353541539
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06844551353541539
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.05742184307154399
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1234014873702477
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.05712011789414201
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.1255656314295574
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.05742184307154402
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.1255656314295574
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.05712011789414201
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.01971783540405947
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.12839541466784207
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.019717835404059483
+    }
+   ],
+   "hf_energy_hartree": -0.7303533213548867,
+   "fci_energy_hartree": -0.9389223859872746
+  },
+  {
+   "bond_length_angstrom": 2.35,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.35
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.22518179188085105,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5420675977229461
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06899649155180425
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06899649155180425
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06899649155180425
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06899649155180425
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.05610926016651726
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12286494439935954
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.0559622321219957
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.12495872367379995
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.05610926016651725
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.12495872367379995
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.0559622321219957
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.021345652822837458
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.12763270763413648
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.021345652822837444
+    }
+   ],
+   "hf_energy_hartree": -0.7229390719684007,
+   "fci_energy_hartree": -0.9380208647377858
+  },
+  {
+   "bond_length_angstrom": 2.4,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.4
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.22049050455000002,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5426621368219846
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.06953111078719876
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.06953111078719876
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.06953111078719876
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.06953111078719876
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.05487898064028023
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.12235729218004707
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.05484502491173633
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.12437613569893509
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.05487898064028023
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.12437613569893509
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.05484502491173633
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.022847922583308672
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.12689922152341648
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.022847922583308672
+    }
+   ],
+   "hf_energy_hartree": -0.7159100604538067,
+   "fci_energy_hartree": -0.9372549530096288
+  },
+  {
+   "bond_length_angstrom": 2.45,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.45
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.21599069833469386,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5431685241489214
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.07004967301757233
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.07004967301757233
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.07004967301757233
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.07004967301757233
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.053726775353933824
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1218763416674697
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.05376689051100204
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.12381656352857437
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.05372677535393386
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.12381656352857437
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.05376689051100204
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.024234362912513685
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.12619369620409768
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.02423436291251367
+    }
+   ],
+   "hf_energy_hartree": -0.7092502192393472,
+   "fci_energy_hartree": -0.936605256416193
+  },
+  {
+   "bond_length_angstrom": 2.5,
+   "geometry_angstrom": [
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "H",
+     [
+      0.0,
+      0.0,
+      2.5
+     ]
+    ]
+   ],
+   "nuclear_repulsion_hartree": 0.21167088436800002,
+   "terms": [
+    {
+     "pauli": "IIII",
+     "coefficient": -0.5435990920199949
+    },
+    {
+     "pauli": "YYXX",
+     "coefficient": -0.07055251149384652
+    },
+    {
+     "pauli": "XYYX",
+     "coefficient": 0.07055251149384652
+    },
+    {
+     "pauli": "YXXY",
+     "coefficient": 0.07055251149384652
+    },
+    {
+     "pauli": "XXYY",
+     "coefficient": -0.07055251149384652
+    },
+    {
+     "pauli": "IIIZ",
+     "coefficient": 0.05264858073592199
+    },
+    {
+     "pauli": "IIZZ",
+     "coefficient": 0.1214200246591644
+    },
+    {
+     "pauli": "IZIZ",
+     "coefficient": 0.05272626439655664
+    },
+    {
+     "pauli": "ZIIZ",
+     "coefficient": 0.12327877589040315
+    },
+    {
+     "pauli": "IIZI",
+     "coefficient": 0.05264858073592197
+    },
+    {
+     "pauli": "IZZI",
+     "coefficient": 0.12327877589040315
+    },
+    {
+     "pauli": "ZIZI",
+     "coefficient": 0.05272626439655664
+    },
+    {
+     "pauli": "IZII",
+     "coefficient": 0.025513881310024245
+    },
+    {
+     "pauli": "ZZII",
+     "coefficient": 0.12551494706301855
+    },
+    {
+     "pauli": "ZIII",
+     "coefficient": 0.02551388131002423
+    }
+   ],
+   "hf_energy_hartree": -0.7029435997235269,
+   "fci_energy_hartree": -0.9360549199556059
+  }
+ ],
+ "provenance": {
+  "generator": "tools/make_h2_fixtures.py",
+  "path": "openfermionpyscf",
+  "versions": {
+   "python": "3.13.18",
+   "pyscf": "2.15.1",
+   "openfermion": "1.8.1",
+   "numpy": "2.5.5"
+  },
+  "created": "2026-12-09T15:30:30-03:00"
+ }
+}
