@@ -65,6 +65,7 @@ Because the repo is **public**, no SSH key / token is needed to fetch it. The
 | `winget.json` | Windows winget import manifest |
 | `QA/` | per-OS checklists (Human + AI) |
 | [`SSH-POST-QUANTUM.md`](SSH-POST-QUANTUM.md) | Fleet bar for SSH clients: OpenSSH 10, `mlkem768x25519-sha256` first |
+| [`../vps-ubuntu/UBUNTU-26.10-UPGRADE.md`](../vps-ubuntu/UBUNTU-26.10-UPGRADE.md) | Fleet OS baseline: reusable two-reboot Ubuntu release upgrade (quantum readiness) for VPS hosts |
 | `../darwin/` | macOS pack: shell stow, container, Podman, Guix-in-machine |
 
 ## Test locally before pushing

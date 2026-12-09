@@ -90,6 +90,7 @@ OpenCode config merging remains separate.
 - `scripts/install-quantum-python.sh`: creates the repo-owned Python 3.12 quantum workspace and registers the Qiskit tests.
 - `scripts/bb-smoke.clj`: tiny Babashka smoke task.
 - `scripts/deploy-porketo-api.sh`: build and deploy the adjacent Porketo Ktor API as a loopback-only systemd service.
+- `scripts/upgrade-ubuntu-release.sh`: reusable two-reboot OS release upgrade (`--preflight` / `--run` / `--verify`); see [`UBUNTU-26.10-UPGRADE.md`](./UBUNTU-26.10-UPGRADE.md).
 - `scripts/reconnaissance.sh`: read-only VPS report for host resources, ports, services, and repo state.
 - `scripts/provision-vps.sh`: one-command convergence pipeline; no routine channel pulls.
 - `scripts/guix-maintenance.sh`: inspect generations, snapshot exact channels, refresh, or roll back.
@@ -115,6 +116,23 @@ The VPS Stow package supplies low-noise tmux defaults, a minimal Neovim setup,
 and a small Emacs configuration using Evil mode. `gh` is installed in the
 complete Guix profile; authenticate interactively with `gh auth login` and
 choose SSH as the Git transport.
+
+## Ubuntu release upgrades (quantum readiness)
+
+The base OS is upgraded in place with a documented, reusable runbook so the same operation can
+be repeated on the AWS VPS and future hosts. See
+[`UBUNTU-26.10-UPGRADE.md`](./UBUNTU-26.10-UPGRADE.md) for the full runbook (this VPS was moved
+`26.04 LTS -> 26.10 "Stonking Stingray"` on 2026-12-09 for quantum readiness).
+
+```bash
+sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --preflight   # read-only report
+sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --run --interim  # after clearing reboot gate
+sudo bash vps-ubuntu/scripts/upgrade-ubuntu-release.sh --verify      # after final reboot
+```
+
+Two reboots are expected: one **before** the upgrade (clears `/var/run/reboot-required`, which is
+the real reason a new release "does not appear"), and one **after** (boots the new kernel). Keep
+the provider console/VNC open. Interim releases (like 26.10) need `--interim` (`Prompt=normal`).
 
 ## Guix maintenance and reproducibility
 

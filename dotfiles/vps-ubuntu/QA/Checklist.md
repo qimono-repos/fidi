@@ -37,3 +37,35 @@ Run on `root@179.236.239.149` unless noted.
 - [ ] opencode: restore `opencode.json` from git or `.pre-vps-ubuntu.*` backup
 - [ ] Uninstall binaries: `rm ~/.local/bin/codex`, `rm -rf ~/.opencode`
 - [ ] Remove the guarded block between the `qimono vps-ubuntu LLM env` markers
+
+## OS release upgrade (quantum readiness)
+
+Runbook: [`../UBUNTU-26.10-UPGRADE.md`](../UBUNTU-26.10-UPGRADE.md) ·
+script: `scripts/upgrade-ubuntu-release.sh`.
+
+### Pre-flight
+- [ ] `sudo bash scripts/upgrade-ubuntu-release.sh --preflight` — reports OS, reboot gate, swap, SSH, target
+- [ ] `test -f /var/run/reboot-required` — must be **absent** before upgrading (reboot #1 if present)
+- [ ] `swapon --show` — swap present (script creates/persists `/swapfile` 4G if missing)
+- [ ] Config backup dir exists: `ls -d /root/upgrade-backup-*`
+- [ ] `sshd -T | grep -i permitrootlogin` — `yes` (anti-lockout drop-in); `sshd -t` ok
+- [ ] Provider VNC/serial console available
+
+### Upgrade
+- [ ] `sudo bash scripts/upgrade-ubuntu-release.sh --run --interim`
+- [ ] `tmux attach -t du26` (or `tail -f /root/du-*.log`) shows progress
+- [ ] `/root/du-*.log` ends with `EXIT_CODE=0`
+- [ ] `/var/log/dist-upgrade/main.log` has no fatal `Traceback` (benign `failed to import AptClone` is OK)
+
+### After final reboot (#2)
+- [ ] `grep PRETTY_NAME /etc/os-release` — expected target (e.g. `Ubuntu 26.10`)
+- [ ] `uname -r` — new kernel (e.g. `7.3.0-15-generic`)
+- [ ] `python3 --version` — newer Python (e.g. 3.14.x)
+- [ ] `sudo bash scripts/upgrade-ubuntu-release.sh --verify` — services + DNS green
+- [ ] `curl -s 127.0.0.1:8080/ready` — `status":"ready"` (if porketo deployed)
+- [ ] `test -f /var/run/reboot-required` — absent
+
+### Rollback / recovery
+- [ ] Restore configs from `/root/upgrade-backup-<ts>/` if needed
+- [ ] Use provider snapshot restore if the upgrade fails hard
+- [ ] If SSH lost: provider console; `sshd` drop-in forces root login

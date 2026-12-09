@@ -27,15 +27,16 @@ The VPS should support:
 
 ## 2. Current machine baseline
 
-Last verified provisioning report (2026-10-30):
+Last verified provisioning report (2026-12-09, after the OS release upgrade):
 
 | Resource / component | Observed state |
 |---|---|
-| OS | Ubuntu 26.04.1 LTS, x86_64 |
-| Kernel | Linux 7.0.0-38-generic |
+| OS | **Ubuntu 26.10 "Stonking Stingray" (stonking), x86_64** |
+| Kernel | Linux 7.3.0-15-generic |
+| Python | System Python 3.14.8; quantum workspace remains project-local |
 | CPU | 1 vCPU, AMD EPYC 9354P |
-| Memory | 3.8 GiB total; approximately 3.2 GiB available after provisioning |
-| Storage | 48 GB filesystem; approximately 36 GB available |
+| Memory | 3.8 GiB total; **4 GiB `/swapfile`** added and persisted in `/etc/fstab` |
+| Storage | 48 GB filesystem; approximately 22 GB available |
 | Java | OpenJDK 21 |
 | Gradle | 9.2.1 in Guix profile |
 | GNU Guix | Working; current generation reused without routine pull |
@@ -46,12 +47,20 @@ Last verified provisioning report (2026-10-30):
 | MongoDB tooling | Atlas CLI 1.59.4 installed; no local MongoDB server; mongosh intentionally omitted |
 | Coding agents | Codex CLI 0.166.0 and OpenCode 1.19.5; user confirmed both launch |
 | GitHub CLI | Guix profile has gh 2.83.2; no GitHub authentication configured |
-| Kotlin/Ktor application | Deployed as loopback-only systemd service; health succeeds, Atlas readiness awaits URI |
+| Kotlin/Ktor application | Deployed as loopback-only systemd service; Atlas connected (`/ready` OK) via corrected `mongodb+srv` URI |
 | Nginx / TLS | Not provisioned; domain currently resolves to a different IPv4 |
 | Browser IDE | code-server 4.144.0 active on loopback port 13337; password auth, SSH tunnel access, disabled at boot |
 | Bluesky PDS / OpenCloud | Not deployed; public domain/gateway and data decisions remain |
 
 These values are a dated baseline, not live telemetry. Re-inventory before making resource-sensitive decisions.
+
+> **Milestone (2026-12-09) — quantum-ready base OS.** The host was upgraded in place
+> `26.04 LTS -> 26.10 "Stonking Stingray"` (kernel 7.3.0-15, Python 3.14.8) for quantum
+> readiness, with a 4 GiB swapfile added, config backups taken, and an SSH anti-lockout drop-in.
+> The full, reusable two-reboot runbook (also for the AWS VPS and future hosts) is
+> [`UBUNTU-26.10-UPGRADE.md`](./UBUNTU-26.10-UPGRADE.md), driven by
+> `scripts/upgrade-ubuntu-release.sh`. The Atlas DNS confusion was a connection-string typo
+> (`ohlyfp5`/`810r8av`), not DNS; it was fixed and re-verified before the reboots.
 
 ## 3. Non-negotiable operating principles
 

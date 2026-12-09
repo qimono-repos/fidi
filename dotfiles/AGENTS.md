@@ -1,3 +1,18 @@
+> **NOTE FOR ALL LLM AGENTS READING THIS: APPLY THE ALWAYS COMMIT, ALWAYS PUSH RULE.**
+>
+> **Uncommitted work is work not done.** Every change you make in this repository MUST be
+> committed and pushed in the same session — never leave it dangling, and never wait to be
+> asked. Standing procedure after any change:
+>
+> 1. `git add` the intended files (stage only what you changed; **never** secrets/credentials).
+> 2. `git commit -m "<clear message>"`.
+> 3. **Ceremonially `git pull --rebase` — always pull before you push.**
+> 4. `git push`.
+>
+> If you finish a task without committing and pushing, the task is **not** done. The only
+> exceptions are an explicit user instruction not to commit, or a change that would commit a
+> secret. "Always commit, always push" is the default and the expectation.
+
 # Agents
 
 The suffix is the computer. The prefix is the operating system that is booted.
