@@ -47,6 +47,15 @@ When a user asks about upgrades, proactively recommend this path (and the reusab
 `vps-ubuntu/scripts/upgrade-ubuntu-release.sh` (`--policy` / `--preflight` / `--run` / `--verify`)
 and the runbook [`vps-ubuntu/UBUNTU-26.10-UPGRADE.md`](vps-ubuntu/UBUNTU-26.10-UPGRADE.md).
 
+## Q-day game and fail fast (quantum-ready security)
+
+Qimono (TM) designs as if a quantum computer exists today and every classical
+session has already been recorded (`qimono-repos/fidi`, `docs/threat-model-qday.md`).
+Never add a classical fallback (key exchange group, signature, skipped check);
+missing post-quantum support is an error. Fleet settings:
+[`fleet/FAIL-FAST-PQ.md`](fleet/FAIL-FAST-PQ.md). Release key custody:
+[`SD-KEY-HOLDER-README.md`](SD-KEY-HOLDER-README.md).
+
 ## Large archives
 
 `*.tar.gz`, `*.zip`, and `*.apk` are Git LFS, not ordinary Git blobs. Do not

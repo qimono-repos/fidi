@@ -493,4 +493,9 @@ Always run **`machine-discovery.sh`** on the new chassis first.
 - [ ] `machine-discovery.sh` saved for that host  
 - [ ] Guix profile rebuilt on that arch  
 - [ ] `stow-apply.sh` OK  
-- [ ] Clean `umount` before removal  
+- [ ] Clean `umount` before removal
+
+## Key holder
+
+The lobby also hosts the Qimono (TM) release key ceremony. Role, duties and
+hardware checklist: [`SD-KEY-HOLDER-README.md`](SD-KEY-HOLDER-README.md).

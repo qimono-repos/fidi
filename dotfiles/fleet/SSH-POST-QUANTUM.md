@@ -1,7 +1,11 @@
 # Fleet SSH: post-quantum key agreement
 
 Every SSH **client** in the fleet should prefer `mlkem768x25519-sha256` by
-default. That is the OpenSSH 10.0 default: a hybrid of ML-KEM-768 and X25519.
+default.
+
+> Next bar (2026-12-09): **fail fast, never fall back**. Preferring is not
+> enough under the Q-day game; see [`FAIL-FAST-PQ.md`](FAIL-FAST-PQ.md) for the
+> post-quantum-only settings and the tunnel for authentication. That is the OpenSSH 10.0 default: a hybrid of ML-KEM-768 and X25519.
 OpenSSH 10.1 and later also warn when a connection falls back to a classical
 key agreement.
 
