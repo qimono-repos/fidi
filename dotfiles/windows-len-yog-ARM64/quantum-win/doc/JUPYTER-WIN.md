@@ -18,7 +18,7 @@ On Windows there is no systemd, so the same job is a **Scheduled Task**:
 ## One-time registration (Git Bash / Ghostty, after `bootstrap-quantum-win-offline.ps1`)
 
 ```powershell
-cd windows11\quantum-win
+cd windows-len-yog-ARM64\quantum-win
 .\register-jupyter-startup-task.ps1     # registers the logon task
 Start-ScheduledTask -TaskName qimono-jupyter-win
 # browser at http://127.0.0.1:5005   (terminal-first: nothing auto-opens)

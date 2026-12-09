@@ -1,6 +1,10 @@
-# MACHINE.md — Windows 11 Snapdragon ("Yin", windows11 pack)
+# MACHINE.md — Windows 11 Snapdragon ("Yin", windows-len-yog-ARM64 pack)
 
 Snapshot of the host this pack targets. Refresh after major hardware/OS changes.
+
+This pack is Windows on the Snapdragon Yoga. Ubuntu on the same machine is
+[`ubuntu-len-yog-ARM64`](../ubuntu-len-yog-ARM64/). The AMD Yoga's Windows
+pack is [`windows-len-yog-AMD64`](../windows-len-yog-AMD64/).
 
 **Captured:** 2026-09-16 (session bootstrap). **Last verified:** 2026-09-16 (post-toolchain).
 

@@ -52,14 +52,14 @@ from source requires a Rust toolchain + a working linker. On this machine there 
 
 ### 0. Check budget
 ```powershell
-pwsh .\dotfiles\windows11\scripts\check-network-budget.ps1   # expect ~1 GiB free (approx, for below)
+pwsh .\dotfiles\windows-len-yog-ARM64\scripts\check-network-budget.ps1   # expect ~1 GiB free (approx, for below)
 ```
 
 ### 1. Prepare env (idempotent)
 ```powershell
 # Install/verify rustup + gnullvm toolchain + llvm-mingw, then show env block:
-pwsh .\dotfiles\windows11\scripts\install-build-toolchain.ps1        # install
-pwsh .\dotfiles\windows11\scripts\install-build-toolchain.ps1 -ShowEnv
+pwsh .\dotfiles\windows-len-yog-ARM64\scripts\install-build-toolchain.ps1        # install
+pwsh .\dotfiles\windows-len-yog-ARM64\scripts\install-build-toolchain.ps1 -ShowEnv
 ```
 
 ### 2. Patch `rustworkx` to a buildable state
@@ -98,7 +98,7 @@ uv pip install --find-links .\wheels "qiskit==2.5.2"
 ### 4. Sync the workspace
 ```powershell
 uv lock --extra quantum && uv sync --extra quantum --extra dev   # re-locks; qiskit is the "quantum" extra
-uv run python .\dotfiles\windows11\tests\smoke-tests\hello_qiskit.py
+uv run python .\dotfiles\windows-len-yog-ARM64\tests\smoke-tests\hello_qiskit.py
 ```
 
 ---

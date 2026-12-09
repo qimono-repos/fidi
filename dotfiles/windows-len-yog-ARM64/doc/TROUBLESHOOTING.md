@@ -104,9 +104,9 @@ mix with `--target aarch64-pc-windows-msvc` builds in the same env.
 # is uv policy sane?
 Get-ChildItem Env:UV_PYTHON*
 # what did we receive since tracking started?
-pwsh .\dotfiles\windows11\scripts\check-network-budget.ps1
+pwsh .\dotfiles\windows-len-yog-ARM64\scripts\check-network-budget.ps1
 # ripgrep for a tool
-rg -l "TOOLCHAIN" .\dotfiles\windows11
+rg -l "TOOLCHAIN" .\dotfiles\windows-len-yog-ARM64
 ```
 
 ---

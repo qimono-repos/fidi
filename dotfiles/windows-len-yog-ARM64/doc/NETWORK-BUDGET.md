@@ -14,7 +14,7 @@ the monitor itself lying.
 ## The script
 
 ```
-dotfiles/windows11/scripts/check-network-budget.ps1
+dotfiles/windows-len-yog-ARM64/scripts/check-network-budget.ps1
 ```
 
 ### How it works
@@ -42,13 +42,13 @@ dotfiles/windows11/scripts/check-network-budget.ps1
 
 ```powershell
 # Init or report (default 1 GiB budget)
-pwsh .\dotfiles\windows11\scripts\check-network-budget.ps1
+pwsh .\dotfiles\windows-len-yog-ARM64\scripts\check-network-budget.ps1
 
 # Different budget
-pwsh .\dotfiles\windows11\scripts\check-network-budget.ps1 -BudgetBytes 536870912
+pwsh .\dotfiles\windows-len-yog-ARM64\scripts\check-network-budget.ps1 -BudgetBytes 536870912
 
 # Wipe tracking and start over
-pwsh .\dotfiles\windows11\scripts\check-network-budget.ps1 -Reset
+pwsh .\dotfiles\windows-len-yog-ARM64\scripts\check-network-budget.ps1 -Reset
 ```
 
 ### Build-script pattern

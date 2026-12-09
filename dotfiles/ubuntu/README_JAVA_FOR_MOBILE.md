@@ -1,8 +1,8 @@
 # README_JAVA_FOR_MOBILE — Java alignment across the fleet
 
 **Authoritative reference machine:** Windows 11 Snapdragon ARM64
-(`windows11` pack, host "Yin").
-**Captured:** 2026-09-16 via `windows11/scripts/machine-discovery.ps1`.
+(`windows-len-yog-ARM64` pack, host "Yin").
+**Captured:** 2026-09-16 via `windows-len-yog-ARM64/scripts/machine-discovery.ps1`.
 
 ## Reference Java on the reference machine
 

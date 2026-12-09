@@ -9,7 +9,7 @@ This is a cross-platform dotfiles repository managing configuration files and se
 - **Non-Destructive:** Do not overwrite existing user configurations without backing them up first or prompting the user.
 
 ## Repository Structure & File Placement
-- **OS-Specific Configurations:** Place configurations and scripts that are specific to an operating system in its dedicated folder (`/ubuntu`, `/fedora`, `/windows11`, `/gnu-guix`).
+- **OS-Specific Configurations:** Place configurations and scripts that are specific to an operating system in its dedicated folder (`/ubuntu`, `/fedora`, `/gnu-guix`). Windows is one folder per computer: `/windows-len-yog-ARM64` is the Snapdragon Yoga (same machine as `/ubuntu-len-yog-ARM64`), and `/windows-len-yog-AMD64` is the AMD Yoga (same machine as `/ubuntu-len-yog-AMD64`).
 - **Tool-Specific Configurations:** Place cross-platform configurations for specific tools in their dedicated directories (e.g., `/zsh`, `/tmux`, `/ssh`).
 - **Scripts:** General-purpose or shared scripts should go into `/scripts`. Use `.sh` for Unix-based scripts and `.ps1` for Windows PowerShell scripts.
 - **Documentation:** All instructional guides and environment setups should be placed in the `/docs` directory using Markdown format.

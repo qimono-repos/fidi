@@ -41,10 +41,10 @@ host keys stay as they are. It does not make the signatures post-quantum.
 Run elevated (it requests UAC itself):
 
 ```powershell
-pwsh -ExecutionPolicy Bypass -File .\windows11\scripts\install-openssh-pqc.ps1
+pwsh -ExecutionPolicy Bypass -File .\windows-len-yog-ARM64\scripts\install-openssh-pqc.ps1
 ```
 
-From the `windows11` directory, `.\scripts\install-openssh-pqc.ps1` is the same
+From the `windows-len-yog-ARM64` directory, `.\scripts\install-openssh-pqc.ps1` is the same
 script. It is safe to run again.
 
 1. Installs `Microsoft.OpenSSH.Preview` with `ADDLOCAL=Client`. Winget picks
@@ -110,11 +110,12 @@ Applied on `QIMONO-YOGA-W11` (Windows 11 ARM64) on 2026-12-09.
 | `sshd` | not installed |
 | Keys and `~\.ssh` | unchanged |
 
-## Other Windows 11 machines
+## AMD Yoga
 
-Run the same script on each one, x64 or ARM64. Do not copy
-`C:\Program Files\OpenSSH` from this laptop. Winget downloads the MSI that
-matches that machine.
+The other Windows machine is the AMD Yoga, pack
+[`../../windows-len-yog-AMD64`](../../windows-len-yog-AMD64/). Run this same script there.
+Winget downloads the x64 MSI. Do not copy `C:\Program Files\OpenSSH` from
+this laptop, and do not copy the rest of `windows-len-yog-ARM64` into that pack.
 
 Git for Windows ships a separate `ssh.exe` under
 `C:\Program Files\Git\usr\bin`. `Git\cmd` on PATH does not hide it, but Git

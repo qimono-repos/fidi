@@ -4,7 +4,7 @@
 #   or with QIMONO_QUANTUM_HOME set.
 #
 #   qiskit is DEFERRED on win_arm64 (bandwidth decision 2026-09-16) — see
-#   windows11/doc/BUILD-QUANTUM-WIN_ARM64.md. By default only tests whose deps
+#   windows-len-yog-ARM64/doc/BUILD-QUANTUM-WIN_ARM64.md. By default only tests whose deps
 #   are actually installed in the workspace run; -IncludePennylane forces the
 #   pennylane smoke (pennylane is not part of the win spec).
 
@@ -32,7 +32,7 @@ if (Has-Module qiskit) { $tests += 'hello_qiskit.py' }
 if ($IncludePennylane -and (Has-Module pennylane)) { $tests += 'hello_pennylane.py' }
 if ($tests.Count -eq 0) {
     Write-Host 'No quantum deps installed in workspace (qiskit deferred?). Install them first:' -ForegroundColor Yellow
-    Write-Host '  see windows11/doc/BUILD-QUANTUM-WIN_ARM64.md for the resume path.' -ForegroundColor Yellow
+    Write-Host '  see windows-len-yog-ARM64/doc/BUILD-QUANTUM-WIN_ARM64.md for the resume path.' -ForegroundColor Yellow
     exit 0
 }
 

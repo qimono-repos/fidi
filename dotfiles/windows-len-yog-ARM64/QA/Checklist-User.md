@@ -1,4 +1,4 @@
-# QA — User checklist (windows11)
+# QA — User checklist (windows-len-yog-ARM64)
 
 Human-owned gates: elevation, reboots (R1/R2), GUI, pen ticks.
 

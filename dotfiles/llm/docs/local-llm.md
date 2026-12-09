@@ -168,7 +168,7 @@ The installer probes before acting (mini-pc `status.sh` style):
 | Pack | Integration |
 |------|-------------|
 | `ubuntu-mini-pc` | LLM probe section in `scripts/status.sh` ("is it already here") |
-| `windows11` | `install-ollama.ps1` installs runtime and pulls `gemma4:e2b` |
+| `windows-len-yog-ARM64` | `install-ollama.ps1` installs runtime and pulls `gemma4:e2b` |
 | `ubuntu-hp-pro`, `ubuntu-len-yog-AMD64` | use the shared script directly |
 
 ## Thinking mode note

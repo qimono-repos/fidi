@@ -10,7 +10,8 @@ Machine pack for the **Lenovo Yoga 7 2-in-1 14AHP9 (AMD64)** — Qimono infrastr
 | GPU | AMD Radeon 760M (HawkPoint1, iGPU) |
 | Arch | `x86_64` / `amd64` |
 | OS | Ubuntu 26.04 LTS (Resolute Raccoon) |
-| Sibling | Lenovo Yoga Snapdragon → separate pack (not this tree) |
+| Sibling | Lenovo Yoga Snapdragon → `ubuntu-len-yog-ARM64` (Ubuntu) and `windows-len-yog-ARM64` (Windows) |
+| Windows on this machine | `windows-len-yog-AMD64` |
 | Company | **Qimono** · program **Ying-Yang** |
 
 This is **not** the archive under `dotfiles/ubuntu/` (old VPS/machines notes). This pack is the laptop AMD64 profile for stage‑1 Guix-on-Ubuntu.

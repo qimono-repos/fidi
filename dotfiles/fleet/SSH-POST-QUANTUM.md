@@ -39,13 +39,18 @@ bar is the OpenSSH 10 default.
 Record evidence in the machine pack: host name, OS, `ssh -V`, and the
 `kexalgorithms` line. A claim without that output is not done.
 
-## Windows 11 (every machine, x64 and ARM64)
+## Windows 11
 
-Read [`../windows11/doc/SSH-POST-QUANTUM.md`](../windows11/doc/SSH-POST-QUANTUM.md),
+The Snapdragon Yoga pack is `windows-len-yog-ARM64`. The AMD Yoga pack is
+`windows-len-yog-AMD64` (README only). Both machines run the installer that lives in
+the Snapdragon pack. Winget selects the x64 or ARM64 MSI. Do not copy the
+rest of `windows-len-yog-ARM64` into `windows-len-yog-AMD64`.
+
+Read [`../windows-len-yog-ARM64/doc/SSH-POST-QUANTUM.md`](../windows-len-yog-ARM64/doc/SSH-POST-QUANTUM.md),
 then from an elevated PowerShell at the repo root:
 
 ```powershell
-pwsh -ExecutionPolicy Bypass -File .\windows11\scripts\install-openssh-pqc.ps1
+pwsh -ExecutionPolicy Bypass -File .\windows-len-yog-ARM64\scripts\install-openssh-pqc.ps1
 ```
 
 The script installs winget package `Microsoft.OpenSSH.Preview` (Win32-OpenSSH

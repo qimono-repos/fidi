@@ -23,7 +23,7 @@ agile/backlog/
 | **PLAT-02** | Linux Ubuntu ARM64 (Snapdragon / Pi 4) | GNU Guix (`aarch64`) + apt | 5 SP | High (8.5/10) | Planned |
 | **PLAT-03** | macOS Apple Silicon (Golden Gate) + Ghostty | Homebrew (Safety Net) + Guix Darwin | 5 SP | High (9.0/10) | Planned |
 | **PLAT-04** | Asahi Linux on Apple Silicon (M5+) | GNU Guix System | 13 SP | Medium (6.0/10) | Planned |
-| **PLAT-05** | Windows 11 Native (No WSL) | Winget + PowerShell 7+ | 8 SP | Med-High (8.0/10) | In Progress (Scripts in `windows11/`) |
+| **PLAT-05** | Windows 11 Native (No WSL) | Winget + PowerShell 7+ | 8 SP | Med-High (8.0/10) | In Progress (Scripts in `windows-len-yog-ARM64/`) |
 
 ---
 

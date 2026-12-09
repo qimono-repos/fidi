@@ -1,5 +1,5 @@
 # Filename: install-core.ps1
-# Description: Tier-1 parity install for windows11 pack (Snapdragon ARM64).
+# Description: Tier-1 parity install for windows-len-yog-ARM64 pack (Snapdragon ARM64).
 #   winget batch mirroring ubuntu-len-yog-ARM64 CLI/editors/runtimes, plus
 #   Node LTS and GNU Emacs (budget-approved, ~150 MB).
 # Idempotent: skips packages already installed. Run as the normal user.
@@ -27,7 +27,7 @@ function Resolve-Id([string]$id) {
     return ($LASTEXITCODE -eq 0 -and ($r | Select-String -Pattern '^Name\s+Id' -Quiet))
 }
 
-Write-Host "=== windows11 tier-1 install (winget) ===" -ForegroundColor Cyan
+Write-Host "=== windows-len-yog-ARM64 tier-1 install (winget) ===" -ForegroundColor Cyan
 foreach ($p in $packages) {
     $id = $p.Id
     $installed = winget list --id $id --accept-source-agreements --disable-interactivity 2>$null

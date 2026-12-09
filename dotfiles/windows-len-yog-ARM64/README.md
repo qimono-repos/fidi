@@ -1,13 +1,20 @@
-# windows11
+# windows-len-yog-ARM64
 
-Machine pack for the **Qimono Windows 11 (Snapdragon / ARM64) host — "Yin"** — the
-Windows sibling of the `ubuntu-len-yog-ARM64` Linux pack.
+Windows 11 pack for **this** computer: the Lenovo Yoga Slim 7 14Q8X9
+(Snapdragon X Elite / ARM64), host "Yin".
+
+When this same machine boots Ubuntu, its pack is
+[`ubuntu-len-yog-ARM64`](../ubuntu-len-yog-ARM64/). The AMD Yoga is a
+different computer. Its Windows pack is [`windows-len-yog-AMD64`](../windows-len-yog-AMD64/),
+and its Ubuntu pack is [`ubuntu-len-yog-AMD64`](../ubuntu-len-yog-AMD64/).
 
 | Field | Value |
 |-------|-------|
-| Host | Yin (Windows) |
-| Hardware | Snapdragon ARM64 laptop (Win11 Home on ARM) |
+| Host | Yin (Windows on this Snapdragon Yoga) |
+| Hardware | Lenovo Yoga Slim 7 14Q8X9, Snapdragon X Elite, ARM64 |
 | OS | Windows 11 Home, build 10.0.26200 |
+| Ubuntu on this machine | [`ubuntu-len-yog-ARM64`](../ubuntu-len-yog-ARM64/) |
+| AMD Yoga, Windows | [`windows-len-yog-AMD64`](../windows-len-yog-AMD64/) |
 | Goal | Installed toolchain "as similar as possible" to `ubuntu-len-yog-ARM64` |
 | Budget | ~500 MB session budget; bumped to 1 GiB tracked cap mid-run (2026-09-16) |
 
@@ -60,7 +67,7 @@ Windows sibling of the `ubuntu-len-yog-ARM64` Linux pack.
 ## Quick start (this machine)
 
 ```powershell
-cd dotfiles/windows11
+cd dotfiles/windows-len-yog-ARM64
 .\scripts\install-core.ps1            # tier-1 winget batch (+node, emacs)
 .\scripts\install-openssh-pqc.ps1     # OpenSSH 10 client, post-quantum key exchange (elevated)
 .\scripts\install-uv-python.ps1       # real python + uv + UV_PYTHON policy

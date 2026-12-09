@@ -17,11 +17,20 @@ Configuration files for macOS, Linux, and Windows.
 | `fedora/` | Fedora host history | |
 | [`fedora/vi-wendy/`](./fedora/vi-wendy/) | `vi-wendy` (EXO Smart E16Plus / Intel Atom x5-Z8350) | legacy Fedora lab host · GitHub SSH verified · battery monitor · `too` bash port · Guix 1.5 ISO staged · [install runbook](./fedora/vi-wendy/INSTALL-GUIX.md) · destructive migration authorized |
 
+## Windows machine packs
+
+One folder per computer, matching the Ubuntu pack for the other OS on that chassis.
+
+| Pack | Machine | Notes |
+|------|---------|-------|
+| [`windows-len-yog-ARM64/`](./windows-len-yog-ARM64/) | This Snapdragon Yoga, Windows 11 | Same computer as [`ubuntu-len-yog-ARM64/`](./ubuntu-len-yog-ARM64/) |
+| [`windows-len-yog-AMD64/`](./windows-len-yog-AMD64/) | AMD Yoga 7 14AHP9, Windows 11 | Same computer as [`ubuntu-len-yog-AMD64/`](./ubuntu-len-yog-AMD64/). README only for now |
+
 **Package manager ranking (Linux laptops):** 1 **guix** · 2 **apt** · 3 **snap** · 4 **podman** · 5 **nix**
 
 **QA is use-case scoped** (not a repo-root folder): each machine pack has its own `QA/` with **Human + AI** checklists (`- [ ]` / `- [x]`, or print + pen). Born from AppArmor/reboot lessons — Qimono celebrates error → process.
 
-Agent-facing host notes live in `$HOME/AGENTS.md` (not project-scoped).
+The machine chart for agents is [`AGENTS.md`](./AGENTS.md). The suffix `ARM64` or `AMD64` is the computer. The prefix `ubuntu-` or `windows-` is which OS is booted.
 
 ## Continuity journal (P3–P5)
 

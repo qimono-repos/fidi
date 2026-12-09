@@ -98,7 +98,8 @@ Stow is applied by `bootstrap.sh`; re-apply anytime with
 | `ubuntu-hp-pro` | x86_64 Linux | Intel ProBook 440 G9 |
 | `ubuntu-mini-pc` | x86_64 Linux | Ryzen 7 7730U |
 | `fedora` | x86_64 Linux | standalone |
-| `windows11` | x86_64 Windows | winget |
+| `windows-len-yog-ARM64` | ARM64 Windows | Snapdragon Yoga, same machine as `ubuntu-len-yog-ARM64` |
+| `windows-len-yog-AMD64` | x86_64 Windows | AMD Yoga 7, same machine as `ubuntu-len-yog-AMD64`. README only |
 
 ## Day-1 note
 

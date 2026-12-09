@@ -55,6 +55,6 @@
 * **Acceptance Criteria**:
   - `install-oh-my-posh.ps1` checks for Administrator privileges and uses `winget` to install `JanDeDobbeleer.OhMyPosh`, `Git.Git`, and `Neovim.Neovim`.
   - Font `CaskaydiaCove` is installed via PowerShell `curl` / `Invoke-WebRequest` into `C:\Windows\Fonts` or User Fonts directory.
-  - PowerShell `$PROFILE` is linked to `windows11/powershell/Microsoft.PowerShell_profile.ps1` via `New-Item -ItemType SymbolicLink`.
+  - PowerShell `$PROFILE` is linked to `windows-len-yog-ARM64/powershell/Microsoft.PowerShell_profile.ps1` via `New-Item -ItemType SymbolicLink`.
   - `oh-my-posh init pwsh --config $HOME\.config\oh-my-posh\catppuccin.omp.json` executes on PowerShell launch.
 * **Estimate**: 8 Story Points

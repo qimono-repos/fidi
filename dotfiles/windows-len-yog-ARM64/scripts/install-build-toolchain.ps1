@@ -20,9 +20,9 @@
 # CHECK YOUR BUDGET: .\scripts\check-network-budget.ps1 before & after.
 #
 # Usage:
-#   .\windows11\scripts\install-build-toolchain.ps1            (install + env show)
-#   .\windows11\scripts\install-build-toolchain.ps1 -ShowEnv    (env block only)
-#   .\windows11\scripts\install-build-toolchain.ps1 -SkipRustup (only llvm-mingw)
+#   .\windows-len-yog-ARM64\scripts\install-build-toolchain.ps1            (install + env show)
+#   .\windows-len-yog-ARM64\scripts\install-build-toolchain.ps1 -ShowEnv    (env block only)
+#   .\windows-len-yog-ARM64\scripts\install-build-toolchain.ps1 -SkipRustup (only llvm-mingw)
 
 param(
     [switch]$ShowEnv,

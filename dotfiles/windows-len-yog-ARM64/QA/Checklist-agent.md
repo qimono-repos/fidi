@@ -1,4 +1,4 @@
-# QA — Agent checklist (windows11)
+# QA — Agent checklist (windows-len-yog-ARM64)
 
 Anti false-victory: record **evidence** (real command output), not intent. Run
 in order; tick only what actually passes.

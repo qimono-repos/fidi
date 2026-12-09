@@ -1,4 +1,4 @@
-# QA — windows11 (use case)
+# QA — windows-len-yog-ARM64 (use case)
 
 **Use case:** Windows 11 **Snapdragon (ARM64)** "Yin" — parity install as close
 as possible to the `ubuntu-len-yog-ARM64` Linux pack, within a ~500 MB download

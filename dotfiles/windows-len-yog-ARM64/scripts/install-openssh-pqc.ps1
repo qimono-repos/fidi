@@ -4,7 +4,7 @@
 #   post-quantum key agreement. OpenSSH 10 uses mlkem768x25519-sha256 first.
 #   Client only: does not install or start sshd, and does not touch keys.
 # Idempotent. Requires an elevated PowerShell (the script asks for UAC).
-# See windows11/doc/SSH-POST-QUANTUM.md.
+# See windows-len-yog-ARM64/doc/SSH-POST-QUANTUM.md.
 
 # Continue, not Stop: ssh -V and winget write to stderr, which Stop would treat as fatal.
 $ErrorActionPreference = 'Continue'

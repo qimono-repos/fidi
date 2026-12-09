@@ -11,6 +11,7 @@ infrastructure for the **Ying-Yang Project (2026/2027)**.
 | Arch | `aarch64` / `arm64` |
 | OS | Ubuntu 26.04 LTS (Resolute Raccoon) |
 | Sibling | Lenovo Yoga AMD64 → separate pack (`ubuntu-len-yog-AMD64`) |
+| Windows on this machine | `windows-len-yog-ARM64` |
 
 This is the **ARM64 sibling** of the AMD Yoga pack. It mirrors the same
 stow + Guix-first layout but avoids any x86_64-only blobs.

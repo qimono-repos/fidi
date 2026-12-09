@@ -110,7 +110,7 @@ curl -fsSL https://qimono.online/install | head -5   # should show the script
 ## SSH clients
 
 Windows 11 machines (x64 and ARM64) get an OpenSSH 10 client from
-[`../windows11/scripts/install-openssh-pqc.ps1`](../windows11/scripts/install-openssh-pqc.ps1).
+[`../windows-len-yog-ARM64/scripts/install-openssh-pqc.ps1`](../windows-len-yog-ARM64/scripts/install-openssh-pqc.ps1).
 Linux and macOS use the same acceptance test, described in
 [`SSH-POST-QUANTUM.md`](SSH-POST-QUANTUM.md). The bootstrap scripts do not
 install that client yet.

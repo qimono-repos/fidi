@@ -30,14 +30,14 @@ Human + AI checklists (via the AI-listed commands, run in PowerShell).
 ## SSH client (post-quantum key agreement)
 
 Not part of the `irm | iex` bootstrap. After the dotfiles repo is on disk, on
-each Windows 11 machine:
+this Snapdragon Yoga and on the AMD Yoga (`windows-len-yog-AMD64`):
 
-- [ ] Elevated: `pwsh -ExecutionPolicy Bypass -File .\windows11\scripts\install-openssh-pqc.ps1`
+- [ ] Elevated: `pwsh -ExecutionPolicy Bypass -File .\windows-len-yog-ARM64\scripts\install-openssh-pqc.ps1`
 - [ ] New shell: `ssh -V` is OpenSSH 10 or newer
 - [ ] New shell: first `kexalgorithms` entry from `ssh -G example.invalid` is `mlkem768x25519-sha256`
 - [ ] `Get-Service sshd` was not newly left running
 
-Details: [`../../windows11/doc/SSH-POST-QUANTUM.md`](../../windows11/doc/SSH-POST-QUANTUM.md)
+Details: [`../../windows-len-yog-ARM64/doc/SSH-POST-QUANTUM.md`](../../windows-len-yog-ARM64/doc/SSH-POST-QUANTUM.md)
 and [`../SSH-POST-QUANTUM.md`](../SSH-POST-QUANTUM.md).
 
 ## Known traps

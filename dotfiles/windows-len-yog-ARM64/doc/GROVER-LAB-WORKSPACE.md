@@ -53,6 +53,6 @@ part that makes Grover a search.
 ## Operability note
 
 - This is the goal state reached on the **2026-09-17 (Halifax, ~02:10–02:45)**
-  run. Full source-build resume record: `dotfiles/windows11/doc/BUILD-QUANTUM-WIN_ARM64.md`.
+  run. Full source-build resume record: `dotfiles/windows-len-yog-ARM64/doc/BUILD-QUANTUM-WIN_ARM64.md`.
 - Next resume needs **no downloads beyond LLVM runtime DLL copy above**; maybe
   `ipykernel` (already in workspace, tiny) if we spin a Jupyter kernel later.

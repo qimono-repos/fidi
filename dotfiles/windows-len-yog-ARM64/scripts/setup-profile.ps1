@@ -1,5 +1,5 @@
 # Filename: setup-profile.ps1
-# Description: Install the windows11 pack profile + numbered snippets into the
+# Description: Install the windows-len-yog-ARM64 pack profile + numbered snippets into the
 #   live $PROFILE directory (the "stow analog" for Windows). Idempotent.
 #
 # Mirrors: stow-apply.sh  →  copies Microsoft.PowerShell_profile.ps1 + Profile.d/*.ps1

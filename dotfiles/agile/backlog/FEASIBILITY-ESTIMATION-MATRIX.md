@@ -34,7 +34,7 @@ flowchart TD
     B -->|Ubuntu ARM64| D[stow-source/shell + Guix aarch64]
     B -->|macOS Apple Silicon| E[stow-source/shell + Homebrew / Ghostty]
     B -->|Asahi Linux M-Series| F[stow-source/shell + Guix Kernel / Driver Stack]
-    B -->|Windows 11 Native| G[windows11/powershell + Winget / $PROFILE]
+    B -->|Windows 11 Native| G[windows-len-yog-ARM64/powershell + Winget / $PROFILE]
 
     C --> H[Neovim + LazyVim + Oh My Posh Catppuccin]
     D --> H
