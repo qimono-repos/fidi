@@ -64,6 +64,7 @@ Because the repo is **public**, no SSH key / token is needed to fetch it. The
 | `Brewfile` | macOS Homebrew manifest |
 | `winget.json` | Windows winget import manifest |
 | `QA/` | per-OS checklists (Human + AI) |
+| [`SSH-POST-QUANTUM.md`](SSH-POST-QUANTUM.md) | Fleet bar for SSH clients: OpenSSH 10, `mlkem768x25519-sha256` first |
 | `../darwin/` | macOS pack: shell stow, container, Podman, Guix-in-machine |
 
 ## Test locally before pushing
@@ -105,6 +106,14 @@ After wiring DNS, verify:
 ```bash
 curl -fsSL https://qimono.online/install | head -5   # should show the script
 ```
+
+## SSH clients
+
+Windows 11 machines (x64 and ARM64) get an OpenSSH 10 client from
+[`../windows11/scripts/install-openssh-pqc.ps1`](../windows11/scripts/install-openssh-pqc.ps1).
+Linux and macOS use the same acceptance test, described in
+[`SSH-POST-QUANTUM.md`](SSH-POST-QUANTUM.md). The bootstrap scripts do not
+install that client yet.
 
 ## Local-first operational telemetry (Qimono27)
 

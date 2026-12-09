@@ -41,6 +41,16 @@ in order; tick only what actually passes.
 - [ ] After R1: fresh pwsh still renders prompt; uv policy envs persist
 - [ ] After R2: smokes pass again; winget package list unchanged semantically
 
+## SSH client (post-quantum key agreement)
+
+Run [`../scripts/install-openssh-pqc.ps1`](../scripts/install-openssh-pqc.ps1) elevated, then a **new** shell. Evidence is command output. See [`../doc/SSH-POST-QUANTUM.md`](../doc/SSH-POST-QUANTUM.md).
+
+- [ ] `Get-Command ssh.exe` source is `C:\Program Files\OpenSSH\ssh.exe`
+- [ ] `ssh -V` is OpenSSH 10 or newer
+- [ ] `ssh -G example.invalid` first `kexalgorithms` entry is `mlkem768x25519-sha256`
+- [ ] No new `sshd` service was left running
+- [ ] User keys under `~\.ssh` were not regenerated
+
 ## Budget/frozen flags
 
 - [ ] `java -version` still 25.0.3 (JBR) — Java untouched

@@ -27,6 +27,19 @@ Human + AI checklists (via the AI-listed commands, run in PowerShell).
 - [ ] `winget list --exact -q SST.opencode`
 - [ ] `Test-Path "$env:USERPROFILE\source\repos\qimono-repos\dotfiles\.git"`
 
+## SSH client (post-quantum key agreement)
+
+Not part of the `irm | iex` bootstrap. After the dotfiles repo is on disk, on
+each Windows 11 machine:
+
+- [ ] Elevated: `pwsh -ExecutionPolicy Bypass -File .\windows11\scripts\install-openssh-pqc.ps1`
+- [ ] New shell: `ssh -V` is OpenSSH 10 or newer
+- [ ] New shell: first `kexalgorithms` entry from `ssh -G example.invalid` is `mlkem768x25519-sha256`
+- [ ] `Get-Service sshd` was not newly left running
+
+Details: [`../../windows11/doc/SSH-POST-QUANTUM.md`](../../windows11/doc/SSH-POST-QUANTUM.md)
+and [`../SSH-POST-QUANTUM.md`](../SSH-POST-QUANTUM.md).
+
 ## Known traps
 
 - **No WSL / full PowerShell:** this path never shells into WSL; all tooling is

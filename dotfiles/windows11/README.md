@@ -55,12 +55,14 @@ Windows sibling of the `ubuntu-len-yog-ARM64` Linux pack.
 | [`doc/BUILD-QUANTUM-WIN_ARM64.md`](doc/BUILD-QUANTUM-WIN_ARM64.md) | **Build record** for qiskit 2.5.2 / rustworkx 0.18.1 source build (2026-09-17) |
 | [`doc/NETWORK-BUDGET.md`](doc/NETWORK-BUDGET.md) | The 1 GiB received-cap monitor: how it works, usage, caveats |
 | [`doc/TROUBLESHOOTING.md`](doc/TROUBLESHOOTING.md) | Real failures hit during provisioning + fixes |
+| [`doc/SSH-POST-QUANTUM.md`](doc/SSH-POST-QUANTUM.md) | OpenSSH 10 client; default key exchange `mlkem768x25519-sha256` |
 
 ## Quick start (this machine)
 
 ```powershell
 cd dotfiles/windows11
 .\scripts\install-core.ps1            # tier-1 winget batch (+node, emacs)
+.\scripts\install-openssh-pqc.ps1     # OpenSSH 10 client, post-quantum key exchange (elevated)
 .\scripts\install-uv-python.ps1       # real python + uv + UV_PYTHON policy
 .\scripts\setup-profile.ps1           # $PROFILE + Profile.d snippets
 .\scripts\install-quantum.ps1         # uv sync quantum-win spec -> quantum-workspace

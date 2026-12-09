@@ -7,6 +7,7 @@ This is a cross-platform dotfiles repository managing configuration files and se
 - **Cross-Platform Awareness:** Always consider the target OS when modifying or creating scripts/configurations. Be mindful of differences between bash, zsh, and PowerShell.
 - **Idempotency:** Installation and setup scripts must be idempotent. They should safely run multiple times without causing errors or duplicating configurations (e.g., check if a tool is installed before trying to install it).
 - **Non-Destructive:** Do not overwrite existing user configurations without backing them up first or prompting the user.
+- **SSH post-quantum key agreement:** Every fleet client should prefer `mlkem768x25519-sha256` (OpenSSH 10 or newer). Windows 11, x64 and ARM64: run `windows11/scripts/install-openssh-pqc.ps1` elevated. Other operating systems: follow `fleet/SSH-POST-QUANTUM.md` and meet the same acceptance test. Do not enable sshd, open port 22, or regenerate user keys as part of that change. Index: `docs/ssh-post-quantum.md`.
 
 ## Repository Structure & File Placement
 - **OS-Specific Configurations:** Place configurations and scripts that are specific to an operating system in its dedicated folder (`/ubuntu`, `/fedora`, `/windows11`, `/gnu-guix`).

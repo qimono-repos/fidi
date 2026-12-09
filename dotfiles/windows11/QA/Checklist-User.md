@@ -23,6 +23,11 @@ Human-owned gates: elevation, reboots (R1/R2), GUI, pen ticks.
 - [ ] R2: `uv run pytest tests/smoke-tests` inside quantum workspace passes
 - [ ] R2: `ollama list` (if model present) is still empty/unchanged — no big pull
 
+## SSH client
+
+- [ ] Approved the UAC prompt for `scripts\install-openssh-pqc.ps1`
+- [ ] Opened a new PowerShell and confirmed `ssh -V` reports OpenSSH 10 or newer
+
 ## Blocker escalation
 
 - [ ] Any winget FAIL exit → agent recorded it; decide retry vs defer [ ]
