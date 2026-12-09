@@ -1,6 +1,8 @@
 # Proposal: badge level 2, quantum-safe in use
 
-Status: proposed (2026-12-09).
+Status: proposed for third-party packages (2026-12-09). For Qimono (TM)'s own
+infrastructure it is already policy under the Q-day game
+(`../threat-model-qday.md`): post-quantum key exchange only, no fallback.
 
 ## The idea
 
@@ -18,9 +20,9 @@ be quantum-safe **today**, because the recording happens today.
 
 1. A crypto inventory (CycloneDX 1.6 CBOM) of what the package ships and
    configures: TLS configs, SSH configs, keys, certificates, crypto calls in code.
-2. No **key exchange** protecting long-lived data uses a classical-only group:
-   TLS must offer `X25519MLKEM768` (or another ML-KEM hybrid), SSH must offer
-   `mlkem768x25519-sha256` (or `sntrup761x25519-sha512`).
+2. No **key exchange** uses a classical-only group, and none is offered as a
+   fallback: TLS offers only ML-KEM groups (`X25519MLKEM768`), SSH offers only
+   `mlkem768x25519-sha256`. Clients that cannot do it fail (fail fast).
 3. Authentication may stay classical for now (see "state of the world"), but
    must be listed in the inventory with a migration note.
 4. Packages with no cryptography at all (ARANGXU today) pass trivially, and the
@@ -30,8 +32,8 @@ be quantum-safe **today**, because the recording happens today.
 
 - **TLS key exchange is ready.** OpenSSL 3.5 (April 2025) ships ML-KEM and
   the `X25519MLKEM768` hybrid. nginx gets it by being built against OpenSSL
-  3.5 or later; leaving `ssl_ecdh_curve` unset uses OpenSSL's default list, or
-  set `ssl_ecdh_curve X25519MLKEM768:X25519;`. A common trap: old hardening
+  3.5 or later. Qimono (TM) fail-fast setting: `ssl_protocols TLSv1.3;
+  ssl_ecdh_curve X25519MLKEM768;` (no classical group after it). A common trap: old hardening
   guides set `ssl_ecdh_curve X25519:secp384r1:prime256v1;`, which silently
   removes the hybrid. Ubuntu 24.04 ships OpenSSL 3.0 (no ML-KEM); Debian 13
   and Ubuntu 26.04 ship 3.5. Sources: https://blog.nginx.org/blog/pqc-nginx ,
@@ -54,8 +56,8 @@ be quantum-safe **today**, because the recording happens today.
 
 | Asset | Today (to be checked) | Level 2 action |
 |---|---|---|
-| qimono.online web (nginx, browser IDE) | depends on the VPS OpenSSL version | OpenSSL 3.5+, `X25519MLKEM768` first, verify with `openssl s_client -groups X25519MLKEM768` and the `$ssl_curve` log variable |
-| VPS SSH | depends on the OpenSSH version | OpenSSH 10+, confirm `mlkem768x25519-sha256` in `ssh -Q kex` and in the server's `KexAlgorithms` |
+| qimono.online web (nginx, browser IDE) | VPS on Ubuntu 26.10 (OpenSSL 3.5+) | `X25519MLKEM768` only; check that `openssl s_client -groups X25519` **fails** and `-groups X25519MLKEM768` succeeds |
+| VPS SSH | OpenSSH 10 on the VPS and on the Windows clients | `KexAlgorithms mlkem768x25519-sha256` only; sshd reachable only through the post-quantum tunnel (authentication is still classical in OpenSSH) |
 | ARANGXU | no network, no crypto | passes trivially |
 
 ## Open questions

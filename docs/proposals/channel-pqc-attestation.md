@@ -1,6 +1,7 @@
 # Proposal: post-quantum attestation of the channel itself
 
-Status: proposed (2026-12-09). Answers the question "the channel's own commits
+Status: **required for badge level 1** since 2026-12-09 (Q-day game,
+`../threat-model-qday.md`). Answers the question "the channel's own commits
 are only protected by classical signatures; how do we close that gap?"
 
 ## The gap
@@ -19,10 +20,10 @@ channel.
 
 1. **Today, already decided:** packages build from signed tarballs and the
    certificate is pinned in the channel. An attacker must forge a channel
-   commit (classical) to swap the certificate. Shor's algorithm against
-   Ed25519 needs a cryptographically relevant quantum computer, which does not
-   exist yet; the risk is future, not current.
-2. **Add now (P4): a post-quantum channel attestation.**
+   commit (classical) to swap the certificate. Under the Q-day game that is not
+   enough: with a quantum computer, forging Ed25519 is easy, so layer 2 is
+   mandatory.
+2. **Required (P1): a post-quantum channel attestation.**
    - At every channel release, compute the SHA-256 of `git archive` of the
      channel commit (avoids relying on git's SHA-1 object IDs) and sign a small
      manifest `{commit, tree_sha256, date}` with the ML-DSA release key.
@@ -31,9 +32,11 @@ channel.
    - `fidi check` and the MCP tool read `guix describe`, find the pulled commit
      of `qimono-guix-channel`, fetch its attestation, verify it with `sq`, and
      report `channel: pass/fail`.
-   - Limits, said plainly: `guix pull` does not enforce this; it is an extra
-     check that FIDI runs and reports. Trust on first use still comes from the
-     channel introduction.
+   - `guix pull` does not enforce this, so FIDI does: `fidi check` fails
+     (and `fidi` refuses to report level 1) without a valid attestation. The
+     same mechanism pins and attests the Guix revision itself.
+   - Trust on first use comes from the out-of-band certificate fingerprint
+     (`../key-policy.md`), not from the classical channel introduction.
 3. **Upstream, long term:** contribute ML-DSA support to the OpenPGP code
    Guix uses for channel authentication (and, separately, research whether
    `guix archive` can sign substitutes with ML-DSA now that libgcrypt 1.12 has

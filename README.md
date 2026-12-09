@@ -7,6 +7,10 @@ FIDI brings together a suite of Guix packages whose software signatures can be v
 
 FIDI also exposes this capability through an MCP server, allowing users and AI agents to ask whether the package suite is quantum-ready, trigger the validation, and receive the result in natural language.
 
+> **Design basis: the Q-day game** ([docs/threat-model-qday.md](docs/threat-model-qday.md)):
+> assume a quantum computer exists today and everything harvestable is already
+> harvested. Classical cryptography counts for nothing; fail fast, never fall back.
+>
 > **Status (2026-12-09, Paramaribo UTC-3): badge level 0, honestly.**
 > The verification machinery is real, but the Qimono (TM) release key has not
 > been generated yet and no release has been signed, so `fidi check` answers

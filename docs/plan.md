@@ -17,16 +17,21 @@ Ideas that are not decided yet live in `proposals/`.
 | D8 | qimono.online hosts the channel, keyring and fingerprint page; qimono.vip stays for end users | services vs landing pages |
 | D9 | Release secret key on an encrypted SD card, used only in the offline Guix lobby | `key-policy.md` |
 | D10 | kvantpreta repository archived | duplicate of FIDI |
+| D11 | The Q-day game is the design basis: a quantum computer exists today and everything harvestable is harvested | `threat-model-qday.md`; strong Ed25519 alone is worth nothing |
+| D12 | Fail fast, never fall back: no classical algorithm is offered or accepted as a fallback | a client or build that cannot do post-quantum stops |
+| D13 | Channel and Guix revision attestations are required for level 1 (no longer a proposal) | channel and Guix commits are classically signed |
+| D14 | Trust checks build with `--no-substitutes` | substitutes skip the verification and are classically signed |
+| D15 | The language rule is a Qimono (TM) policy, not a FIDI rule | it lives with Qimono (TM) policies (`proposals/language-rule.md` points there) |
 
 ## Phases
 
 | Phase | Goal | Done when |
 |---|---|---|
 | P0 | Monorepo, Guile runtime, real `pqc-verified-origin`, docs | this commit |
-| P1 | Trust foundation | `sequoia-sq-pqc` in the channel verifies an ML-DSA signature; key ceremony done; certificate embedded; channel introduction published; tamper test fails as it should |
+| P1 | Trust foundation | `sequoia-sq-pqc` (OpenSSL 3.5.7 from Guix) verifies an ML-DSA signature; key ceremony done in the lobby; certificate embedded and fingerprint on paper; Guix revision pinned and attested; channel attestation format implemented and checked by `fidi check`; tamper test fails as it should |
 | P2 | ARANGXU built by Guix | `python-arangxu` builds from a signed tarball with Guix NumPy/SciPy and its tests pass in the check phase |
 | P3 | First signed releases | `fidi-v0.1.0` and `arangxu-v0.1.0` on GitHub Releases; `fidi check` says level 1 |
-| P4 | MCP polish | MCP Inspector and Claude Code verified; optional channel attestation (`proposals/channel-pqc-attestation.md`) |
+| P4 | MCP polish | MCP Inspector and Claude Code verified; upstream ML-DSA work for Guix proposed |
 | P5 | ARANGXU M2 | fleet routing with QAOA (`arangxu/specs/m2-fleet-routing.md`) |
 
 ## What changed for ARANGXU

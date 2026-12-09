@@ -25,7 +25,7 @@ Example: ARANGXU 0.1.0. FIDI itself works the same with the whole repository
 7. **Pin hashes.** `guix hash arangxu-0.1.0.tar.gz` and
    `guix hash arangxu-0.1.0.tar.gz.sig`; put both in
    `.guix/modules/fidi/packages/arangxu.scm`, commit, push.
-8. **Prove it.** `guix pull` then `guix build python-arangxu` must succeed and
+8. **Prove it.** `guix pull` then `guix build --no-substitutes python-arangxu` must succeed and
    `fidi check` must list ARANGXU as `pass`.
 9. **Tamper test** (once per release process change): build with a modified
    tarball (`guix build --with-source=...` or a local edited copy); it must fail

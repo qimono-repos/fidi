@@ -17,6 +17,8 @@ subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code).
 5. **Guix-first.** The primary delivery vehicle is the Guix channel `qimono-guix-channel`.
 6. **Honest status.** "Quantum-ready" is always computed, never a constant string. Quantum-safe (signatures) and quantum-capable (runs quantum algorithms) are different claims and are never mixed up.
 7. **Build from signed releases.** Guix packages use signed release tarballs, not the channel tree, because channel authentication is classical only.
+8. **Q-day game.** Design as if a quantum computer exists today and every harvestable session is harvested (`docs/threat-model-qday.md`). Classical signatures and classical key exchange count for nothing.
+9. **Fail fast, never fall back.** Never add a classical fallback (key exchange group, signature, substitute, skipped check). Missing post-quantum support is an error.
 
 ## Languages
 

@@ -6,8 +6,8 @@ still unknown.
 
 | Proposal | Status |
 |---|---|
-| [badge-level-2-quantum-safe-in-use.md](badge-level-2-quantum-safe-in-use.md) | proposed |
+| [badge-level-2-quantum-safe-in-use.md](badge-level-2-quantum-safe-in-use.md) | proposed for third parties; policy for Qimono (TM) infrastructure |
 | [label-quantum-capable.md](label-quantum-capable.md) | proposed |
-| [channel-pqc-attestation.md](channel-pqc-attestation.md) | proposed |
-| [language-rule.md](language-rule.md) | under discussion |
+| [channel-pqc-attestation.md](channel-pqc-attestation.md) | required for level 1 (D13) |
+| [language-rule.md](language-rule.md) | promoted to Qimono (TM) policy (D15) |
 | [sequoia-sq-pqc-package.md](sequoia-sq-pqc-package.md) | accepted as P1 work, spec draft |

@@ -6,6 +6,9 @@ described in the `qimono-repos/dotfiles` repository, `GUIX-OS-AS-LOBBY.md`),
 with networking off. The VPS never holds secret key material; it only serves
 the public certificate.
 
+Role and day-to-day duties of the key holder: `qimono-repos/dotfiles`,
+`SD-KEY-HOLDER-README.md`.
+
 ## Why offline
 
 The whole FIDI claim is "only releases signed by this key build". Whoever holds
@@ -16,6 +19,9 @@ offline boot environment shrinks the attack surface to physical access.
 ## The key
 
 - Algorithm: ML-DSA-65+Ed25519 composite (RFC 9980), OpenPGP v6 (`--profile rfc9580`).
+  A composite signature verifies only if **both** halves verify, so a quantum
+  attacker who can forge the Ed25519 half still cannot forge the signature:
+  the ML-DSA half carries the security.
 - User ID: `Qimono (TM) release key <release@qimono.online>` (proposal).
 - Purpose: signing release tarballs only. Git commit signing and the Guix
   channel introduction use a separate classical key (Guix cannot authenticate
@@ -33,7 +39,9 @@ phantom region). A counterfeit card can silently lose the key. Therefore:
    before use and keep only cards whose real size matches the label.
 2. Card A (`QIMONO-KEY-A`) is the working copy, card B (`QIMONO-KEY-B`) the
    backup, stored in a different place.
-3. Both cards: LUKS2 encryption (`cryptsetup luksFormat`), ext4 inside,
+3. Both cards: LUKS2 encryption (`cryptsetup luksFormat`, default
+   aes-xts-plain64 with a 512-bit key, i.e. AES-256: symmetric, so it survives
+   the Q-day game), argon2id passphrase hashing, ext4 inside,
    mounted by label, never auto-mounted on a daily machine.
 4. The revocation certificate goes on both cards and on paper.
 
@@ -56,10 +64,15 @@ sq --home "$SQ_HOME" cert export --cert <FINGERPRINT> > qimono-release.cert
 Then: copy the card to card B, print the revocation certificate, copy only
 `qimono-release.cert` (public) to a transfer stick, unmount and close LUKS.
 
+Write the fingerprint **on paper** and on card B: under the Q-day game
+(`threat-model-qday.md`, rule Q5) the paper copy is the trust anchor, because
+any website can be impersonated.
+
 On the networked machine: put the certificate in `keys/qimono-release.cert`,
 run `guile scripts/embed-certificate.scm`, publish the fingerprint in
-`keys/README.md` and on `https://www.qimono.online/fidi/`, upload the
-certificate as `https://www.qimono.online/fidi/keyring.pgp`.
+`keys/README.md` and on `https://www.qimono.online/fidi/` (convenience copies,
+not anchors), upload the certificate as
+`https://www.qimono.online/fidi/keyring.pgp`.
 
 ## Signing a release
 

@@ -16,8 +16,11 @@ is correct but means no package can reach badge level 1.
 - Name `sequoia-sq-pqc`, module `(fidi packages sequoia)`.
 - Source: the sq release with post-quantum support (1.4.0 or later), Cargo
   feature `crypto-openssl` instead of `crypto-nettle`.
-- Input: OpenSSL 3.5 or later. First step: `guix show openssl` to see what
-  Guix ships; if it is older, package `openssl-3.5` in the channel.
+- Input: OpenSSL 3.5 or later. Checked on the VPS on 2026-12-09 with Guix
+  commit 28f81558522962614fdb46f8e6baa3d7f0c36340: Guix ships `openssl` 3.5.7
+  (`gnu/packages/tls.scm`), so no OpenSSL package is needed in the channel.
+  Use that variable explicitly so an older OpenSSL can never be picked (fail
+  fast).
 - Rust dependencies: generate the crate inputs with Guix's crate importer
   from sq's `Cargo.lock` (`guix import crate --lockfile=...`), the current
   Guix practice for Rust applications.

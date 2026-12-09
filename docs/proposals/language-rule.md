@@ -1,6 +1,10 @@
 # Proposal: the Qimono (TM) language rule
 
-Status: under discussion (2026-12-09). Albert's draft:
+Status: **promoted to a Qimono (TM) policy** (2026-12-09). It applies to the
+whole startup, not only FIDI, and will live in the Qimono (TM) policy
+repository once it exists. This file keeps the FIDI-specific analysis.
+
+Albert's rules:
 
 - **Rule A:** everything that can be written in a language other than Python
   should be written in a language other than Python.

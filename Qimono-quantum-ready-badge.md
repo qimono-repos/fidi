@@ -16,6 +16,11 @@ proposed level 2, `docs/proposals/badge-level-2-quantum-safe-in-use.md`).
 
 ## Level 1: post-quantum signed releases (adopted 2026-12-09)
 
+Level 1 is judged under the **Q-day game** (`docs/threat-model-qday.md`): a
+quantum computer exists today and everything harvestable has been harvested.
+Classical cryptography counts for nothing, and a missing piece is a failure,
+never a fallback.
+
 A package is at level 1 when all of these hold:
 
 1. **Post-quantum key.** The release is signed with an OpenPGP key whose
@@ -30,6 +35,12 @@ A package is at level 1 when all of these hold:
    post-quantum capable `sequoia-sq` (OpenSSL backend); a failure stops the build.
 5. **Visible in the graph.** The dependency on the FIDI utility is declared,
    so the guarantee shows up in the package graph.
+6. **Built from source.** The check builds with `--no-substitutes`: a
+   substitute would deliver the "verified" output without running the
+   verification, and substitute signatures are classical.
+7. **Attested foundation.** The Guix revision and the channel commit in use
+   carry ML-DSA attestations of their SHA-256 content
+   (`docs/proposals/channel-pqc-attestation.md`, now required).
 
 ## How to qualify
 
