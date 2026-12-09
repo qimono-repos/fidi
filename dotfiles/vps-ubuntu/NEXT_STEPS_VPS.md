@@ -158,6 +158,7 @@ Deployment requirements:
 
 - [x] Inventory existing domains, DNS, firewall rules, and ports. `qimono.vip` resolves to `194.195.126.37`, not the VPS IPv4 `179.236.239.149`; UFW is inactive; listeners were limited to SSH and loopback services.
 - [ ] Install Nginx only after defining the shared reverse-proxy layout. **Blocked:** `qimono.vip` resolves to `194.195.126.37`; the VPS public IPv4 is `179.236.239.149`.
+- [x] 2026-12-09: `qimono.online` and `www.qimono.online` now have Namecheap BasicDNS A records to `179.236.239.149` (parking CNAME and URL redirect removed). qimono.online is the services domain (Guix channel, keyring, FTP, browser IDE); qimono.vip stays for end users. TLS must follow `fleet/FAIL-FAST-PQ.md` (`X25519MLKEM768` only).
 - [ ] Route each service by hostname or path as appropriate.
 - [ ] Use TLS certificates with automated renewal.
 - [ ] Keep backend/editor/service ports private on loopback or a private interface.
