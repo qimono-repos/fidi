@@ -17,3 +17,15 @@ Winget selects the ARM64 or AMD64 package. See
 
 Other packs are one operating system, not a pair: `ubuntu-hp-pro`,
 `ubuntu-mini-pc`, `darwin`, `fedora`.
+
+## Large archives
+
+`*.tar.gz`, `*.zip`, and `*.apk` are Git LFS, not ordinary Git blobs. Do not
+delete a tracked archive to slim the tree, and do not add another copy outside
+LFS. On a new clone, install the client and fetch the files:
+
+- Windows: `pwsh -File scripts/install-git-lfs.ps1`
+- Linux and macOS: `sh scripts/install-git-lfs.sh`
+
+The OpenJDK 17 Linux x64 tarball in `downloads/` is one of those objects.
+Details: [`downloads/README.md`](downloads/README.md).
