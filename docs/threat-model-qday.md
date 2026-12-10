@@ -114,7 +114,11 @@ The weak part is **classical authentication**, not any one company:
   OpenSSH 10 made it the default; 10.1 warns when a connection is not
   post-quantum. GitHub offers post-quantum SSH key exchange too
   (`sntrup761x25519-sha512` since September 2025, `mlkem768x25519-sha256`
-  announced for 2026).
+  since 2026-10-14).
+- **Git over HTTPS**: Git has no setting to pin TLS groups, so a server without
+  ML-KEM silently gets classical X25519. Fail-fast answer: Git uses SSH only,
+  pinned to `mlkem768x25519-sha256`, with HTTPS, HTTP and git:// transports
+  disabled (`qimono-repos/dotfiles`, `scripts/git-pq/`).
 - **SSH authentication** (not fixed anywhere yet): user keys and host keys are
   Ed25519 or RSA in every released OpenSSH. In the game an attacker computes
   your private key from the public key, which every git host publishes
