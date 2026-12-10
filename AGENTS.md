@@ -36,6 +36,8 @@ subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code).
 - `Qimono-quantum-ready-badge.md`: badge level 1 criteria
 - `docs/plan.md`: agreed decisions and phases; `docs/proposals/`: ideas not adopted yet
 - `docs/key-policy.md`, `docs/release.md`, `docs/licensing.md`
+- `docs/threat-model-qday.md` (design basis), `docs/attestation.md`, `docs/howto-package-sequoia-sq-pqc.md`
+- Qimono (TM) startup policies: `qimono-repos/fundamento`
 
 ## Style
 
@@ -54,6 +56,6 @@ subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code).
 ## Commits and verification
 
 - Agent commits use the author `Claude_at_Qimono <claude@qimono.vip>` unless the human committing says otherwise.
-- Tests: `guile -L guile tests/test-mcp.scm` and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
+- Tests: `guile -L guile tests/test-mcp.scm`, `guile -L guile tests/sq-pqc-smoke.scm` (needs a PQ-capable sq) and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
 - Report exactly what ran. Say plainly what could not be verified (for example Guix package definitions when no `guix` is available).
 - Finish substantial work with a HANDOFF block (Task, Completed, Files changed, Commands run and results, Decisions, Open questions, Next step).

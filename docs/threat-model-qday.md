@@ -77,7 +77,7 @@ with any other Guix revision.
 
 | Item | Before the game | Now |
 |---|---|---|
-| Channel PQC attestation | proposal for P4 | **required for badge level 1**, P1 |
+| Channel PQC attestation | proposal for P4 | **required for badge level 1**, P1 (`attestation.md`) |
 | Guix pin plus attestation | not planned | **required**, P1 |
 | `fidi check` | `guix build <pkg>` | `guix build --no-substitutes <pkg>` plus attestation checks; any missing piece is a failure |
 | Qimono (TM) infrastructure (VPS, qimono.online) | level 2 proposal | **policy**: post-quantum key exchange only, admin access only through a post-quantum authenticated tunnel |
@@ -104,6 +104,85 @@ These are the settings, not fallbacks. Details and files live in
   certificate stays classical (no browser accepts post-quantum certificates
   yet), so per Q3 nothing served over HTTPS is trusted without an ML-DSA
   content signature.
+
+## Where the weakness really is: SSH, TLS and git hosts
+
+The weak part is **classical authentication**, not any one company:
+
+- **SSH key exchange** (what OpenSSH 10 fixed): protects the session's
+  secrecy. With `mlkem768x25519-sha256` a recorded session stays unreadable.
+  OpenSSH 10 made it the default; 10.1 warns when a connection is not
+  post-quantum. GitHub offers post-quantum SSH key exchange too
+  (`sntrup761x25519-sha512` since September 2025, `mlkem768x25519-sha256`
+  announced for 2026).
+- **SSH authentication** (not fixed anywhere yet): user keys and host keys are
+  Ed25519 or RSA in every released OpenSSH. In the game an attacker computes
+  your private key from the public key, which every git host publishes
+  (`https://github.com/<user>.keys`), and can then push as you, or pose as the
+  server. This is the same on GitHub, GitLab, Codeberg or our own VPS.
+- **HTTPS**: post-quantum key exchange is common, but server certificates are
+  classical everywhere.
+
+So moving git hosting does not fix authentication. What fixes it is rule Q3:
+FIDI never trusts a commit because of who served it or who pushed it; it
+trusts ML-DSA attestations of the content (`attestation.md`). A forged push
+to GitHub then makes `fidi check` fail instead of fooling anyone.
+
+The VPS as git origin is still useful, for privacy and control: canonical
+pushes go to the VPS over SSH inside the post-quantum tunnel (WireGuard plus
+Rosenpass), and GitHub becomes a public read-only mirror. That protects
+private repositories and push access; integrity still comes from attestations.
+
+New repositories can also use SHA-256 object IDs (GitHub offers it as a
+preview at creation; `qimono-repos/fundamento` uses it), which removes git's
+SHA-1 collision weakness. Existing repositories cannot switch in place.
+
+## What the harvest covers (more than old SSH)
+
+"Everything harvestable" is every session whose key exchange was classical:
+
+- SSH with clients or servers older than OpenSSH 9.0 for the sntrup hybrid,
+  or the Windows inbox OpenSSH 9.5 build, which had neither;
+- TLS from clients without ML-KEM: OpenSSL 3.0 machines (Ubuntu 24.04 tools
+  such as curl, git over HTTPS, pip, apt over HTTPS), older browsers, macOS
+  before Tahoe 26;
+- WireGuard and Tailscale tunnels without a post-quantum pre-shared key;
+- mail (IMAP, SMTP) and any other classical TLS service.
+
+It matters only where a secret crossed such a session, which is why the
+rotation list below is short and concrete. The other half of the fix is
+keeping every fleet machine on post-quantum defaults: Ubuntu with OpenSSL 3.5
+or newer (26.04 and later), macOS Tahoe 26 (post-quantum TLS by default in its
+networking APIs), Guix with its current OpenSSL 3.5.7, OpenSSH 10 everywhere,
+and Omarchy from 2027-01-01 (`qimono-repos/dotfiles`, `fleet/OMARCHY-2027.md`).
+
+## Substitutes, explained
+
+A Guix **substitute** is a pre-built result downloaded from a build farm
+(by default `ci.guix.gnu.org` and `bordeaux.guix.gnu.org`) instead of built on
+your machine. Guix accepts one when the server's signature on it is made by a
+key listed in `/etc/guix/acl`. Two consequences in the game:
+
+1. The signature is classical, so a forged substitute can be made to look
+   genuine.
+2. A substitute for a derivation is its finished output. If the derivation is
+   our `pqc-verified-origin`, a substitute delivers "verified" output without
+   `sq verify` ever running on your machine.
+
+Unless you changed it, you **are** using substitutes: they are on by default,
+and the lobby notes in `qimono-repos/dotfiles` mention substitute downloads
+stalling. The fix is the one you named: build everything from source.
+
+- Per command: `guix build --no-substitutes ...`, `guix pull --no-substitutes`.
+- For the whole machine: run `guix-daemon` with `--no-substitutes`, and empty
+  `/etc/guix/acl` so no server is trusted.
+- Cost: time and disk. Guix builds from a tiny bootstrap seed upward (its
+  full-source bootstrap), so the first `guix pull` and the Rust and Python
+  stacks can take many hours to a day on a small machine. Later builds reuse
+  the store.
+- Where it is required: the lobby, and any machine that builds or checks
+  releases (the VPS). Daily laptops may use substitutes, but are then not
+  trusted builders.
 
 ## Rotation checklist (Q4, the harvest)
 
