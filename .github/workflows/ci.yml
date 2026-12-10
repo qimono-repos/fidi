@@ -37,6 +37,12 @@ jobs:
           # Until the release key and attestations exist, "ready" must be false.
           grep -q '"ready":false' check.json
           test "$code" -eq 1
+      - name: Keep the check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fidi-check-report
+          path: check.json
 
   arangxu:
     name: ARANGXU unit tests
@@ -89,4 +95,13 @@ jobs:
           fi
           sq version
       - name: Smoke test (ML-DSA works, tampering and classical signatures fail)
-        run: guile -L guile --no-auto-compile tests/sq-pqc-smoke.scm
+        shell: bash
+        run: |
+          set -o pipefail
+          { sq version; guile -L guile --no-auto-compile tests/sq-pqc-smoke.scm; } 2>&1 | tee sq-pqc-smoke.log
+      - name: Keep the smoke test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sq-pqc-smoke-evidence
+          path: sq-pqc-smoke.log
