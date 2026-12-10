@@ -3,6 +3,12 @@
 
 **A Guix package suite with Sequoia-backed post-quantum signature validation and an MCP interface.**
 
+[![ci](https://github.com/qimono-repos/fidi/actions/workflows/ci.yml/badge.svg?branch=trunk)](https://github.com/qimono-repos/fidi/actions/workflows/ci.yml)
+CI builds Sequoia `sq` 1.5.1 with OpenSSL 3.5 and proves on every push that an
+ML-DSA-65+Ed25519 signature verifies, a tampered file is rejected and a
+classical signature is rejected. CI is evidence, not trust: nothing built
+there is released.
+
 FIDI brings together a suite of Guix packages whose software signatures can be validated through Sequoia. Its validation process checks the packages included in the suite and succeeds only when every included package has a valid post-quantum signature from the pinned Qimono (TM) release key.
 
 FIDI also exposes this capability through an MCP server, allowing users and AI agents to ask whether the package suite is quantum-ready, trigger the validation, and receive the result in natural language.
