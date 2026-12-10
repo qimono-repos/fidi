@@ -22,7 +22,7 @@ jobs:
     name: Guile runtime and MCP server
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Guile and guile-json
         run: sudo apt-get update && sudo apt-get install -y guile-3.0 guile-json
       - name: MCP tests
@@ -30,9 +30,10 @@ jobs:
       - name: fidi check reports an honest status (level 0 until P1 lands)
         run: |
           set +e
-          bin/fidi check --json | tee check.json
+          bin/fidi check --json > check.json
           code=$?
           set -e
+          cat check.json
           # Until the release key and attestations exist, "ready" must be false.
           grep -q '"ready":false' check.json
           test "$code" -eq 1
@@ -41,8 +42,8 @@ jobs:
     name: ARANGXU unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install NumPy and SciPy
@@ -67,7 +68,7 @@ jobs:
             libssl-dev libsqlite3-dev capnproto nettle-dev \
             guile-3.0 guile-json
           openssl version
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Rust toolchain
         run: |
           curl --proto '=https' --tlsv1.3 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
