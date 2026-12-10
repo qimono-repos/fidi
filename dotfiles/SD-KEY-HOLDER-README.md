@@ -46,12 +46,29 @@ a counterfeit card whose real flash was far smaller than its label, and data
 in the phantom region was silently lost. A key lost that way is gone.
 
 - [ ] Two new cards from a reputable seller (small is fine, 8 to 32 GB).
-- [ ] `f3probe --destructive --time-ops /dev/sdX` passes on both (real size equals label).
+- [ ] Step 0 below passes on both (`Test-KeyCard.ps1`, `test-key-card.sh`, or
+      `f3probe --destructive --time-ops /dev/sdX` on Linux).
 - [ ] Both formatted LUKS2 (`cryptsetup luksFormat --type luks2`; defaults give
       AES-256 XTS and argon2id, symmetric crypto that survives the Q-day game).
 - [ ] Filesystem labels `QIMONO-KEY-A` and `QIMONO-KEY-B`.
 - [ ] A transfer stick, separate from the key cards, for tarballs in and signatures out.
 - [ ] Paper: fingerprint and revocation certificate, stored with card B.
+
+## Step 0: test the new cards (any fleet machine, no key involved)
+
+This is the only part that may run on a normal, networked machine, because it
+touches no key material: it only proves the cards are genuine. Insert the new,
+empty card and run, from a clone of this repository:
+
+| Machine | Command |
+|---|---|
+| Windows (Yoga) | `.\scripts\key-holder\Test-KeyCard.ps1 -DriveLetter E`, eject and reinsert, then `-Verify`, then `-Cleanup` |
+| macOS (MacBook, Mac mini) or Linux | `bash scripts/key-holder/test-key-card.sh write /Volumes/CARD`, eject and reinsert, then `verify`, then `cleanup` (needs `brew install f3` or `apt install f3`) |
+
+Both fill the card with test data and read it back after a re-insert (so the
+read comes from the card, not from the cache). Any lost or corrupted data
+rejects the card. Do not format the card with LUKS or put anything else on it
+from these machines; that happens in the lobby.
 
 ## Lobby preparation (to do)
 

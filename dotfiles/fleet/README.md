@@ -125,3 +125,8 @@ install that client yet.
 No bootstrap integration, auto-upload, or privileged changes. Battery runtime depends on firmware and workload; absent sensors are not zero battery. ICMP and example.com HTTPS checks are separate signals, neither guarantees availability of MIT/GitHub/AI services. Network checks contact public endpoints. Test on each physical host, not merely a container. Scripts are initial untested-on-fleet implementations.
 
 December transition goals: one native Guix System citizen host plus removable rescue lobby; stage Omarchy replacement of Ubuntu only after backups, hardware/architecture compatibility checks and rollback validation. Existing Ubuntu bootstrap and lobby recovery instructions remain operational until replacement is tested. Offline clones, reference materials and notebooks are the outage fallback.
+
+## Quantum-ready security
+
+- [FAIL-FAST-PQ.md](FAIL-FAST-PQ.md): post-quantum only, no fallback; check with `vps-ubuntu/scripts/check-pq-fail-fast.sh`.
+- [OMARCHY-2027.md](OMARCHY-2027.md): Omarchy joins the fleet on 2027-01-01 (brainstorm).

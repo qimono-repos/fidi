@@ -79,6 +79,16 @@ tunnel whose authentication is post-quantum:
   console and SSH) so an attacker would have to impersonate both.
 - First check: `apt show rosenpass` on Ubuntu 26.10 and `guix show rosenpass`.
 
+## Automated check on the VPS
+
+`vps-ubuntu/scripts/check-pq-fail-fast.sh` runs every test below (OpenSSL
+version, nginx pins, live TLS handshakes where classical groups must FAIL, sshd
+key exchange, classical client refused) and exits 1 on any failure:
+
+```sh
+sudo bash vps-ubuntu/scripts/check-pq-fail-fast.sh --host qimono.online
+```
+
 ## Acceptance tests (negative tests included)
 
 Fail fast means testing that the classical path **fails**:
