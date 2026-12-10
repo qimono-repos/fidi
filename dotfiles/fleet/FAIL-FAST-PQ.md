@@ -79,6 +79,12 @@ tunnel whose authentication is post-quantum:
   console and SSH) so an attacker would have to impersonate both.
 - First check: `apt show rosenpass` on Ubuntu 26.10 and `guix show rosenpass`.
 
+## Git on every machine
+
+`scripts/git-pq/` (PowerShell and bash): Git 2.56.1+, OpenSSH 10+, SSH pinned to
+`mlkem768x25519-sha256`, HTTPS/HTTP/git:// transports disabled, live proof
+against github.com. See `scripts/git-pq/README.md`.
+
 ## Automated check on the VPS
 
 `vps-ubuntu/scripts/check-pq-fail-fast.sh` runs every test below (OpenSSL
