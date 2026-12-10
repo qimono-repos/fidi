@@ -1,0 +1,91 @@
+# FIDI continuous integration by Qimono (TM).
+#
+# CI is evidence, not trust: runners download toolchains over classical TLS
+# and use substitutes-like binaries, so nothing built here is ever released or
+# trusted (docs/threat-model-qday.md, Q6). What CI proves is behaviour: the
+# tests pass, and a post-quantum sq really verifies ML-DSA and really rejects
+# tampering and classical signatures. Fail fast: any step failing fails the job.
+
+name: ci
+
+on:
+  push:
+    branches: [trunk]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guile:
+    name: Guile runtime and MCP server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Guile and guile-json
+        run: sudo apt-get update && sudo apt-get install -y guile-3.0 guile-json
+      - name: MCP tests
+        run: FIDI_ROOT="$PWD" guile -L guile --no-auto-compile tests/test-mcp.scm
+      - name: fidi check reports an honest status (level 0 until P1 lands)
+        run: |
+          set +e
+          bin/fidi check --json | tee check.json
+          code=$?
+          set -e
+          # Until the release key and attestations exist, "ready" must be false.
+          grep -q '"ready":false' check.json
+          test "$code" -eq 1
+
+  arangxu:
+    name: ARANGXU unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy and SciPy
+        run: python -m pip install numpy scipy
+      - name: Unit tests
+        working-directory: arangxu
+        run: python -m unittest discover -s tests -v
+
+  sq-pqc:
+    name: Post-quantum sq smoke test (OpenSSL 3.5 backend)
+    runs-on: ubuntu-latest
+    # Debian 13 (trixie) ships OpenSSL 3.5, which Sequoia needs for ML-DSA.
+    container: debian:trixie
+    env:
+      SQ_VERSION: "1.5.1"
+    steps:
+      - name: Build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates curl git build-essential pkg-config clang \
+            libssl-dev libsqlite3-dev capnproto nettle-dev \
+            guile-3.0 guile-json
+          openssl version
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: |
+          curl --proto '=https' --tlsv1.3 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo/bin/sq
+          key: sq-${{ env.SQ_VERSION }}-openssl-trixie-v1
+      - name: Build sq with the OpenSSL backend
+        run: |
+          if ! sq version 2>/dev/null | grep -qi openssl; then
+            cargo install --locked sequoia-sq --version "$SQ_VERSION" \
+              --no-default-features --features crypto-openssl
+          fi
+          sq version
+      - name: Smoke test (ML-DSA works, tampering and classical signatures fail)
+        run: guile -L guile --no-auto-compile tests/sq-pqc-smoke.scm
