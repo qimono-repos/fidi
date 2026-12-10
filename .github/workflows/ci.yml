@@ -89,7 +89,7 @@ jobs:
           key: sq-${{ env.SQ_VERSION }}-openssl-trixie-v1
       - name: Build sq with the OpenSSL backend
         run: |
-          if ! sq version 2>/dev/null | grep -qi openssl; then
+          if ! sq version 2>&1 | grep -qi openssl; then
             cargo install --locked sequoia-sq --version "$SQ_VERSION" \
               --no-default-features --features crypto-openssl
           fi
