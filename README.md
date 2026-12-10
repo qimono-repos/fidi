@@ -28,6 +28,18 @@ Esperanto infinitive verbs end in `-i`:
 
 FIDI names an action rather than an abstract concept. Trust is something the suite puts into practice through verifiable package signatures.
 
+## About the mascot
+
+The secretary bird is FIDI’s guardian.
+
+It is a terrestrial hunter, not a floating mythical creature. Its long legs, upright posture and distinctive crest give it a silhouette that is immediately recognisable. The metaphor is a guardian with its feet on the ground:
+
+- Vigilance: constantly observing its surroundings.
+- Precision: deliberate, controlled action rather than brute force.
+- Protection: a territorial guardian that takes threats seriously.
+
+The bird remains a bird. Its natural anatomy already carries the guardian personality. In the illustration one foot is firmly planted on the rock, reinforcing the idea of trust that is grounded and verifiable.
+
 ## The FIDI claim
 
 **Software whose origin and integrity are validated for quantum-readiness, and whose status can be checked at any time.**
@@ -45,38 +57,20 @@ signature verifies. The exact criteria are in
 | FIDI | trust layer: verifier, suite check, MCP server, Guix utilities | Guile | `fidi` |
 | [ARANGXU](arangxu/README.md) | lowest-energy arrangements: H2 ground state with exact diagonalization and VQE (fleet routing with QAOA next) | Python (NumPy, SciPy) | `python-arangxu` |
 
-`fidi-suite` installs every member and builds only when every member verifies.
+## How it works
 
-ARANGXU is also **quantum-capable** (it runs quantum algorithms on a simulator).
-That is a different property from quantum-safe; see
-[docs/proposals/label-quantum-capable.md](docs/proposals/label-quantum-capable.md).
+FIDI is a Guix channel that carries a post-quantum verification policy.
 
-## Repository layout (monorepo, branch `trunk`)
-
-```
-.guix-channel, .guix/modules/fidi/packages/   the Guix channel (Guile)
-guile/fidi/                                   FIDI runtime: suite check, MCP server
-bin/fidi                                      command line: fidi check | fidi mcp
-arangxu/                                      ARANGXU, a suite member (Python)
-keys/                                         public release certificate (no secrets, ever)
-docs/                                         plan, key policy, release, licensing, proposals
-tests/                                        Guile tests
-```
-
-## Sequoia-backed validation
-
-FIDI uses Sequoia's OpenPGP tooling (`sequoia-sq`) as the foundation of its validation workflow.
-
-- `pqc-verified-origin` (in `(fidi packages utilities)`) wraps a release tarball and its detached signature in a derivation that runs `sq verify` against the pinned certificate. Hard fail: if verification fails, nothing builds.
-- Packages build from **signed release tarballs**, not from the channel's working tree, because Guix authenticates channel commits with classical signatures only.
-- Post-quantum verification needs Sequoia's OpenSSL backend (OpenSSL 3.5 or later). Guix's own `sequoia-sq` uses Nettle, so FIDI ships a `sequoia-sq-pqc` variant (phase P1, [spec](docs/proposals/sequoia-sq-pqc-package.md)).
+- Packages are built only from **signed release tarballs**.
+- The signature must verify with the pinned Qimono (TM) release key (ML-DSA-65+Ed25519).
+- Verification is a hard fail: if it fails, nothing builds.
+- Post-quantum verification uses Sequoia's OpenSSL backend (OpenSSL 3.5 or later). Guix's own `sequoia-sq` uses Nettle, so FIDI ships a `sequoia-sq-pqc` variant.
 
 FIDI is an independent Qimono project that uses Sequoia tooling.
 
 ## The FIDI MCP (Guile)
 
-`fidi mcp` is a Model Context Protocol server written in Guile directly against
-the protocol (JSON-RPC 2.0 over stdio, revision 2025-11-25 lifecycle). Tools:
+`fidi mcp` is a Model Context Protocol server written in Guile directly against the protocol (JSON-RPC 2.0 over stdio, revision 2025-11-25 lifecycle). Tools:
 
 | Tool | Does |
 |---|---|
@@ -90,9 +84,7 @@ Example MCP client entry:
 { "command": "fidi", "args": ["mcp"] }
 ```
 
-From a checkout: `bin/fidi mcp` (needs `guile` and `guile-json`; set
-`FIDI_ARANGXU="python3 -m arangxu"` and `PYTHONPATH=arangxu/src` to run ARANGXU
-from source).
+From a checkout: `bin/fidi mcp` (needs `guile` and `guile-json`; set `FIDI_ARANGXU="python3 -m arangxu"` and `PYTHONPATH=arangxu/src` to run ARANGXU from source).
 
 ## Guix channel
 
@@ -105,29 +97,19 @@ This repository is a Guix channel. Recommended name when you add it:
   (branch "trunk"))
 ```
 
-A channel introduction (first signed commit and key fingerprint) will be
-published with the first release, after the key ceremony.
+A channel introduction (first signed commit and key fingerprint) will be published with the first release, after the key ceremony.
 
 ## Public key
 
-The release certificate is embedded in the channel
-(`(fidi packages keyring)`) and published at
-`https://www.qimono.online/fidi/keyring.pgp`. Its fingerprint is listed on
-www.qimono.online and in this README, two independent places. The secret key
-lives offline on an encrypted SD card and is only used inside the Guix lobby
-([docs/key-policy.md](docs/key-policy.md)).
+The release certificate is embedded in the channel (`(fidi packages keyring)`) and published at `https://www.qimono.online/fidi/keyring.pgp`. Its fingerprint is listed on www.qimono.online and in this README, two independent places. The secret key lives offline on an encrypted SD card and is only used inside the Guix lobby ([docs/key-policy.md](docs/key-policy.md)).
 
 ## Qimono quantum-ready badge
 
-FIDI is designed so other developers can win the **Qimono quantum-ready badge**
-with minimal effort: wrap your source with `pqc-verified-origin`, sign your
-release with a post-quantum key that `sq verify` accepts, and the quantum-ready
-property becomes part of the package graph.
+FIDI is designed so other developers can win the **Qimono quantum-ready badge** with minimal effort: wrap your source with `pqc-verified-origin`, sign your release with a post-quantum key that `sq verify` accepts, and the quantum-ready property becomes part of the package graph.
 
 ## Licence
 
-AGPL-3.0-or-later for the whole repository ([LICENSE](LICENSE),
-[docs/licensing.md](docs/licensing.md)).
+AGPL-3.0-or-later for the whole repository ([LICENSE](LICENSE), [docs/licensing.md](docs/licensing.md)).
 
 ## FIDI — by Qimono
 
