@@ -32,7 +32,7 @@ FIDI names an action rather than an abstract concept. Trust is something the sui
 
 The secretary bird is FIDI’s guardian.
 
-It is a terrestrial hunter, not a floating mythical creature. Its long legs, upright posture and distinctive crest give it a silhouette that is immediately recognisable. The metaphor is a guardian with its feet on the ground:
+It is terrestrial hunter bird, endemic to Africa. Its long legs, upright posture eagle-like head and distinctive crest give it a silhouette that is immediately recognisable. The metaphor is a guardian with its feet on the ground:
 
 - Vigilance: constantly observing its surroundings.
 - Precision: deliberate, controlled action rather than brute force.
