@@ -54,6 +54,8 @@ Reconnect SSH after provisioning to start in the managed Zsh environment.
 
 Oh My Posh is installed to `~/.local/bin` through its official installer as an optional, idempotent stage. The Catppuccin theme and Zsh initialization are version-controlled in the Stow package; the prompt degrades gracefully if installation fails. Nerd Font installation belongs on the local terminal client, not on this headless VPS.
 
+Fastfetch is shown **once on every interactive connection** (SSH login → shell launch) and reprinted on every `clear`/`cls`, matching the rest of the fleet. The mechanism is the Stow-managed snippet `stow-source/shell/.zshrc.d/42-fastfetch.zsh` (one-shot `precmd` hook + interactive `clear` function — never a bare `fastfetch` line appended to `.zshrc`). Restore/repair with `./scripts/install-fastfetch.sh` (idempotent; `--dry-run` to preview).
+
 ## Codex and OpenCode
 
 The provisioner installs the official MongoDB Atlas CLI (`atlas`) and verifies

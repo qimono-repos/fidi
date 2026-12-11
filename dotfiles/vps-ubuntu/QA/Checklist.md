@@ -9,6 +9,8 @@ Run on `root@179.236.239.149` unless noted.
 - [ ] `./scripts/bootstrap.sh` — completes without `MISS`
 - [ ] `codex --version` and `opencode --version` — both resolve
 - [ ] `exec bash` then `command -v codex opencode` — both on PATH
+- [ ] `./scripts/install-fastfetch.sh` — reports binary + zsh snippet `OK`
+- [ ] New interactive shell prints fastfetch once; `clear`/`cls` reprints it
 
 ## Secrets
 
