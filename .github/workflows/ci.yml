@@ -13,6 +13,9 @@ on:
     branches: [trunk]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Mondays 09:17 UTC: a weekly data point for the post-quantum whitelist.
+    - cron: "17 9 * * 1"
 
 permissions:
   contents: read
@@ -105,3 +108,26 @@ jobs:
         with:
           name: sq-pqc-smoke-evidence
           path: sq-pqc-smoke.log
+
+  pq-whitelist:
+    name: Post-quantum whitelist (probe public hosts with ML-KEM only)
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates openssl guile-3.0 git
+          openssl version
+      - uses: actions/checkout@v5
+      - name: Probe
+        run: guile -L guile --no-auto-compile scripts/pq-probe.scm lab/pq-probe-hosts.txt pq-out
+      - name: Job summary
+        if: always()
+        run: cat pq-out/pq-whitelist.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the whitelist
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pq-whitelist
+          path: pq-out/

@@ -11,3 +11,4 @@ still unknown.
 | [channel-pqc-attestation.md](channel-pqc-attestation.md) | required for level 1 (D13) |
 | [language-rule.md](language-rule.md) | promoted to Qimono (TM) policy (D15) |
 | [sequoia-sq-pqc-package.md](sequoia-sq-pqc-package.md) | accepted as P1 work, spec draft |
+| [pq-only-handshake-lab.md](pq-only-handshake-lab.md) | proposed; L0 (whitelist probe in CI) implemented |

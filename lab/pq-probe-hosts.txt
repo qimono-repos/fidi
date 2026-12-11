@@ -1,0 +1,54 @@
+# Hosts for the Qimono (TM) post-quantum whitelist (scripts/pq-probe.scm).
+# One host per line. Grouped by why we care; add freely.
+
+# Qimono (TM) itself
+qimono.online
+qimono.vip
+
+# Code, packages and supply chain
+github.com
+codeberg.org
+gitlab.com
+guix.gnu.org
+ci.guix.gnu.org
+kernel.org
+pypi.org
+crates.io
+registry.npmjs.org
+deb.debian.org
+ubuntu.com
+brew.sh
+
+# Certificates and crypto
+letsencrypt.org
+acme-v02.api.letsencrypt.org
+
+# Cloud
+kms.us-east-1.amazonaws.com
+s3.amazonaws.com
+aws.amazon.com
+cloudflare.com
+azure.microsoft.com
+cloud.google.com
+
+# Quantum computing
+quantum.cloud.ibm.com
+qiskit.org
+ionq.com
+rigetti.com
+mit.edu
+
+# AI
+anthropic.com
+openai.com
+
+# Everyday
+google.com
+youtube.com
+wikipedia.org
+linkedin.com
+slack.com
+apple.com
+microsoft.com
+namecheap.com
+hostinger.com
