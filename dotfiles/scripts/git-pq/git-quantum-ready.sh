@@ -66,9 +66,21 @@ install_pkgs() { # $@ = package names (git, openssh)
       # Fleet rule: on Linux the trusted way to get current tools is Guix
       # (distro packages may lag the minimum version).
       command -v guix >/dev/null 2>&1 || stop_now "guix is missing; on Linux the fleet installs current git and openssh with Guix."
+      # A stale Guix only offers stale packages: pull when the channel's git
+      # is older than the minimum, then use the freshly pulled guix.
+      gv=$(guix show git 2>/dev/null | sed -n 's/^version: //p' | head -n1)
+      if [ -z "$gv" ] || ! ver_ge "$gv" "$MIN_GIT"; then
+        info "Guix offers git ${gv:-?}; running guix pull (this can take a while)..."
+        guix pull || stop_now "guix pull failed"
+        [ -x "$HOME/.config/guix/current/bin/guix" ] && PATH="$HOME/.config/guix/current/bin:$PATH"
+        hash -r
+        gv=$(guix show git 2>/dev/null | sed -n 's/^version: //p' | head -n1)
+        { [ -n "$gv" ] && ver_ge "$gv" "$MIN_GIT"; } || stop_now "even after guix pull, Guix offers git ${gv:-?} (< $MIN_GIT). Wait for Guix to package it; do not fall back."
+      fi
       guix install "$@" || stop_now "guix install $* failed"
       # shellcheck disable=SC1091
       [ -f "$HOME/.guix-profile/etc/profile" ] && . "$HOME/.guix-profile/etc/profile"
+      PATH="$HOME/.guix-profile/bin:$PATH"
       ;;
     *) stop_now "unsupported system $(uname -s)" ;;
   esac
