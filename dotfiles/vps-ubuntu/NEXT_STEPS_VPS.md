@@ -157,10 +157,11 @@ Deployment requirements:
 #### Nginx and TLS
 
 - [x] Inventory existing domains, DNS, firewall rules, and ports. `qimono.vip` resolves to `194.195.126.37`, not the VPS IPv4 `179.236.239.149`; UFW is inactive; listeners were limited to SSH and loopback services.
-- [ ] Install Nginx only after defining the shared reverse-proxy layout. **Blocked:** `qimono.vip` resolves to `194.195.126.37`; the VPS public IPv4 is `179.236.239.149`.
 - [x] 2026-12-09: `qimono.online` and `www.qimono.online` now have Namecheap BasicDNS A records to `179.236.239.149` (parking CNAME and URL redirect removed). qimono.online is the services domain (Guix channel, keyring, FTP, browser IDE); qimono.vip stays for end users. TLS must follow `fleet/FAIL-FAST-PQ.md` (`X25519MLKEM768` only).
+- [x] 2026-12-11: Installed Nginx for `qimono.online` via `vps-ubuntu/scripts/setup-nginx-pq.sh --email albert@qimono.vip`: HTTP is ACME challenge + 301 only; HTTPS is TLSv1.3 with `X25519MLKEM768` only, and TLS 1.2 is removed even from the stock `nginx.conf`. Live handshakes negotiate ML-KEM and refuse X25519/P-256; `check-pq-fail-fast.sh` reports 10/10. Pre-run snapshot: `/root/pq-prerun-20261211T033101Z/`. The shared reverse-proxy layout for `qimono.vip` is still open (**blocked:** it resolves to `194.195.126.37`).
+- [x] 2026-12-11: Let's Encrypt ECDSA certificate for `qimono.online` (expires 2027-03-11); certbot installed its automatic renewal timer.
+- [x] 2026-12-11: Applied `fleet/pq-only/sshd_config.d/10-qimono-pq-only.conf` (only `mlkem768x25519-sha256`; 256-bit ciphers/MACs). Validated with `sshd -t` then reloaded; a classical `curve25519-sha256` client is refused. Rollback: `rm /etc/ssh/sshd_config.d/10-qimono-pq-only.conf && sshd -t && systemctl reload ssh`.
 - [ ] Route each service by hostname or path as appropriate.
-- [ ] Use TLS certificates with automated renewal.
 - [ ] Keep backend/editor/service ports private on loopback or a private interface.
 - [ ] Ensure proxy configuration changes are validated before reload.
 - [ ] Preserve SSH access and a known-good configuration during changes.
