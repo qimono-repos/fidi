@@ -76,6 +76,32 @@ patched_for() {
 git_version() { command -v git >/dev/null 2>&1 && git --version 2>/dev/null | sed -n 's/[^0-9]*\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p'; }
 ssh_version() { "$1" -V 2>&1 | sed -n 's/.*OpenSSH[^0-9]*\([0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' | head -n1; }
 
+# The Git maintainer's OpenPGP key, for Guix's signature check of the
+# upstream tarball. Taken from the signed tag 'junio-gpg-pub' in git.git
+# (path 1) and accepted only if its fingerprint matches the pin (path 2,
+# also the primary key id that keyservers return). RSA: classical, so this is
+# tamper evidence today, not proof under the Q-day game.
+GIT_MAINTAINER_FPR="96E07AF25771955980DAD10020D04E5A713660A7"
+GIT_SIGNING_SUBKEY="E1F036B1FEE7221FC778ECEFB0B5E88696AFE6CB"
+import_git_maintainer_key() {
+  ring="$HOME/.config/guix/gpg/trustedkeys.kbx"
+  if gpg --no-default-keyring --keyring "$ring" --list-keys "$GIT_MAINTAINER_FPR" >/dev/null 2>&1; then
+    return 0
+  fi
+  tmp=$(mktemp -d)
+  git -C "$tmp" init -q &&
+    git -C "$tmp" fetch -q --depth=1 https://github.com/git/git refs/tags/junio-gpg-pub:refs/tags/junio-gpg-pub &&
+    git -C "$tmp" cat-file blob 'junio-gpg-pub^{}' > "$tmp/key.asc" ||
+    { rm -rf "$tmp"; stop_now "could not fetch the Git maintainer key (tag junio-gpg-pub)"; }
+  fpr=$(gpg --show-keys --with-colons "$tmp/key.asc" 2>/dev/null | awk -F: '$1=="fpr"{print $10; exit}')
+  [ "$fpr" = "$GIT_MAINTAINER_FPR" ] || { rm -rf "$tmp"; stop_now "maintainer key fingerprint '$fpr' does not match the pin $GIT_MAINTAINER_FPR"; }
+  gpg --show-keys --with-colons "$tmp/key.asc" | grep -q "$GIT_SIGNING_SUBKEY" || { rm -rf "$tmp"; stop_now "signing subkey $GIT_SIGNING_SUBKEY missing from the maintainer key"; }
+  mkdir -p "$(dirname "$ring")"
+  gpg --no-default-keyring --keyring "$ring" --import "$tmp/key.asc" >/dev/null 2>&1 || { rm -rf "$tmp"; stop_now "could not import the maintainer key into $ring"; }
+  rm -rf "$tmp"
+  info "imported Git maintainer key $GIT_MAINTAINER_FPR into $ring"
+}
+
 install_pkgs() { # $@ = package names (git, openssh)
   case "$(uname -s)" in
     Darwin)
@@ -103,6 +129,7 @@ install_pkgs() { # $@ = package names (git, openssh)
         # upstream release of the same series; Guix fetches it and checks the
         # upstream OpenPGP signature where its updater supports that.
         want=$(patched_for "$gv"); [ -n "$want" ] || want="2.56.1"
+        import_git_maintainer_key
         info "Guix still offers git ${gv:-?}; building git $want with --with-version"
         guix install git --with-version="git=$want" || stop_now "guix could not build git $want. Fail fast: no unpatched fallback."
       fi
