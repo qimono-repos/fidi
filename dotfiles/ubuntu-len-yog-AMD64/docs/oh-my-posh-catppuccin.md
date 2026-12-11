@@ -80,6 +80,22 @@ if command -v oh-my-posh >/dev/null 2>&1; then
 fi
 ```
 
+### Before you trust the prompt (gotchas)
+
+- **`--config` is a global flag.** It must precede the subcommand:
+  `oh-my-posh --config ~/.config/oh-my-posh/catppuccin.omp.json print primary`.
+  After the subcommand it is silently ignored, so you get the *default* prompt and
+  it looks "wrong/minimal".
+- **Verify in a real TTY.** `zsh -c` is non-interactive and does not exercise the
+  prompt/`precmd` path. Use a pseudo-TTY (`script -qec 'zsh -i' /dev/null`, feed
+  `exit`) or simply open a new terminal.
+- **Nerd Font is a client concern.** Diamonds and OS/branch/folder icons need
+  Caskaydia Cove Nerd Font on the terminal you *view from*; a headless host cannot
+  supply it, and a missing font shows boxes (see the Windows `TROUBLESHOOTING.md`).
+- **Keep theme copies byte-identical.** Past drift used `"options"` vs
+  `"properties"` and schema `version` 3 vs 4. OMP 31.9.1 still honours `options`,
+  but the canonical shared copy is the `version: 4` file (also used by `vps-ubuntu`).
+
 ### Verification Command
 Run the following to verify prompt generation:
 
