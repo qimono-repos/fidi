@@ -12,8 +12,8 @@ key agreement.
 This is session key agreement. Do not generate new user keys, replace host
 keys, or rewrite `authorized_keys` for this task. Signatures are unchanged.
 
-Windows is scripted. Linux and macOS are not. An agent on those hosts does
-the equivalent upgrade and then uses the same acceptance test.
+All three are scripted now. Windows: `windows-len-yog-ARM64/scripts/install-openssh-pqc.ps1`.
+macOS and Ubuntu (Homebrew): `scripts/ssh-pq/install-openssh-pqc.sh` (see below).
 
 ## Definition of done
 
@@ -68,6 +68,24 @@ when that machine uses Git. The PATH change does not replace it. Details are
 in the Windows doc.
 
 ## Linux and macOS
+
+Scripted since 2026-12-11 for the machines that have Homebrew:
+
+```bash
+bash scripts/ssh-pq/install-openssh-pqc.sh                 # as your user: client, fix and verify
+bash scripts/ssh-pq/install-openssh-pqc.sh --check-only    # verify only
+sudo bash scripts/ssh-pq/install-openssh-pqc.sh --server   # Ubuntu machines running sshd
+```
+
+Client mode installs Homebrew OpenSSH 10+ when the login shell's ssh is older,
+puts Homebrew first in that shell's PATH, installs the fail-fast client pin
+(`~/.ssh/config.d/10-qimono-pq-only.conf`, included at the top of
+`~/.ssh/config`), and proves a live `mlkem768x25519-sha256` handshake with
+github.com. Server mode needs the distro's openssh-server 9.9+ (Homebrew cannot
+replace sshd); older releases stop with a pointer to the release upgrade.
+Then rerun `scripts/git-pq/git-quantum-ready.sh`.
+
+Manual steps for a host without Homebrew:
 
 Do not run the PowerShell script, and do not install
 `Microsoft.OpenSSH.Preview` on these hosts.
