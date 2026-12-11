@@ -13,7 +13,7 @@ anything.
 
 ## What it enforces
 
-1. **Git 2.56.1 or newer** (the threshold is one constant at the top of each
+1. **Git with the 2026-11-10 security fixes**: 2.56.1, or the patched release of your series (2.55.1, 2.54.1, 2.53.1, 2.52.1, 2.51.3, 2.50.2). The list is one constant at the top of each
    script). Older or missing: installs it (winget `Git.Git` on Windows,
    Homebrew on macOS, Guix on Linux), then checks again.
 2. **OpenSSH 10 or newer** as the ssh Git runs (Windows: Win32-OpenSSH 10

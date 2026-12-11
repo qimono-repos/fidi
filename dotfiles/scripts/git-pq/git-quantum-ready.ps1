@@ -43,6 +43,14 @@ if (Get-Variable -Name PSNativeCommandUseErrorActionPreference -ErrorAction Sile
 }
 
 $MinGit = [version]'2.56.1'
+# Patched release per series (2026-11-10 security release, six CVEs).
+$PatchedSeries = @('2.50.2','2.51.3','2.52.1','2.53.1','2.54.1','2.55.1','2.56.1') | ForEach-Object { [version]$_ }
+function Test-GitPatched([version]$v) {
+    if (-not $v) { return $false }
+    $same = $PatchedSeries | Where-Object { $_.Major -eq $v.Major -and $_.Minor -eq $v.Minor }
+    if ($same) { return ($v -ge $same) }
+    return ($v -ge [version]'2.57.0')
+}
 $MinSsh = [version]'10.0'
 $Kex = 'mlkem768x25519-sha256'
 
@@ -97,7 +105,7 @@ if ($CheckOnly) { Write-Host "Mode: check only (no installs, no config changes)"
 # ---------------------------------------------------------------- 1. Git version
 Write-Host "`n== 1. Git version (minimum $MinGit)"
 $gitVersion = Get-GitVersion
-if (-not $gitVersion -or $gitVersion -lt $MinGit) {
+if (-not (Test-GitPatched $gitVersion)) {
     $found = if ($gitVersion) { "Git $gitVersion" } else { 'no Git' }
     if ($CheckOnly) { Stop-Now "$found found; $MinGit or newer is required." }
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
@@ -113,7 +121,7 @@ if (-not $gitVersion -or $gitVersion -lt $MinGit) {
     }
     Update-ProcessPath
     $gitVersion = Get-GitVersion
-    if (-not $gitVersion -or $gitVersion -lt $MinGit) {
+    if (-not (Test-GitPatched $gitVersion)) {
         Stop-Now "After winget, Git is still $gitVersion. Install Git for Windows $MinGit or newer, then rerun."
     }
 }

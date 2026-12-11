@@ -12,7 +12,7 @@
 #              and git:// are therefore disabled; https://github.com/ is
 #              rewritten to SSH.
 #
-# Steps: 1. Git >= MIN_GIT (else install: Homebrew on macOS, Guix on Linux,
+# Steps: 1. Git with the 2026-11-10 fixes (else install: Homebrew on macOS, Guix on Linux,
 #           then re-check). 2. ssh >= 10.0 (else install the same way).
 #        3. Global Git config. 4. Live proof against github.com.
 # Any failure: exit 1.
@@ -24,7 +24,10 @@
 
 set -u
 
-MIN_GIT="2.56.1"
+# Patched release per series for the 2026-11-10 security release (six CVEs,
+# CVE-2026-111760 and friends). Any newer minor series is fine.
+PATCHED_SERIES="2.50.2 2.51.3 2.52.1 2.53.1 2.54.1 2.55.1 2.56.1"
+MIN_GIT="2.56.1 (or the patched release of your series: $PATCHED_SERIES)"
 MIN_SSH="10.0"
 KEX="mlkem768x25519-sha256"
 TEST_HOST="github.com"
@@ -53,6 +56,23 @@ ver_ge() {
     exit 0 }'
 }
 
+# git_ok VERSION: true when VERSION carries the 2026-11-10 security fixes.
+git_ok() {
+  v="$1"; [ -n "$v" ] || return 1
+  series=$(echo "$v" | cut -d. -f1,2)
+  for p in $PATCHED_SERIES; do
+    if [ "$(echo "$p" | cut -d. -f1,2)" = "$series" ]; then ver_ge "$v" "$p"; return; fi
+  done
+  ver_ge "$series" "2.57"   # newer series than the list: fine; older: not fixed
+}
+# patched_for VERSION: the patched release in VERSION's series (empty if none).
+patched_for() {
+  series=$(echo "$1" | cut -d. -f1,2)
+  for p in $PATCHED_SERIES; do
+    [ "$(echo "$p" | cut -d. -f1,2)" = "$series" ] && { echo "$p"; return; }
+  done
+}
+
 git_version() { command -v git >/dev/null 2>&1 && git --version 2>/dev/null | sed -n 's/[^0-9]*\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p'; }
 ssh_version() { "$1" -V 2>&1 | sed -n 's/.*OpenSSH[^0-9]*\([0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' | head -n1; }
 
@@ -69,15 +89,23 @@ install_pkgs() { # $@ = package names (git, openssh)
       # A stale Guix only offers stale packages: pull when the channel's git
       # is older than the minimum, then use the freshly pulled guix.
       gv=$(guix show git 2>/dev/null | sed -n 's/^version: //p' | head -n1)
-      if [ -z "$gv" ] || ! ver_ge "$gv" "$MIN_GIT"; then
+      if ! git_ok "$gv"; then
         info "Guix offers git ${gv:-?}; running guix pull (this can take a while)..."
         guix pull || stop_now "guix pull failed"
         [ -x "$HOME/.config/guix/current/bin/guix" ] && PATH="$HOME/.config/guix/current/bin:$PATH"
         hash -r
         gv=$(guix show git 2>/dev/null | sed -n 's/^version: //p' | head -n1)
-        { [ -n "$gv" ] && ver_ge "$gv" "$MIN_GIT"; } || stop_now "even after guix pull, Guix offers git ${gv:-?} (< $MIN_GIT). Wait for Guix to package it; do not fall back."
       fi
-      guix install "$@" || stop_now "guix install $* failed"
+      if git_ok "$gv"; then
+        guix install "$@" || stop_now "guix install $* failed"
+      else
+        # Guix has not packaged the fix yet. Same package recipe, patched
+        # upstream release of the same series; Guix fetches it and checks the
+        # upstream OpenPGP signature where its updater supports that.
+        want=$(patched_for "$gv"); [ -n "$want" ] || want="2.56.1"
+        info "Guix still offers git ${gv:-?}; building git $want with --with-version"
+        guix install git --with-version="git=$want" || stop_now "guix could not build git $want. Fail fast: no unpatched fallback."
+      fi
       # shellcheck disable=SC1091
       [ -f "$HOME/.guix-profile/etc/profile" ] && . "$HOME/.guix-profile/etc/profile"
       PATH="$HOME/.guix-profile/bin:$PATH"
@@ -93,12 +121,12 @@ echo "=== Git quantum-ready check (fail fast, zero fallback) ==="
 # ------------------------------------------------------------ 1. Git version
 printf '\n== 1. Git version (minimum %s)\n' "$MIN_GIT"
 GV=$(git_version)
-if [ -z "$GV" ] || ! ver_ge "$GV" "$MIN_GIT"; then
+if ! git_ok "$GV"; then
   [ "$CHECK_ONLY" -eq 1 ] && stop_now "Git ${GV:-missing}; $MIN_GIT or newer is required."
   info "Git ${GV:-missing}; installing a current Git..."
   install_pkgs git
   GV=$(git_version)
-  { [ -n "$GV" ] && ver_ge "$GV" "$MIN_GIT"; } || stop_now "after installing, Git is still ${GV:-missing}."
+  git_ok "$GV" || stop_now "after installing, Git is still ${GV:-missing}."
 fi
 pass "Git $GV ($(command -v git))"
 
