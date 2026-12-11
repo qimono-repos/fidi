@@ -91,6 +91,15 @@ ok "certificate for $DOMAIN"
 step "5. HTTPS: TLSv1.3, X25519MLKEM768 only"
 install -d /etc/nginx/snippets
 install -m 0644 "$REPO_ROOT/fleet/pq-only/nginx/qimono-pq-only.conf" /etc/nginx/snippets/qimono-pq-only.conf
+# The distro nginx.conf ships `ssl_protocols TLSv1.2 TLSv1.3;` in the http block.
+# Flatten it to TLSv1.3 so no config line anywhere still allows TLS 1.2.
+if grep -qE '^[[:space:]]*ssl_protocols[[:space:]]' /etc/nginx/nginx.conf; then
+  sed -i -E 's#^([[:space:]]*)ssl_protocols[^;]*;#\1ssl_protocols TLSv1.3;#' /etc/nginx/nginx.conf
+fi
+if grep -rEq 'ssl_protocols[^;]*(TLSv1\.2|TLSv1\.1|TLSv1([^.]|$)|SSLv3)' /etc/nginx/; then
+  die "classical TLS protocol still allowed in nginx config: $(grep -rn 'ssl_protocols' /etc/nginx/)"
+fi
+ok "TLS 1.2 and older removed from all nginx config"
 [ -f "$WEBROOT/index.html" ] || cat > "$WEBROOT/index.html" <<'EOF'
 <!doctype html><meta charset="utf-8"><title>qimono.online</title>
 <h1>qimono.online</h1>
