@@ -166,6 +166,8 @@ Deployment requirements:
 - [ ] Ensure proxy configuration changes are validated before reload.
 - [ ] Preserve SSH access and a known-good configuration during changes.
 
+**Run journal:** [`JOURNAL-PQC-2026-12-11.md`](JOURNAL-PQC-2026-12-11.md) — the real, non-linear run of the PQ-only nginx + SSH lockdown.
+
 #### Bluesky Personal Data Server (PDS)
 
 - [x] Review the official PDS deployment requirements and installer behavior.
