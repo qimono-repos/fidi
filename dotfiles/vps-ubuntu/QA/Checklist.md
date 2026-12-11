@@ -11,6 +11,8 @@ Run on `root@179.236.239.149` unless noted.
 - [ ] `exec bash` then `command -v codex opencode` — both on PATH
 - [ ] `./scripts/install-fastfetch.sh` — reports binary + zsh snippet `OK`
 - [ ] New interactive shell prints fastfetch once; `clear`/`cls` reprints it
+- [ ] `oh-my-posh --config ~/.config/oh-my-posh/catppuccin.omp.json print primary` — full Catppuccin diamond prompt (needs the Nerd Font on the client; without `--config` you get the default prompt)
+- [ ] `md5sum ~/.config/oh-my-posh/catppuccin.omp.json` — matches the canonical fleet theme, not the old minimal one
 
 ## Secrets
 
