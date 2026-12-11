@@ -151,7 +151,7 @@ if ! command -v sshd >/dev/null 2>&1 && [ ! -x /usr/sbin/sshd ]; then
   skip "sshd is not installed"
 else
   SSHD=$(command -v sshd || echo /usr/sbin/sshd)
-  KEX=$("$SSHD" -T 2>/dev/null | awk '/^kexalgorithms /{print $2}')
+  KEX=$("$SSHD" -T 2>/dev/null | awk 'tolower($1)=="kexalgorithms"{print $2}')
   if [ -z "$KEX" ]; then
     fail "could not read 'sshd -T' (run as root)"
   else
