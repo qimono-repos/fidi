@@ -48,7 +48,7 @@ Last verified provisioning report (2026-12-09, after the OS release upgrade):
 | Coding agents | Codex CLI 0.166.0 and OpenCode 1.19.5; user confirmed both launch |
 | GitHub CLI | Guix profile has gh 2.83.2; no GitHub authentication configured |
 | Kotlin/Ktor application | Deployed as loopback-only systemd service; Atlas connected (`/ready` OK) via corrected `mongodb+srv` URI |
-| Nginx / TLS | Not provisioned; domain currently resolves to a different IPv4 |
+| Nginx / TLS | Not provisioned yet (2026-12-11: port 443 refuses connections). qimono.online -> 179.236.239.149. Run `sudo bash vps-ubuntu/scripts/setup-nginx-pq.sh --email <address>` |
 | Browser IDE | code-server 4.144.0 active on loopback port 13337; password auth, SSH tunnel access, disabled at boot |
 | Bluesky PDS / OpenCloud | Not deployed; public domain/gateway and data decisions remain |
 
