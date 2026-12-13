@@ -16,3 +16,6 @@ build/
 dist/
 *.log
 *.go
+
+# Rust build output
+rust/target/

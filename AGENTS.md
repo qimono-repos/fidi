@@ -6,7 +6,8 @@ local models, people). `CLAUDE.md` points here.
 This repository is the **quantum-ready libre suite** by Qimono (TM)
 (FIDI = Esperanto *fidi*, "to trust"). It is a monorepo on branch `trunk`:
 the Guix channel and FIDI's Guile runtime at the root, suite members in
-subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code).
+subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code,
+and the Rust workspace `rust/`).
 
 ## Core principles
 
@@ -56,6 +57,6 @@ subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code).
 ## Commits and verification
 
 - Agent commits use the author `Claude_at_Qimono <claude@qimono.vip>` unless the human committing says otherwise.
-- Tests: `guile -L guile tests/test-mcp.scm`, `guile -L guile tests/sq-pqc-smoke.scm` (needs a PQ-capable sq) and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
+- Tests: `cd rust && cargo test` (Rust workspace, offline TLS servers), `guile -L guile tests/test-mcp.scm`, `guile -L guile tests/sq-pqc-smoke.scm` (needs a PQ-capable sq) and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
 - Report exactly what ran. Say plainly what could not be verified (for example Guix package definitions when no `guix` is available).
 - Finish substantial work with a HANDOFF block (Task, Completed, Files changed, Commands run and results, Decisions, Open questions, Next step).

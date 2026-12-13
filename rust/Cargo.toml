@@ -1,0 +1,15 @@
+# FIDI Rust workspace by Qimono (TM).
+# Rust because: memory-safe network code (pq-probe) and, later, the
+# speed-critical simulation core (docs/proposals/rust-sim-core.md).
+# Language exception on record: qimono-repos/fundamento, policies/P1-language.md.
+
+[workspace]
+resolver = "2"
+members = ["pq-probe"]
+
+[workspace.package]
+edition = "2021"
+license = "AGPL-3.0-or-later"
+authors = ["Albert Gruning", "Qimono (TM)"]
+repository = "https://github.com/qimono-repos/fidi"
+rust-version = "1.85"

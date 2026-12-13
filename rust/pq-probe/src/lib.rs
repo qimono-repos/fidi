@@ -1,0 +1,602 @@
+// FIDI: a quantum-ready software suite by Qimono (TM)
+// Copyright (C) 2026 Albert Gruning
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+//! fidi-pq-probe: probe TLS hosts with a client that offers ONLY
+//! post-quantum key exchange, and build the Qimono (TM) whitelist.
+//!
+//! The client's key exchange list holds exactly one group. No classical
+//! group is ever compiled into the offer (P3, fail fast, never fall back),
+//! so a host can only pass by really negotiating ML-KEM.
+//!
+//! Statuses, the same as `guile/fidi/pq-probe.scm`:
+//!
+//! - `pq`: the server negotiated the offered post-quantum group (whitelist);
+//! - `classical`: the server answered but refused a post-quantum-only offer;
+//! - `down`: no TCP connection, a timeout, or a broken handshake. Not a
+//!   verdict about the server.
+
+use std::fmt;
+use std::io::{self, Write};
+use std::net::{TcpStream, ToSocketAddrs};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
+use rustls::client::WebPkiServerVerifier;
+use rustls::crypto::{aws_lc_rs, CryptoProvider, SupportedKxGroup};
+use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
+use rustls::{
+    AlertDescription, ClientConfig, ClientConnection, DigitallySignedStruct, RootCertStore,
+    SignatureScheme,
+};
+
+/// Which post-quantum offer the client makes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mode {
+    /// Offer only `X25519MLKEM768` (RFC 10024): ML-KEM-768 combined with X25519.
+    Hybrid,
+    /// Offer only `MLKEM768`: no classical component at all.
+    Pure,
+}
+
+impl Mode {
+    pub fn group(self) -> &'static dyn SupportedKxGroup {
+        match self {
+            Mode::Hybrid => aws_lc_rs::kx_group::X25519MLKEM768,
+            Mode::Pure => aws_lc_rs::kx_group::MLKEM768,
+        }
+    }
+
+    pub fn group_name(self) -> &'static str {
+        match self {
+            Mode::Hybrid => "X25519MLKEM768",
+            Mode::Pure => "MLKEM768",
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Mode::Hybrid => "hybrid",
+            Mode::Pure => "pure",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Mode> {
+        match s {
+            "hybrid" => Some(Mode::Hybrid),
+            "pure" => Some(Mode::Pure),
+            _ => None,
+        }
+    }
+
+    /// Output file names. Hybrid keeps the historical names so the weekly
+    /// whitelist series continues without a break.
+    pub fn file_stem(self) -> (&'static str, &'static str) {
+        match self {
+            Mode::Hybrid => ("pq-probe.csv", "pq-whitelist.md"),
+            Mode::Pure => ("pq-probe-pure.csv", "pq-whitelist-pure.md"),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Status {
+    Pq,
+    Classical,
+    Down,
+}
+
+impl fmt::Display for Status {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Status::Pq => "pq",
+            Status::Classical => "classical",
+            Status::Down => "down",
+        })
+    }
+}
+
+/// One probed host. The first five fields match the Guile probe's CSV.
+#[derive(Clone, Debug)]
+pub struct ProbeResult {
+    pub host: String,
+    pub status: Status,
+    /// Negotiated key exchange group, empty unless `Pq`.
+    pub group: String,
+    /// TLS 1.3 CertificateVerify scheme (authentication), empty unless known.
+    pub signature: String,
+    pub detail: String,
+    pub mode: Mode,
+    pub handshake_ms: Option<u128>,
+    /// "valid" if the chain verifies against the Mozilla roots, else the reason.
+    pub cert_check: String,
+}
+
+/// Errors that stop the whole run (fail fast), as opposed to a host result.
+#[derive(Debug)]
+pub enum FatalError {
+    Usage(String),
+    NoPostQuantum(String),
+    Io(io::Error),
+}
+
+impl fmt::Display for FatalError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            FatalError::Usage(s) => write!(f, "{s}"),
+            FatalError::NoPostQuantum(s) => write!(f, "no post-quantum key exchange: {s}"),
+            FatalError::Io(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+impl From<io::Error> for FatalError {
+    fn from(e: io::Error) -> Self {
+        FatalError::Io(e)
+    }
+}
+
+/// A crypto provider whose ONLY key exchange group is `mode`'s group.
+/// Fails if the group cannot be used for TLS 1.3 (never report every host as
+/// classical because the client itself is broken).
+pub fn pq_only_provider(mode: Mode) -> Result<CryptoProvider, FatalError> {
+    let group = mode.group();
+    if !group.usable_for_version(rustls::ProtocolVersion::TLSv1_3) {
+        return Err(FatalError::NoPostQuantum(format!(
+            "{} not usable for TLS 1.3",
+            mode.group_name()
+        )));
+    }
+    let mut provider = aws_lc_rs::default_provider();
+    provider.kx_groups = vec![group];
+    Ok(provider)
+}
+
+/// Records what the server presented, without letting certificate problems
+/// hide the key exchange verdict. Handshake signatures ARE verified: a server
+/// cannot pass without proving possession of its key.
+#[derive(Debug)]
+struct RecordingVerifier {
+    webpki: Arc<WebPkiServerVerifier>,
+    provider: Arc<CryptoProvider>,
+    cert_check: Mutex<String>,
+    scheme: Mutex<Option<SignatureScheme>>,
+}
+
+impl ServerCertVerifier for RecordingVerifier {
+    fn verify_server_cert(
+        &self,
+        end_entity: &CertificateDer<'_>,
+        intermediates: &[CertificateDer<'_>],
+        server_name: &ServerName<'_>,
+        ocsp_response: &[u8],
+        now: UnixTime,
+    ) -> Result<ServerCertVerified, rustls::Error> {
+        let outcome = match self.webpki.verify_server_cert(
+            end_entity,
+            intermediates,
+            server_name,
+            ocsp_response,
+            now,
+        ) {
+            Ok(_) => "valid".to_string(),
+            Err(e) => format!("invalid: {e}"),
+        };
+        *self.cert_check.lock().unwrap() = outcome;
+        // The probe measures key exchange, so an expired or self-signed chain
+        // is recorded in cert_check instead of aborting the handshake.
+        Ok(ServerCertVerified::assertion())
+    }
+
+    fn verify_tls12_signature(
+        &self,
+        _message: &[u8],
+        _cert: &CertificateDer<'_>,
+        _dss: &DigitallySignedStruct,
+    ) -> Result<HandshakeSignatureValid, rustls::Error> {
+        // The client offers TLS 1.3 only; reaching this is a protocol error.
+        Err(rustls::Error::PeerIncompatible(
+            rustls::PeerIncompatible::Tls12NotOffered,
+        ))
+    }
+
+    fn verify_tls13_signature(
+        &self,
+        message: &[u8],
+        cert: &CertificateDer<'_>,
+        dss: &DigitallySignedStruct,
+    ) -> Result<HandshakeSignatureValid, rustls::Error> {
+        *self.scheme.lock().unwrap() = Some(dss.scheme);
+        rustls::crypto::verify_tls13_signature(
+            message,
+            cert,
+            dss,
+            &self.provider.signature_verification_algorithms,
+        )
+    }
+
+    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
+        self.provider
+            .signature_verification_algorithms
+            .supported_schemes()
+    }
+}
+
+/// Split "host" or "host:port" (port defaults to 443).
+pub fn split_host_port(entry: &str) -> (String, u16) {
+    if let Some((h, p)) = entry.rsplit_once(':') {
+        if let Ok(port) = p.parse::<u16>() {
+            return (h.to_string(), port);
+        }
+    }
+    (entry.to_string(), 443)
+}
+
+/// One host per line, `#` starts a comment, blank lines ignored.
+pub fn parse_hosts(text: &str) -> Vec<String> {
+    text.lines()
+        .map(|l| l.split('#').next().unwrap_or("").trim())
+        .filter(|l| !l.is_empty())
+        .map(str::to_string)
+        .collect()
+}
+
+fn rustls_error(e: &io::Error) -> Option<&rustls::Error> {
+    e.get_ref()
+        .and_then(|inner| inner.downcast_ref::<rustls::Error>())
+}
+
+/// Turn a failed handshake into a verdict.
+fn classify(e: &io::Error) -> (Status, String) {
+    if let Some(err) = rustls_error(e) {
+        return match err {
+            rustls::Error::AlertReceived(alert) => match alert {
+                AlertDescription::HandshakeFailure
+                | AlertDescription::IllegalParameter
+                | AlertDescription::InsufficientSecurity
+                | AlertDescription::ProtocolVersion => (
+                    Status::Classical,
+                    format!("refused a post-quantum-only offer ({alert:?})"),
+                ),
+                other => (Status::Down, format!("alert {other:?}")),
+            },
+            rustls::Error::PeerIncompatible(why) => (
+                Status::Classical,
+                format!("refused a post-quantum-only offer ({why:?})"),
+            ),
+            other => (Status::Down, format!("tls error: {other}")),
+        };
+    }
+    match e.kind() {
+        io::ErrorKind::TimedOut | io::ErrorKind::WouldBlock => (Status::Down, "timeout".into()),
+        io::ErrorKind::ConnectionReset => {
+            (Status::Down, "connection reset during handshake".into())
+        }
+        io::ErrorKind::UnexpectedEof => (Status::Down, "connection closed during handshake".into()),
+        _ => (Status::Down, format!("no TLS handshake ({e})")),
+    }
+}
+
+fn connect(host: &str, port: u16, timeout: Duration) -> io::Result<TcpStream> {
+    let mut last = io::Error::new(io::ErrorKind::NotFound, "no address");
+    for addr in (host, port).to_socket_addrs()? {
+        match TcpStream::connect_timeout(&addr, timeout) {
+            Ok(s) => {
+                s.set_read_timeout(Some(timeout))?;
+                s.set_write_timeout(Some(timeout))?;
+                return Ok(s);
+            }
+            Err(e) => last = e,
+        }
+    }
+    Err(last)
+}
+
+/// Probe one host. Never panics on network trouble; returns `Down` instead.
+pub fn probe(
+    entry: &str,
+    mode: Mode,
+    timeout: Duration,
+    roots: Option<RootCertStore>,
+) -> Result<ProbeResult, FatalError> {
+    let (host, port) = split_host_port(entry);
+    let provider = Arc::new(pq_only_provider(mode)?);
+    let roots = Arc::new(roots.unwrap_or_else(|| RootCertStore {
+        roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
+    }));
+    let webpki = WebPkiServerVerifier::builder_with_provider(roots, provider.clone())
+        .build()
+        .map_err(|e| FatalError::Usage(format!("verifier: {e}")))?;
+    let verifier = Arc::new(RecordingVerifier {
+        webpki,
+        provider: provider.clone(),
+        cert_check: Mutex::new(String::new()),
+        scheme: Mutex::new(None),
+    });
+    let config = ClientConfig::builder_with_provider(provider)
+        .with_protocol_versions(&[&rustls::version::TLS13])
+        .map_err(|e| FatalError::NoPostQuantum(e.to_string()))?
+        .dangerous()
+        .with_custom_certificate_verifier(verifier.clone())
+        .with_no_client_auth();
+
+    let mut result = ProbeResult {
+        host: entry.to_string(),
+        status: Status::Down,
+        group: String::new(),
+        signature: String::new(),
+        detail: String::new(),
+        mode,
+        handshake_ms: None,
+        cert_check: String::new(),
+    };
+
+    let name = match ServerName::try_from(host.clone()) {
+        Ok(n) => n,
+        Err(e) => {
+            result.detail = format!("bad host name ({e})");
+            return Ok(result);
+        }
+    };
+
+    let started = Instant::now();
+    let mut sock = match connect(&host, port, timeout) {
+        Ok(s) => s,
+        Err(e) => {
+            result.detail = match e.kind() {
+                io::ErrorKind::TimedOut => "timeout".into(),
+                _ => format!("no TCP connection ({e})"),
+            };
+            return Ok(result);
+        }
+    };
+    let mut conn = ClientConnection::new(Arc::new(config), name)
+        .map_err(|e| FatalError::NoPostQuantum(e.to_string()))?;
+
+    let outcome = (|| -> io::Result<()> {
+        while conn.is_handshaking() {
+            conn.complete_io(&mut sock)?;
+        }
+        Ok(())
+    })();
+
+    result.cert_check = verifier.cert_check.lock().unwrap().clone();
+    if let Some(s) = *verifier.scheme.lock().unwrap() {
+        result.signature = format!("{s:?}");
+    }
+
+    match outcome {
+        Ok(()) => {
+            result.handshake_ms = Some(started.elapsed().as_millis());
+            let negotiated = conn
+                .negotiated_key_exchange_group()
+                .map(|g| format!("{:?}", g.name()));
+            match negotiated {
+                Some(g) if g == mode.group_name() => {
+                    result.status = Status::Pq;
+                    result.group = g;
+                }
+                other => {
+                    // Cannot happen with a one-group offer; if it does, it is
+                    // not a pass (fail fast, never trust an unexpected group).
+                    result.status = Status::Down;
+                    result.detail = format!("unexpected group {other:?}");
+                }
+            }
+            conn.send_close_notify();
+            let _ = conn.complete_io(&mut sock);
+        }
+        Err(e) => {
+            let (status, detail) = classify(&e);
+            result.status = status;
+            result.detail = detail;
+        }
+    }
+    Ok(result)
+}
+
+pub const CSV_HEADER: &str =
+    "host,status,group,signature,detail,tested_at,mode,handshake_ms,cert_check";
+
+fn csv_escape(s: &str) -> String {
+    if s.contains(',') || s.contains('"') || s.contains('\n') {
+        format!("\"{}\"", s.replace('"', "\"\""))
+    } else {
+        s.to_string()
+    }
+}
+
+/// The first six columns are exactly the Guile probe's CSV; the rest are new.
+pub fn csv_line(r: &ProbeResult, stamp: &str) -> String {
+    [
+        r.host.as_str(),
+        &r.status.to_string(),
+        &r.group,
+        &r.signature,
+        &r.detail,
+        stamp,
+        r.mode.as_str(),
+        &r.handshake_ms.map(|m| m.to_string()).unwrap_or_default(),
+        &r.cert_check,
+    ]
+    .iter()
+    .map(|s| csv_escape(s))
+    .collect::<Vec<_>>()
+    .join(",")
+}
+
+/// Markdown report, same structure as the Guile probe's.
+pub fn whitelist_markdown(results: &[ProbeResult], mode: Mode, stamp: &str) -> String {
+    let pick = |st: Status| {
+        results
+            .iter()
+            .filter(move |r| r.status == st)
+            .collect::<Vec<_>>()
+    };
+    let table = |rs: &[&ProbeResult]| {
+        let mut t =
+            String::from("| Host | Key exchange | Certificate signature |\n|---|---|---|\n");
+        for r in rs {
+            let kx = if r.group.is_empty() {
+                "classical only"
+            } else {
+                &r.group
+            };
+            let sig = if r.signature.is_empty() {
+                "-"
+            } else {
+                &r.signature
+            };
+            t.push_str(&format!("| {} | {} | {} |\n", r.host, kx, sig));
+        }
+        t
+    };
+    let (pq, cl, dn) = (
+        pick(Status::Pq),
+        pick(Status::Classical),
+        pick(Status::Down),
+    );
+    let tested = pq.len() + cl.len();
+    let pct = (100 * pq.len() + tested / 2)
+        .checked_div(tested)
+        .unwrap_or(0);
+    let mut s = String::new();
+    s.push_str("# Post-quantum whitelist (Qimono (TM) PQ lab)\n\n");
+    s.push_str(&format!(
+        "Probed {stamp} with fidi-pq-probe (Rust, rustls). A client offered only `{}` ({} mode).\n\n",
+        mode.group_name(),
+        mode.as_str()
+    ));
+    s.push_str(&format!(
+        "**{} of {} reachable hosts ({}%) completed a post-quantum-only handshake.**\n\n",
+        pq.len(),
+        tested,
+        pct
+    ));
+    s.push_str("## Whitelist: post-quantum key exchange\n\n");
+    s.push_str(&table(&pq));
+    s.push_str("\n## Refused a post-quantum-only client\n\n");
+    s.push_str(&table(&cl));
+    if !dn.is_empty() {
+        s.push_str("\n## Not reachable during the probe\n\n");
+        for r in &dn {
+            s.push_str(&format!("- {} ({})\n", r.host, r.detail));
+        }
+    }
+    s.push_str(
+        "\nKey exchange protects secrecy against harvest-now-decrypt-later. The certificate\n\
+         signature column is authentication, still classical on the public web until\n\
+         post-quantum certificates (Merkle Tree Certificates) ship.\n",
+    );
+    s
+}
+
+/// UTC timestamp like 2026-12-13T22:15:00Z, without a date crate.
+pub fn utc_stamp(t: SystemTime) -> String {
+    let secs = t
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0) as i64;
+    let (days, rem) = (secs.div_euclid(86_400), secs.rem_euclid(86_400));
+    // Civil-from-days (proleptic Gregorian), Howard Hinnant's algorithm.
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+    format!(
+        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        rem / 3600,
+        rem % 3600 / 60,
+        rem % 60
+    )
+}
+
+/// Probe every host and write the CSV and Markdown files into `out_dir`.
+pub fn run(
+    hosts: &[String],
+    mode: Mode,
+    timeout: Duration,
+    out_dir: &std::path::Path,
+) -> Result<Vec<ProbeResult>, FatalError> {
+    std::fs::create_dir_all(out_dir)?;
+    let stamp = utc_stamp(SystemTime::now());
+    let mut results = Vec::with_capacity(hosts.len());
+    let stdout = io::stdout();
+    for h in hosts {
+        let r = probe(h, mode, timeout, None)?;
+        writeln!(stdout.lock(), "{:<10} {}", r.status.to_string(), r.host)?;
+        results.push(r);
+    }
+    let (csv_name, md_name) = mode.file_stem();
+    let mut csv = String::from(CSV_HEADER);
+    csv.push('\n');
+    for r in &results {
+        csv.push_str(&csv_line(r, &stamp));
+        csv.push('\n');
+    }
+    std::fs::write(out_dir.join(csv_name), csv)?;
+    std::fs::write(
+        out_dir.join(md_name),
+        whitelist_markdown(&results, mode, &stamp),
+    )?;
+    Ok(results)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hosts_file_parsing() {
+        let t = "# comment\nqimono.online\n\n  github.com  # code\nexample.org:8443\n";
+        assert_eq!(
+            parse_hosts(t),
+            vec!["qimono.online", "github.com", "example.org:8443"]
+        );
+    }
+
+    #[test]
+    fn host_port_split() {
+        assert_eq!(split_host_port("a.b"), ("a.b".into(), 443));
+        assert_eq!(split_host_port("a.b:8443"), ("a.b".into(), 8443));
+    }
+
+    #[test]
+    fn provider_offers_exactly_one_post_quantum_group() {
+        for mode in [Mode::Hybrid, Mode::Pure] {
+            let p = pq_only_provider(mode).unwrap();
+            assert_eq!(p.kx_groups.len(), 1);
+            assert_eq!(format!("{:?}", p.kx_groups[0].name()), mode.group_name());
+        }
+    }
+
+    #[test]
+    fn csv_keeps_guile_columns_first() {
+        assert!(CSV_HEADER.starts_with("host,status,group,signature,detail,tested_at"));
+        let r = ProbeResult {
+            host: "h".into(),
+            status: Status::Classical,
+            group: String::new(),
+            signature: String::new(),
+            detail: "a, b".into(),
+            mode: Mode::Hybrid,
+            handshake_ms: None,
+            cert_check: String::new(),
+        };
+        assert_eq!(csv_line(&r, "T"), "h,classical,,,\"a, b\",T,hybrid,,");
+    }
+
+    #[test]
+    fn utc_stamp_known_dates() {
+        assert_eq!(utc_stamp(UNIX_EPOCH), "1970-01-01T00:00:00Z");
+        // 2026-12-13T22:15:30Z
+        let t = UNIX_EPOCH + Duration::from_secs(1_797_200_130);
+        assert_eq!(utc_stamp(t), "2026-12-13T22:15:30Z");
+    }
+}

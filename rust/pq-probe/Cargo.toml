@@ -1,0 +1,21 @@
+[package]
+name = "fidi-pq-probe"
+version = "0.1.0"
+description = "Probe TLS hosts with a client that offers only post-quantum key exchange (Qimono (TM) PQ whitelist)"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "fidi-pq-probe"
+path = "src/main.rs"
+
+[dependencies]
+# aws-lc-rs is the provider that implements ML-KEM-768 (FIPS 203).
+rustls = { version = "0.23.49", default-features = false, features = ["aws_lc_rs", "std", "logging"] }
+webpki-roots = "1"
+
+[dev-dependencies]
+rcgen = "0.14"

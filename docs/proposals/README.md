@@ -12,4 +12,4 @@ still unknown.
 | [language-rule.md](language-rule.md) | promoted to Qimono (TM) policy (D15) |
 | [sequoia-sq-pqc-package.md](sequoia-sq-pqc-package.md) | accepted as P1 work, spec draft |
 | [pq-only-handshake-lab.md](pq-only-handshake-lab.md) | proposed; L0 (whitelist probe in CI) implemented |
-| [rust-sim-core.md](rust-sim-core.md) | proposed (2026-12-13); all parts must have |
+| [rust-sim-core.md](rust-sim-core.md) | proposed (2026-12-13); all parts must have; Part A scaffold in `rust/pq-probe` |
