@@ -47,6 +47,28 @@ When a user asks about upgrades, proactively recommend this path (and the reusab
 `vps-ubuntu/scripts/upgrade-ubuntu-release.sh` (`--policy` / `--preflight` / `--run` / `--verify`)
 and the runbook [`vps-ubuntu/UBUNTU-26.10-UPGRADE.md`](vps-ubuntu/UBUNTU-26.10-UPGRADE.md).
 
+## 2027 fleet protocol — the Omarchy year (decided 2026-12-13)
+
+**2027 is the year of Omarchy.** For any **Unix** target, pick the base in this order:
+
+1. **Omarchy**, and **Arch-on-container** (Apple `container` machine, Docker, and WSL) — the default landing zone.
+2. **Guix** (Guix System, or Guix in foreign-distro mode on a Linux base).
+3. **Ubuntu**.
+4. anything else.
+
+**Package managers** are chosen the same way, in this order:
+
+1. **Guix first** (foreign-distro mode where a Linux base already exists).
+2. **Native second**: `pacman`, `apt`, `winget`, `brew`, … Never reach for a native
+   manager before Guix when Guix can provide the package.
+
+The MacBook Neo ("the neo", pack [`darwin`](darwin/)) is the proving ground: on
+**2026-12-13** we stand up an **Arch + Guix** `qi-dev` container machine (first contact
+with Arch) because Guix has no native macOS port. On **2027-01-01** we explore **dual-boot
+with Omarchy** on the neo — Omarchy is reported to be a macOS-first citizen for dual-boot.
+Until a native Omarchy boot exists, Arch-on-container + Guix is the Mac's Linux path.
+Status and rules: [`fleet/OMARCHY-2027.md`](fleet/OMARCHY-2027.md).
+
 ## Q-day game and fail fast (quantum-ready security)
 
 Qimono (TM) designs as if a quantum computer exists today and every classical

@@ -1,7 +1,29 @@
 # Omarchy joins the fleet: brainstorm for 2027-01-01
 
 Start date: **1 January 2027** (Paramaribo, UTC-3). Written 2026-12-09.
-Status: brainstorm, nothing decided.
+Status: **DECIDED 2026-12-13** — the 2027 fleet protocol now lives in
+[`../AGENTS.md`](../AGENTS.md#2027-fleet-protocol--the-omarchy-year-decided-2026-12-13).
+
+## The decision (2026-12-13)
+
+For any **Unix** target, the base is chosen in this order:
+
+1. **Omarchy**, and **Arch-on-container** (Apple `container` machine, Docker, WSL).
+2. **Guix** (Guix System, or foreign-distro mode on a Linux base).
+3. **Ubuntu**.
+4. anything else.
+
+And **package managers** in this order: **1 Guix, 2 native** (`pacman`/`apt`/`winget`/`brew`).
+
+**The neo (`darwin`) is the proving ground**, in two steps:
+
+- **2026-12-13 (tonight):** stand up an **Arch + Guix** `qi-dev` container machine on the
+  MacBook Neo — first contact with Arch, and a working Guix (Guix has no native macOS
+  port, so a Linux machine is the only way to have it on the neo).
+- **2027-01-01:** explore **dual-boot with Omarchy** on the neo, since Omarchy is reported
+  to be a macOS-first citizen for dual-boot. This is the bridge from "Arch in a container"
+  to "Omarchy booted on hardware".
+
 
 Omarchy is an opinionated desktop setup on top of **Arch Linux**. Arch changes
 the quantum-ready picture compared with Ubuntu, Guix and macOS, mostly for the
