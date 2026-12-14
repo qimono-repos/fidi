@@ -109,6 +109,22 @@ jobs:
           name: sq-pqc-smoke-evidence
           path: sq-pqc-smoke.log
 
+  rust:
+    name: Rust workspace (fidi-pq-probe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+      - name: Format, lint, test (offline TLS servers on 127.0.0.1)
+        working-directory: rust
+        run: |
+          cargo fmt --all --check
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --locked
+
   pq-whitelist:
     name: Post-quantum whitelist (probe public hosts with ML-KEM only)
     runs-on: ubuntu-latest
@@ -120,11 +136,34 @@ jobs:
           apt-get install -y --no-install-recommends ca-certificates openssl guile-3.0 git
           openssl version
       - uses: actions/checkout@v5
-      - name: Probe
+      - name: Probe (OpenSSL, the current reference)
         run: guile -L guile --no-auto-compile scripts/pq-probe.scm lab/pq-probe-hosts.txt pq-out
+      - name: Rust toolchain
+        run: |
+          apt-get install -y --no-install-recommends curl build-essential cmake clang
+          curl --proto '=https' --tlsv1.3 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Probe (fidi-pq-probe, Rust; hybrid and pure modes)
+        run: |
+          cargo build --release --locked --manifest-path rust/Cargo.toml
+          rust/target/release/fidi-pq-probe --mode both lab/pq-probe-hosts.txt pq-out/rust
+      - name: Cross-check the two hybrid probes (fail on any disagreement)
+        # One weekly cycle with both probes; after it the OpenSSL path goes
+        # (docs/proposals/rust-sim-core.md, Part A). "down" is not a verdict,
+        # so only hosts with a verdict from both probes are compared.
+        shell: bash
+        run: |
+          set -euo pipefail
+          cut -d, -f1,2 pq-out/pq-probe.csv | tail -n +2 | sort > openssl.txt
+          cut -d, -f1,2 pq-out/rust/pq-probe.csv | tail -n +2 | sort > rust.txt
+          join -t, openssl.txt rust.txt | awk -F, '$2 != "down" && $3 != "down" && $2 != $3 { print; bad=1 } END { exit bad }'
       - name: Job summary
         if: always()
-        run: cat pq-out/pq-whitelist.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          cat pq-out/pq-whitelist.md >> "$GITHUB_STEP_SUMMARY"
+          for f in pq-out/rust/pq-whitelist.md pq-out/rust/pq-whitelist-pure.md; do
+            [ -f "$f" ] && { echo; cat "$f"; } >> "$GITHUB_STEP_SUMMARY"
+          done
       - name: Keep the whitelist
         if: always()
         uses: actions/upload-artifact@v4
