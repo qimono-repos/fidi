@@ -68,7 +68,8 @@ hr "Qimono paths"
 for p in \
   "$HOME/source/repos/qimono-repos/dotfiles" \
   "$HOME/source/repos/qimono-repos/dotfiles/darwin" \
-  "$HOME/.qimono/guix-in-container.sh" \
+  "$HOME/.qimono/guix-system-install.sh" \
+  "$HOME/.qimono/guix-user-bootstrap.sh" \
   "$HOME/AGENTS.md"
 do
   if [[ -e "$p" ]]; then echo "  OK  $p"; else echo "  --  $p"; fi
@@ -80,12 +81,13 @@ ifconfig 2>/dev/null | grep -E '^[a-z]|inet ' | head -20 || networksetup -listal
 
 hr "Suggested next steps"
 cat <<'EOF'
-1. Fill MACHINE.md from this output (both Macs).
+1. Fill MACHINE.md from this output (the neo).
 2. macOS must be 26 (Tahoe) — update before anything else.
 3. Bootstrap: ./scripts/bootstrap.sh
 4. Guix inside machine: ./scripts/gen-guix-in-container.sh; then
-   container machine run qi-dev && sudo bash ~/.qimono/guix-in-container.sh
-5. Ranking: 1 brew (host) · 2 guix (in-machine) · 3 apt (in-machine) · 4 podman
+   container machine run -n qi-dev -- bash
+   sudo bash ~/.qimono/guix-system-install.sh && bash ~/.qimono/guix-user-bootstrap.sh
+5. Ranking: 1 brew (host) · 2 guix (in-machine) · 3 pacman (in-machine) · 4 podman
 EOF
 
 hr "Done"

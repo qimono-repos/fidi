@@ -5,7 +5,7 @@
 #   [0] macOS 26 Tahoe gate + Apple Silicon
 #   [1] stow shell config (oh-my-posh catppuccin, ghostty, zsh snippets)
 #   [2] install container CLI + podman + start the container runtime
-#   [3] build Debian+systemd image & create the dev machine (qi-dev)
+#   [3] build Arch Linux ARM + systemd image & create the dev machine (qi-dev)
 #   [4] write the Guix-in-container bootstraps into $HOME
 # Finish INSIDE the machine (see output tail).
 # Usage: ./scripts/bootstrap.sh [--dry-run]
@@ -81,8 +81,8 @@ if (( DRY_RUN )); then
 else
   cat <<'EOF'
 ===== DONE (host). Finish INSIDE the machine =====
-  container machine run qi-dev
-  sudo bash ~/.qimono/guix-system-install.sh     # root: apt + guix-install.sh
+  container machine run -n qi-dev -- bash
+  sudo bash ~/.qimono/guix-system-install.sh     # root: distro prereqs + guix-install.sh
   bash ~/.qimono/guix-user-bootstrap.sh          # user: pull + manifest
   source ~/.guix-profile/etc/profile && guix shell hello -- hello
 EOF

@@ -47,7 +47,10 @@ Fallback if the formula is missing/pinned: download the signed `.pkg` from
 1. **Upstream Ubuntu/Debian images FAIL** as machine bases — they have no init
    at `/sbin/init`. Alpine works out of the box. For systemd you build your own
    image: `FROM debian:bookworm`, `ENV container container`, mask breakers,
-   empty `/etc/machine-id`, real init at `/sbin/init`.
+   empty `/etc/machine-id`, real init at `/sbin/init`. **2027 protocol:** the
+   `qi-dev` base is **Arch Linux ARM** (`menci/archlinuxarm` is multi-arch;
+   upstream `archlinux` is amd64-only) with the same systemd wiring — see
+   `scripts/container-machine-create.sh`.
 2. **Username/`$HOME` mirroring had a v1.0 race** — if flaky, **recreate** the
    machine, do not migrate state.
 3. First `container system start` downloads a Linux kernel (one-time).

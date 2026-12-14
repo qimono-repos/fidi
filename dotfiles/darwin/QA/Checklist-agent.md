@@ -26,7 +26,7 @@ intent. Run in order; tick only what actually passes. Applies to BOTH Macs
 ## Dev machine
 
 - [ ] `container machine list` shows `qi-dev` (marked default)
-- [ ] `container machine run qi-dev` drops into a systemd Linux shell
+- [ ] `container machine run -n qi-dev -- bash` drops into a systemd Linux shell
 - [ ] inside machine: `ps -p 1 -o comm=` → `systemd`
 - [ ] inside machine: `ls -ld "$HOME"` exists; repo path visible (mirrored $HOME)
 
@@ -46,4 +46,4 @@ intent. Run in order; tick only what actually passes. Applies to BOTH Macs
 ## Reboot-persistence
 
 - [ ] After R1 (fresh macOS login): brew + container on PATH, machine `qi-dev` starts
-- [ ] After R1: `container machine run qi-dev` → guix still on PATH (profile persists)
+- [ ] After R1: `container machine run -n qi-dev -- bash` → guix still on PATH (profile persists)

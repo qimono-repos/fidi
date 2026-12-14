@@ -12,7 +12,7 @@ The FIVE-layer stack (see [docs/apple-container.md](./docs/apple-container.md)):
 | OS (gate) | **macOS 26 "Tahoe"** | Apple Container requires it; Sequoia breaks |
 | Host manager | **Homebrew** (`/opt/homebrew`) | CLI tools + casks |
 | Linux runtime | **Apple `container`** (Apache-2.0, v1.0+) | OCI containers, each in its own lightweight VM |
-| Persistent Linux dev env | **container machine** — custom Debian image w/ systemd | stateful Linux, `$HOME` mirrored live via VirtioFS |
+| Persistent Linux dev env | **container machine** — custom **Arch Linux ARM** image w/ systemd | stateful Linux, `$HOME` mirrored live via VirtioFS |
 | Your Guix | **Guix inside the machine** (foreign-distro mode) | real GNU Guix where it is supported |
 | Fallback/parity | **Podman** | cross-platform, CI/server parity |
 
@@ -23,9 +23,9 @@ not the day-1 path. Keep the APFS volume shrinkable in your plans.
 
 - GNU Guix has **no maintained native macOS port**; `aarch64-darwin` is a
   cross-compile target only.
-- Guix is first-class on Linux. The container machine is Linux (Debian-based),
-  so `guix install`, `guix shell`, `guix package -m`, channels and manifests
-  all work unchanged — matching the 2024 M1 MacBook experience.
+- Guix is first-class on Linux. The container machine is Linux (**Arch-based**,
+  2027 protocol), so `guix install`, `guix shell`, `guix package -m`, channels
+  and manifests all work unchanged — matching the 2024 M1 MacBook experience.
 - The machine **mirrors macOS `$HOME` live**, so your dotfiles (stowed from
   this pack), SSH keys and repos are already inside Linux; the Guix profile
   symlink lives in `$HOME` and survives machine restarts.
@@ -36,7 +36,7 @@ not the day-1 path. Keep the APFS volume shrinkable in your plans.
 |------|---------|-------------------|
 | **1** | **brew** | Everything on the macOS host (Host) |
 | **2** | **Guix** | Inside the container machine (Dev): CLI, Python, editors, manifests |
-| **3** | **apt** | Inside the container machine (System): kernel-adjacent, daemons |
+| **3** | **pacman** | Inside the container machine (System): kernel-adjacent, daemons (apt on non-Arch bases) |
 | **4** | **podman** | Portability/CI parity (daemonless; same philosophy as Apple container) |
 
 ## Layout
@@ -62,7 +62,7 @@ darwin/
     machine-discovery.sh    # macOS probe (sysctl hw.model, sw_vers, brew, container)
     disk-audit.sh           # read-only disk reclaim report (keep vs. remove)
     install-container.sh    # brew container + podman + container system start
-    container-machine-create.sh  # Debian+systemd image → container machine create
+    container-machine-create.sh  # Arch Linux ARM + systemd image → machine create
     gen-guix-in-container.sh     # writes guest bootstrap into the mirrored $HOME
     stow-apply.sh
   stow-source/shell/        # shared zsh + oh-my-posh + ghostty (OS-guarded snippets)
@@ -82,8 +82,9 @@ cd ~/source/repos/qimono-repos/dotfiles/darwin
 ./scripts/gen-guix-in-container.sh
 
 # 3) Enter the dev machine and bootstrap Guix (runs INSIDE the machine):
-container machine run qi-dev
-sudo bash ~/.qimono/guix-in-container.sh    # inside the machine
+container machine run -n qi-dev -- bash
+sudo bash ~/.qimono/guix-system-install.sh   # inside: system layer
+bash ~/.qimono/guix-user-bootstrap.sh        # inside: user profile layer
 ```
 
 Stow is applied by `bootstrap.sh`; re-apply anytime with
@@ -105,4 +106,4 @@ Stow is applied by `bootstrap.sh`; re-apply anytime with
 ## Day-1 note
 
 Append a **Session log** line to `JOURNAL-P3-P5.md` and commit the pack after
-the first successful `QA` pass on both Macs.
+the first successful `QA` pass on the neo.

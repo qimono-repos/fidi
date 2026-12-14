@@ -1,6 +1,6 @@
 # darwin smoke tests
 
-Run INSIDE the container machine (`container machine run qi-dev`) unless noted.
+Run INSIDE the container machine (`container machine run -n qi-dev -- bash`) unless noted.
 These are the proof the AI checklist's Guix section is honest: real output, not intent.
 
 ## Host-side (macOS)

@@ -9,7 +9,7 @@ Human-owned steps (macOS update, admin sudo, GUI dialogs). Print + pen or edit i
 - [ ] `curl -fsSL https://qimono.online/install | sh` (or raw fleet URL) ran
 - [ ] `container system start` kernel-install prompt accepted (one-time)
 - [ ] Rosetta 2 installed (System Settings → Software Update → install) — needed to BUILD images
-- [ ] `container machine run qi-dev` entered the machine with a prompt
+- [ ] `container machine run -n qi-dev -- bash` entered the machine with a prompt
 - [ ] Inside machine: `sudo bash ~/.qimono/guix-system-install.sh` completed
 - [ ] Inside machine: `bash ~/.qimono/guix-user-bootstrap.sh` completed
 
@@ -17,7 +17,7 @@ Human-owned steps (macOS update, admin sudo, GUI dialogs). Print + pen or edit i
 
 - [ ] Actual macOS reboot (not just re-login)
 - [ ] Fresh shell: `which brew` and `which container` resolve
-- [ ] `container machine run qi-dev` still starts the machine
+- [ ] `container machine run -n qi-dev -- bash` still starts the machine
 
 ## R2 — second login smoke
 

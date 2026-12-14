@@ -14,4 +14,4 @@ if [[ -d "${HOME}/.zshrc.d" ]]; then
 fi
 
 # --- package manager ranking reminder (interactive only) ---
-# 1 brew (macOS host) · 2 guix (inside container machine) · 3 apt (in-machine) · 4 podman
+# 1 brew (macOS host) · 2 guix (inside container machine) · 3 pacman (in-machine) · 4 podman
