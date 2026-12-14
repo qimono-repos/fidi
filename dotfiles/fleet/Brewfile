@@ -35,5 +35,6 @@ brew "anomalyco/tap/opencode"
 # cask "ghostty"
 # cask "font-caskaydia-cove-nerd-font"
 
-# Keep formulae/casks pinned by git so `brew update` is reviewable
-tap "homebrew/bundle"
+# NOTE: no `tap "homebrew/bundle"` here — that tap was deprecated/emptied in
+# Homebrew 4.x; `brew bundle` is now built in, and the tap line fails the
+# bundle on current Homebrew.

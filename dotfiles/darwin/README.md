@@ -1,8 +1,9 @@
 # darwin
 
-Shared Qimono machine pack for the **2026 Apple Silicon fleet** — a
-**MacBook Air** and a **Mac mini**. This pack is shared across both Macs
-(herd, not per-machine), per the fleet decision on 2026-08-31.
+Shared Qimono machine pack for the **2026 Apple Silicon fleet** — currently
+**one confirmed host: "the neo"** (MacBook Neo, Apple A18 Pro, macOS 26
+Tahoe). There is **no MacBook Air** in the fleet. The pack is written
+host-agnostic so a second Mac can join later; see [MACHINE.md](./MACHINE.md).
 
 The FIVE-layer stack (see [docs/apple-container.md](./docs/apple-container.md)):
 
@@ -68,7 +69,7 @@ darwin/
   tests/smoke-tests/        # in-machine smoke checks
 ```
 
-## Quick start (both Macs, in parallel)
+## Quick start (the neo)
 
 ```bash
 cd ~/source/repos/qimono-repos/dotfiles/darwin
@@ -92,7 +93,7 @@ Stow is applied by `bootstrap.sh`; re-apply anytime with
 
 | Host pack | Platform | Notes |
 |-----------|----------|-------|
-| `darwin` (this) | Apple Silicon macOS 26 | MacBook Air (M3) + Mac mini (M3) |
+| `darwin` (this) | Apple Silicon macOS 26 | **the neo** — MacBook Neo, Apple A18 Pro (Mac17,5) |
 | `ubuntu-len-yog-ARM64` | aarch64 Linux | Snapdragon Yoga (the box this was authored on) |
 | `ubuntu-len-yog-AMD64` | x86_64 Linux | AMD Yoga 7 |
 | `ubuntu-hp-pro` | x86_64 Linux | Intel ProBook 440 G9 |

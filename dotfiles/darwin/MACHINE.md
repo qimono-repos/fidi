@@ -1,46 +1,54 @@
 # MACHINE.md — the 2026 Apple Silicon fleet (`darwin`)
 
-Snapshot placeholders. Fill from `scripts/machine-discovery.sh` output on
-**both** machines after acquisition (2026-09-01). Refresh after major changes.
+> This pack is **herd-wide**: one pack, one current confirmed host —
+> **"the neo"** (MacBook Neo, A18 Pro). There is **no MacBook Air** in the
+> Qimono fleet. The previous Air/Mini draft was wrong; corrected 2026-12-13.
 
-> This pack is **herd-wide**: one pack, two machines (MacBook Air + Mac mini).
-> Keep the table below populated per host so troubleshooting knows which box.
+Snapshot captured with `darwin/scripts/machine-discovery.sh` on 2026-12-13.
+Refresh after major changes. **Never commit the serial number, hardware UUID,
+or provisioning UDID — this repo is public.** Only the shared model facts below.
 
-## Fleet facts (decided 2026-08-31, pre-acquisition)
+## Fleet facts
 
 | Item | Value |
 |------|-------|
-| Role | both **general laptops** (imaging/compute), NOT servers |
-| Setup cadence | both in parallel |
+| Role | general laptop (imaging/compute), NOT a server |
+| Setup cadence | n/a (single confirmed Mac) |
 | Guarantee | Apple Container requires **macOS 26 "Tahoe"** (not Sequoia/GoldenGate) |
-| CPU | Apple Silicon (presumed M3 both) — arm64 |
+| CPU | Apple Silicon **A18 Pro** — arm64 (6-core: 2P + 4E) |
 | Shell | zsh + oh-my-posh (catppuccin) + tmux, same as Linux boxes |
 | Dev Linux env | `container machine qi-dev` — Debian + systemd, `$HOME` mirrored |
-| Guix | foreign-distro mode inside the machine |
+| Guix | foreign-distro mode inside the machine (**no native macOS Guix**) |
 
-## Host 1 — MacBook Air
-
-| Item | Detail |
-|------|--------|
-| **Captured** | (run `./scripts/machine-discovery.sh`) |
-| hw.model | `MacBookAir?` (fill `sysctl -n hw.model`) |
-| Chip | Apple M3 (?) |
-| RAM / Storage | ? GiB / ? TB |
-| Hostname | (fill) |
-| macOS | (fill `sw_vers -productVersion`, must be ≥ 26) |
-| brew / container / podman | (fill versions) |
-
-## Host 2 — Mac mini
+## Host 1 — "the neo" (MacBook Neo)
 
 | Item | Detail |
 |------|--------|
-| **Captured** | 2026-08-31 (initial specs from user) |
-| hw.model | `Macmini16,1` (confirm with `sysctl -n hw.model`) |
-| Chip | Apple **M4** |
-| RAM | **16 GiB** |
-| Storage | **256 GiB** total — **~11 GiB free** ⚠️ (tight; disk audit before day 1) |
-| macOS | **26.2 (Tahoe)** — 1 update pending (run tonight) |
-| brew / container / podman | (fill after `./scripts/machine-discovery.sh`) |
+| **Captured** | 2026-12-13 (`./scripts/machine-discovery.sh`) |
+| Marketing name | **MacBook Neo** |
+| hw.model | **`Mac17,5`** |
+| Model No. | `MHFF4LL/A` |
+| Chip | **Apple A18 Pro** (6 cores: 2 Performance + 4 Efficiency) |
+| RAM | **8 GiB** |
+| Storage | 228 GiB total — **~25 GiB free** ⚠️ (tight; disk audit before container/Guix.) |
+| macOS | **26.5.2 (Tahoe, build 25F84)** ✅ gate passed |
+| Virtualization | `hv_support: yes`; Rosetta (`oahd`) running |
+| brew / container / podman | brew 7.0.21; container + podman **not installed** (container layer suspended 2026-12-13) |
+| Shell | stock `/bin/zsh` 5.9; `~/.zshrc` **stow-managed** (darwin pack) |
+
+> ⚠️ **8 GiB RAM + ~25 GiB free disk** make this the tightest box in the fleet.
+> A Debian+systemd container machine plus a Guix store will not fit comfortably
+> until disk is reclaimed (`./scripts/disk-audit.sh`).
+
+## Not in the fleet
+
+| Host | Status |
+|------|--------|
+| MacBook Air (any) | **Not owned / not planned.** Do not add it back. |
+| Mac mini | Unconfirmed — do not assert specs unless discovery output is captured. |
+
+If a second Mac ever joins, add a new `## Host N` section **with real
+`machine-discovery.sh` output** (redacted serial/UUID), not guesses.
 
 ## Container machines
 
@@ -48,14 +56,17 @@ Snapshot placeholders. Fill from `scripts/machine-discovery.sh` output on
 |---------|-----------|---------|-------|
 | `qi-dev` | `qimono/debian-qi` (Debian + systemd) | the persistent dev env; Guix lives here | `$HOME` mirrored; don't migrate state — recreate |
 
-## Refresh commands
+**Status 2026-12-13:** the container layer is **suspended** on the neo. The
+host shell + Homebrew are bootstrapped; `container`, `podman`, and `qi-dev`
+are not set up yet. Guix is therefore **not** running on this host (see
+`../fleet/` and the Guix note below).
 
-```bash
-sw_vers
-sysctl -n hw.model machdep.cpu.brand_string
-system_profiler SPHardwareDataType | head -25
-brew --version
-container --version
-podman --version
-container machine list
-```
+## Guix on this host — do not attempt natively
+
+GNU Guix does **not** run on macOS/XNU and ships **no** `aarch64-darwin`
+binary (only `*-linux` and Hurd). On the neo, Guix only works **inside** the
+Linux container machine `qi-dev` (the pack's designed path). There is no
+native-macOS fallback; do not add one.
+
+<!-- serial number, hardware UUID and provisioning UDID intentionally omitted:
+     this repository is public. -->
