@@ -13,9 +13,14 @@ OS="$(uname -s)"
 #   macOS: /opt/homebrew/bin first (Apple Silicon). ~/.local/bin for misc.
 #   Linux (inside container machine): keep $HOME bins; brew block is Darwinguarded.
 # ---------------------------------------------------------------------------
-typeset -U path PATH
+typeset -U path PATH fpath
 if [[ "$OS" == "Darwin" ]]; then
   path=(/opt/homebrew/bin /opt/homebrew/sbin "$HOME/.local/bin" $path)
+  # Homebrew zsh completions (brew/gh/git/container/podman/rg/...): add this
+  # BEFORE compinit below, so the functions in it are registered. Do NOT
+  # `source _brew` — it ends with `_brew "$@"` and calls `_arguments` outside a
+  # completion context ("can only be called from completion function").
+  [[ -d /opt/homebrew/share/zsh/site-functions ]] && fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 else
   path=("$HOME/bin" "$HOME/.local/bin" $path)
 fi

@@ -2,9 +2,9 @@
 if [[ "$(uname -s)" == "Darwin" ]] && [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 
-  # brew completions (if present)
-  # shellcheck disable=SC1090
-  [[ -r /opt/homebrew/completions/zsh/_brew ]] && source /opt/homebrew/completions/zsh/_brew
+  # brew zsh completions are autoloaded from /opt/homebrew/share/zsh/site-functions,
+  # which ~/.zshrc puts on fpath BEFORE compinit. Do NOT source _brew here: that
+  # file ends with `_brew "$@"` → `_arguments` outside completion → errors on login.
 
   # uv (from brew) completion
   if command -v uv >/dev/null 2>&1; then
