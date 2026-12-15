@@ -52,3 +52,8 @@ apple.com
 microsoft.com
 namecheap.com
 hostinger.com
+
+# Observability supply chain (lab/grafana): where the images come from
+registry-1.docker.io
+ghcr.io
+grafana.com

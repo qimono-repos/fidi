@@ -175,7 +175,7 @@ jobs:
     name: Grafana lab (promtool rule tests, end-to-end Prometheus and Grafana)
     runs-on: ubuntu-latest
     env:
-      PROMETHEUS_IMAGE: prom/prometheus:v3.17.0
+      PROMETHEUS_IMAGE: docker.io/prom/prometheus:v3.17.0
     steps:
       - uses: actions/checkout@v5
       - name: Prometheus config and rules (promtool check, promtool test rules)

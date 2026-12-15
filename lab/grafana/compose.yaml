@@ -18,11 +18,15 @@
 #
 # Usage: GRAFANA_ADMIN_PASSWORD=... docker compose up -d   (or podman compose)
 
+# Image names are fully qualified (docker.io/...): Podman does not assume
+# Docker Hub, and an unqualified name makes it ask, or fail when nobody can
+# answer. The weekly probe also tests registry-1.docker.io itself.
+
 name: fidi-pq-observability
 
 services:
   node-exporter:
-    image: prom/node-exporter:v1.13.1
+    image: docker.io/prom/node-exporter:v1.13.1
     command:
       # Only the textfile collector. Inside a container the default
       # collectors would describe the container, not the machine; run
@@ -35,7 +39,7 @@ services:
     restart: unless-stopped
 
   prometheus:
-    image: prom/prometheus:v3.17.0
+    image: docker.io/prom/prometheus:v3.17.0
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -50,7 +54,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:13.4.0
+    image: docker.io/grafana/grafana:13.4.0
     environment:
       # No default password: compose refuses to start without one (fail fast).
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD; there is no default password}
