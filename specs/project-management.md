@@ -11,6 +11,11 @@ FIDI has two kinds of truth, kept apart on purpose:
 
 Workspace: **Qimono Workspace**, team key **QIM**.
 
+- **Initiative FIDI** groups the suite: Initiative FIDI > projects (ZUMI,
+  later FIDI core, ARANGXU) > milestones (M0..M4) > issues.
+- **GitHub:** the Linear app is installed on the whole `qimono-repos`
+  organization; `qimono-repos/fidi` is the default repository for two-way
+  issue sync (since 2026-12-15, replacing `qu`).
 - **Project per suite member:** "ZUMI" (and later "FIDI core", "ARANGXU").
 - **One issue per spec,** titled with the spec ID: `ZUMI-007 ZUMADO,
   emergency mode`. The issue description links the spec file on GitHub; it
