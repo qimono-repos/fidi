@@ -1,0 +1,13 @@
+# Dashboards as code (Qimono (TM)): Grafana loads every JSON file in the
+# folder below. Edit the JSON in git, not in the UI; UI changes are refused.
+apiVersion: 1
+
+providers:
+  - name: fidi
+    folder: FIDI
+    type: file
+    allowUiUpdates: false
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards

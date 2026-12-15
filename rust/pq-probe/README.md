@@ -39,6 +39,10 @@ Outputs:
   Guile probe, so the weekly series continues);
 - `out/pq-probe-pure.csv`, `out/pq-whitelist-pure.md` (pure).
 
+With `--prom-dir DIR` it also writes `DIR/fidi_pq_probe.prom` in Prometheus
+text format, for node_exporter's textfile collector. That file feeds the
+weekly Grafana report: [lab/grafana/README.md](../../lab/grafana/README.md).
+
 CSV columns: `host,status,group,signature,detail,tested_at` (identical to the
 Guile probe) then `mode,handshake_ms,cert_check`.
 

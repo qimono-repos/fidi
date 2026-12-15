@@ -1,0 +1,3 @@
+# The probe writes fidi_pq_probe.prom here; it is data, not source.
+*.prom
+.*.prom.*

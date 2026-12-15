@@ -1,0 +1,33 @@
+# Prometheus for the FIDI quantum-ready report (Qimono (TM)).
+
+global:
+  # The probe changes its numbers once a week, but scraping every minute is
+  # cheap and keeps every series fresh: an instant query looks back only
+  # 5 minutes, so a sparser scrape would make the data "disappear" between
+  # scrapes.
+  scrape_interval: 60s
+  evaluation_interval: 60s
+  external_labels:
+    site: qimono-lab
+
+# Paths are relative to this file. tests/ is deliberately not matched.
+rule_files:
+  - rules/*.yml
+
+scrape_configs:
+  # The weekly probe's numbers, republished by node_exporter's textfile
+  # collector.
+  - job_name: fidi-pq
+    static_configs:
+      - targets: ["node-exporter:9100"]
+
+  # Prometheus watching itself (scrape health, rule evaluation time).
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # The fleet, when node_exporter runs natively on each machine. Uncomment
+  # per machine; the VPS only through the tunnel, never open to the internet.
+  # - job_name: fleet
+  #   static_configs:
+  #     - targets: ["neo.lan:9100", "pi.lan:9100"]

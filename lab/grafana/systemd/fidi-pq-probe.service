@@ -1,0 +1,15 @@
+# FIDI weekly post-quantum probe (Qimono (TM)), systemd user unit.
+# Install: lab/grafana/README.md, "Run it weekly".
+# %h is the user's home directory; adjust if the repo lives elsewhere.
+
+[Unit]
+Description=FIDI weekly post-quantum probe (writes the Prometheus textfile)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/fidi/lab/grafana/scripts/weekly-probe.sh
+# The probe needs nothing but outbound TLS and its own directories.
+NoNewPrivileges=yes
+PrivateTmp=yes

@@ -1,0 +1,14 @@
+# Grafana datasource, provisioned from this file at startup (Qimono (TM)).
+# A fixed uid lets the dashboard JSON point at it by name, on any machine.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: fidi-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 60s

@@ -146,7 +146,7 @@ jobs:
       - name: Probe (fidi-pq-probe, Rust; hybrid and pure modes)
         run: |
           cargo build --release --locked --manifest-path rust/Cargo.toml
-          rust/target/release/fidi-pq-probe --mode both lab/pq-probe-hosts.txt pq-out/rust
+          rust/target/release/fidi-pq-probe --mode both --prom-dir pq-out/rust lab/pq-probe-hosts.txt pq-out/rust
       - name: Cross-check the two hybrid probes (fail on any disagreement)
         # One weekly cycle with both probes; after it the OpenSSL path goes
         # (docs/proposals/rust-sim-core.md, Part A). "down" is not a verdict,
@@ -170,3 +170,45 @@ jobs:
         with:
           name: pq-whitelist
           path: pq-out/
+
+  grafana-lab:
+    name: Grafana lab (promtool rule tests, end-to-end Prometheus and Grafana)
+    runs-on: ubuntu-latest
+    env:
+      PROMETHEUS_IMAGE: prom/prometheus:v3.17.0
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prometheus config and rules (promtool check, promtool test rules)
+        working-directory: lab/grafana/prometheus
+        run: |
+          set -euo pipefail
+          promtool() { docker run --rm -v "$PWD:/w:ro" -w /w --entrypoint promtool "$PROMETHEUS_IMAGE" "$@"; }
+          promtool check config prometheus.yml
+          promtool check rules rules/fidi-pq.rules.yml
+          promtool test rules tests/fidi-pq.rules.test.yml
+      - name: Dashboard JSON is valid and points at the provisioned datasource
+        run: |
+          set -euo pipefail
+          d=lab/grafana/grafana/dashboards/fidi-pq-weekly.json
+          jq -e '.uid == "fidi-pq-weekly" and (.panels | length) >= 8' "$d"
+          jq -e '[.panels[] | select(.datasource) | .datasource.uid] | all(. == "fidi-prometheus")' "$d"
+      - name: Build fidi-pq-probe
+        run: |
+          rustup default stable
+          cargo build --release --locked --manifest-path rust/Cargo.toml
+      - name: Weekly probe, real public hosts, Prometheus textfile
+        run: lab/grafana/scripts/weekly-probe.sh
+      - name: Whole chain (probe file, node-exporter, Prometheus, rules, Grafana)
+        run: |
+          export GRAFANA_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          lab/grafana/scripts/smoke-test.sh
+      - name: Keep the Prometheus textfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fidi-pq-prometheus-textfile
+          path: lab/grafana/textfile/fidi_pq_probe.prom
+      - name: Stop the stack
+        if: always()
+        working-directory: lab/grafana
+        run: GRAFANA_ADMIN_PASSWORD=x docker compose down -v

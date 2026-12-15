@@ -517,6 +517,121 @@ pub fn utc_stamp(t: SystemTime) -> String {
     )
 }
 
+// ---------------------------------------------------------------------------
+// Prometheus text exposition (node_exporter textfile collector).
+//
+// The probe runs once a week and exits, so Prometheus cannot scrape it
+// directly. Instead it leaves a `.prom` file in node_exporter's textfile
+// directory; node_exporter republishes the numbers on every scrape and
+// Prometheus keeps the weekly history (lab/grafana/README.md).
+// ---------------------------------------------------------------------------
+
+/// Name of the file `--prom-dir` writes. One file per producer is the
+/// textfile collector convention.
+pub const PROM_FILE: &str = "fidi_pq_probe.prom";
+
+/// Numeric code of a status for `fidi_pq_host_state`, chosen so a Grafana
+/// state timeline reads bottom to top: down < classical < post-quantum.
+pub fn status_code(s: Status) -> u8 {
+    match s {
+        Status::Down => 0,
+        Status::Classical => 1,
+        Status::Pq => 2,
+    }
+}
+
+/// Escape a label value: backslash, double quote and newline, as the
+/// exposition format requires.
+pub fn prom_label(v: &str) -> String {
+    v.replace('\\', "\\\\")
+        .replace('"', "\\\"")
+        .replace('\n', "\\n")
+}
+
+/// Render the results of one or more modes as Prometheus text format.
+///
+/// Every status count is written, zeros included, so Grafana shows 0
+/// instead of "No data" for a mode where nobody passes (pure mode today).
+pub fn prometheus_text(runs: &[(Mode, Vec<ProbeResult>)], unix_secs: u64) -> String {
+    let mut s = String::new();
+    let mut family = |name: &str, help: &str, lines: Vec<String>| {
+        s.push_str(&format!("# HELP {name} {help}\n# TYPE {name} gauge\n"));
+        for l in lines {
+            s.push_str(&l);
+            s.push('\n');
+        }
+    };
+
+    let mut state = Vec::new();
+    let mut hs = Vec::new();
+    let mut counts = Vec::new();
+    let mut last = Vec::new();
+    for (mode, results) in runs {
+        let m = mode.as_str();
+        for r in results {
+            let h = prom_label(&r.host);
+            state.push(format!(
+                "fidi_pq_host_state{{host=\"{h}\",mode=\"{m}\"}} {}",
+                status_code(r.status)
+            ));
+            if let (Status::Pq, Some(ms)) = (r.status, r.handshake_ms) {
+                hs.push(format!(
+                    "fidi_pq_handshake_seconds{{host=\"{h}\",mode=\"{m}\"}} {:.3}",
+                    ms as f64 / 1000.0
+                ));
+            }
+        }
+        for st in [Status::Pq, Status::Classical, Status::Down] {
+            let n = results.iter().filter(|r| r.status == st).count();
+            counts.push(format!("fidi_pq_hosts{{mode=\"{m}\",status=\"{st}\"}} {n}"));
+        }
+        last.push(format!(
+            "fidi_pq_last_run_timestamp_seconds{{mode=\"{m}\",group=\"{}\"}} {unix_secs}",
+            mode.group_name()
+        ));
+    }
+    family(
+        "fidi_pq_host_state",
+        "Result per host in the last run: 0 down, 1 classical (refused a post-quantum-only offer), 2 post-quantum.",
+        state,
+    );
+    family(
+        "fidi_pq_hosts",
+        "Number of probed hosts per status in the last run.",
+        counts,
+    );
+    family(
+        "fidi_pq_handshake_seconds",
+        "Duration of the post-quantum TLS handshake, for hosts that passed.",
+        hs,
+    );
+    family(
+        "fidi_pq_last_run_timestamp_seconds",
+        "Unix time of the last probe run; the group label is the only key exchange offered.",
+        last,
+    );
+    s
+}
+
+/// Write `PROM_FILE` into `dir` atomically: write a temporary file, then
+/// rename. node_exporter may read the directory at any moment and must
+/// never see half a file.
+pub fn write_prometheus_file(
+    dir: &std::path::Path,
+    runs: &[(Mode, Vec<ProbeResult>)],
+) -> Result<std::path::PathBuf, FatalError> {
+    std::fs::create_dir_all(dir)?;
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let tmp = dir.join(format!(".{PROM_FILE}.{}", std::process::id()));
+    let dst = dir.join(PROM_FILE);
+    std::fs::write(&tmp, prometheus_text(runs, secs))?;
+    std::fs::rename(&tmp, &dst)?;
+    Ok(dst)
+}
+
 /// Probe every host and write the CSV and Markdown files into `out_dir`.
 pub fn run(
     hosts: &[String],
@@ -590,6 +705,73 @@ mod tests {
             cert_check: String::new(),
         };
         assert_eq!(csv_line(&r, "T"), "h,classical,,,\"a, b\",T,hybrid,,");
+    }
+
+    fn result(host: &str, status: Status, ms: Option<u128>) -> ProbeResult {
+        ProbeResult {
+            host: host.into(),
+            status,
+            group: String::new(),
+            signature: String::new(),
+            detail: String::new(),
+            mode: Mode::Hybrid,
+            handshake_ms: ms,
+            cert_check: String::new(),
+        }
+    }
+
+    #[test]
+    fn prometheus_text_has_every_family_and_zero_counts() {
+        let runs = vec![
+            (
+                Mode::Hybrid,
+                vec![
+                    result("a.example", Status::Pq, Some(1234)),
+                    result("b.example", Status::Classical, None),
+                ],
+            ),
+            (
+                Mode::Pure,
+                vec![result("a.example", Status::Classical, None)],
+            ),
+        ];
+        let t = prometheus_text(&runs, 1_797_200_130);
+        for line in [
+            "# TYPE fidi_pq_host_state gauge",
+            "fidi_pq_host_state{host=\"a.example\",mode=\"hybrid\"} 2",
+            "fidi_pq_host_state{host=\"b.example\",mode=\"hybrid\"} 1",
+            "fidi_pq_host_state{host=\"a.example\",mode=\"pure\"} 1",
+            "fidi_pq_hosts{mode=\"hybrid\",status=\"pq\"} 1",
+            "fidi_pq_hosts{mode=\"hybrid\",status=\"down\"} 0",
+            "fidi_pq_hosts{mode=\"pure\",status=\"pq\"} 0",
+            "fidi_pq_handshake_seconds{host=\"a.example\",mode=\"hybrid\"} 1.234",
+            "fidi_pq_last_run_timestamp_seconds{mode=\"pure\",group=\"MLKEM768\"} 1797200130",
+        ] {
+            assert!(t.lines().any(|l| l == line), "missing {line:?} in\n{t}");
+        }
+        // Only hosts that passed have a handshake time.
+        assert!(!t.contains("fidi_pq_handshake_seconds{host=\"b.example\""));
+        assert!(t.ends_with('\n'));
+    }
+
+    #[test]
+    fn prometheus_label_escaping() {
+        assert_eq!(prom_label("a\"b\\c\nd"), "a\\\"b\\\\c\\nd");
+    }
+
+    #[test]
+    fn prometheus_file_is_written_whole() {
+        let dir = std::env::temp_dir().join(format!("fidi-prom-{}", std::process::id()));
+        let path = write_prometheus_file(&dir, &[(Mode::Hybrid, vec![])]).unwrap();
+        let text = std::fs::read_to_string(&path).unwrap();
+        assert!(text.contains("fidi_pq_hosts{mode=\"hybrid\",status=\"pq\"} 0"));
+        let leftovers: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .filter(|e| e.file_name().to_string_lossy().starts_with('.'))
+            .collect();
+        assert!(leftovers.is_empty(), "temporary file left behind");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

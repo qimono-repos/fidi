@@ -1,0 +1,51 @@
+# Recording rules and alerts for the FIDI quantum-ready report (Qimono (TM)).
+# Unit tests: ../tests/fidi-pq.rules.test.yml (promtool test rules).
+
+groups:
+  - name: fidi-pq-recording
+    rules:
+      # Share of hosts with a verdict that completed a post-quantum-only
+      # handshake. "down" is excluded: no connection is not a verdict.
+      # Computed once here so every panel and alert uses the same number.
+      - record: fidi:pq_ready_ratio
+        expr: |
+          sum by (mode) (fidi_pq_hosts{status="pq"})
+          /
+          sum by (mode) (fidi_pq_hosts{status=~"pq|classical"})
+
+  - name: fidi-pq-alerts
+    rules:
+      # The probe file exists but is old: the weekly timer stopped.
+      - alert: FidiPqProbeStale
+        expr: time() - max by (mode) (fidi_pq_last_run_timestamp_seconds) > 8 * 86400
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "No post-quantum probe run in {{ $labels.mode }} mode for more than 8 days"
+          description: "Check the weekly timer (systemd or launchd) on the sentinel machine."
+
+      # No probe numbers at all: the file or node-exporter is gone. A stale
+      # check alone would stay silent here, because there is nothing to be old.
+      - alert: FidiPqProbeMissing
+        expr: absent(fidi_pq_last_run_timestamp_seconds)
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "No post-quantum probe data in Prometheus"
+          description: "textfile/fidi_pq_probe.prom is missing or node-exporter is down."
+
+      # A host that negotiated post-quantum key exchange a week ago and now
+      # refuses a post-quantum-only client. "offset 7d" reads last week's value.
+      - alert: FidiPqHostRegressed
+        expr: |
+          fidi_pq_host_state == 1
+          and on (host, mode)
+          fidi_pq_host_state offset 7d == 2
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.host }} stopped negotiating post-quantum key exchange ({{ $labels.mode }} mode)"
+          description: "Last week it passed; this week it refused a post-quantum-only client."

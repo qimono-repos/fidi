@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FIDI weekly post-quantum probe (Qimono (TM)), launchd agent for macOS.
+     launchd does not expand ~ or $HOME: the install command in
+     lab/grafana/README.md replaces __REPO__ with the real path.
+     Weekday 1 is Monday; the hour is local time (06:17 at UTC-3 is 09:17 UTC).
+     A run missed while the Mac slept happens when it wakes. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>online.qimono.fidi-pq-probe</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>__REPO__/lab/grafana/scripts/weekly-probe.sh</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>1</integer>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>17</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>__REPO__/lab/grafana/out/launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO__/lab/grafana/out/launchd.log</string>
+</dict>
+</plist>

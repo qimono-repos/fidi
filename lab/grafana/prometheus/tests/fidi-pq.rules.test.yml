@@ -1,0 +1,100 @@
+# promtool test rules prometheus/tests/fidi-pq.rules.test.yml
+#
+# Series notation: "2x3" is 2 repeated 3 more times (4 samples); "0+3600x5"
+# starts at 0 and adds 3600 per step. One step = "interval".
+# evaluation_interval matches the sample interval, so every evaluation lands
+# on a sample (an instant query only looks back 5 minutes).
+
+rule_files:
+  - ../rules/fidi-pq.rules.yml
+
+evaluation_interval: 1h
+
+tests:
+  - name: ready ratio ignores down hosts
+    interval: 1h
+    input_series:
+      - series: 'fidi_pq_hosts{mode="hybrid",status="pq"}'
+        values: "27x3"
+      - series: 'fidi_pq_hosts{mode="hybrid",status="classical"}'
+        values: "9x3"
+      - series: 'fidi_pq_hosts{mode="hybrid",status="down"}'
+        values: "2x3"
+    promql_expr_test:
+      - expr: fidi:pq_ready_ratio
+        eval_time: 1h
+        exp_samples:
+          - labels: 'fidi:pq_ready_ratio{mode="hybrid"}'
+            value: 0.75
+
+  - name: a host that loses post-quantum key exchange raises an alert
+    interval: 1h
+    input_series:
+      # 168 hourly samples (7 days) of "post-quantum", then "classical".
+      - series: 'fidi_pq_host_state{host="example.org",mode="hybrid"}'
+        values: "2x167 1x10"
+      - series: 'fidi_pq_host_state{host="steady.example",mode="hybrid"}'
+        values: "2x178"
+    alert_rule_test:
+      - eval_time: 100h
+        alertname: FidiPqHostRegressed
+        exp_alerts: []
+      - eval_time: 170h
+        alertname: FidiPqHostRegressed
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              host: example.org
+              mode: hybrid
+            exp_annotations:
+              summary: "example.org stopped negotiating post-quantum key exchange (hybrid mode)"
+              description: "Last week it passed; this week it refused a post-quantum-only client."
+
+  - name: a stopped weekly timer raises an alert after 8 days
+    interval: 1h
+    input_series:
+      # The last run happened at time 0 and never again.
+      - series: 'fidi_pq_last_run_timestamp_seconds{mode="hybrid",group="X25519MLKEM768"}'
+        values: "0x220"
+    alert_rule_test:
+      - eval_time: 100h
+        alertname: FidiPqProbeStale
+        exp_alerts: []
+      - eval_time: 216h
+        alertname: FidiPqProbeStale
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              mode: hybrid
+            exp_annotations:
+              summary: "No post-quantum probe run in hybrid mode for more than 8 days"
+              description: "Check the weekly timer (systemd or launchd) on the sentinel machine."
+
+  - name: a probe that keeps running raises nothing
+    interval: 1h
+    input_series:
+      # The timestamp moves with the clock: always fresh.
+      - series: 'fidi_pq_last_run_timestamp_seconds{mode="hybrid",group="X25519MLKEM768"}'
+        values: "0+3600x220"
+    alert_rule_test:
+      - eval_time: 216h
+        alertname: FidiPqProbeStale
+        exp_alerts: []
+      - eval_time: 216h
+        alertname: FidiPqProbeMissing
+        exp_alerts: []
+
+  - name: no probe data at all raises the missing alert
+    interval: 1h
+    input_series:
+      - series: 'up{job="fidi-pq"}'
+        values: "1x5"
+    alert_rule_test:
+      - eval_time: 3h
+        alertname: FidiPqProbeMissing
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "No post-quantum probe data in Prometheus"
+              description: "textfile/fidi_pq_probe.prom is missing or node-exporter is down."

@@ -1,0 +1,14 @@
+# Mondays 09:17 UTC, the same slot as the CI cron in .github/workflows/ci.yml.
+# Persistent=yes: if the machine was off or on battery at 09:17, the run
+# happens at the next boot instead of being skipped for a week.
+
+[Unit]
+Description=Run the FIDI post-quantum probe weekly
+
+[Timer]
+OnCalendar=Mon *-*-* 09:17:00 UTC
+Persistent=yes
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target
