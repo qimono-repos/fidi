@@ -53,11 +53,10 @@ difficulty, it moves in Linear without touching the other specs.
 
 ## Decisions needed before M2 (blocking code, not specs)
 
-- **D-ZUMI-1, Gradle in FIDI.** `AGENTS.md` says "Do not reintroduce a
-  JVM/Gradle build: Guix cannot build modern Kotlin from source." Proposed
-  amendment: the rule applies to code delivered through the Guix channel;
-  `android/` is delivered through F-Droid, which builds from source with
-  Gradle on its own servers, and is never a Guix package. Albert decides.
+- **D-ZUMI-1, Gradle in FIDI: decided 2026-12-15 (QIM-19).** The
+  `AGENTS.md` rule was clarified, not changed: it always protected what the
+  Guix channel ships. `android/` is outside the channel and ships through
+  F-Droid.
 - **D-ZUMI-2, P1 language exception.** Kotlin (Android, Wear OS) and Swift
   (iOS, watchOS) because the platform mandates them: Wear OS Tiles, haptic
   primitives and foreground services, and watchOS, have no Lisp route.

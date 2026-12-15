@@ -27,7 +27,11 @@ and the Rust workspace `rust/`).
 - Suite members may use other languages where the ecosystem requires it
   (ARANGXU uses Python for NumPy and SciPy). The proposed Qimono (TM)
   language rule is in `docs/proposals/language-rule.md` (not yet adopted).
-- Do not reintroduce a JVM/Gradle build: Guix cannot build modern Kotlin from source.
+- Everything shipped through the Guix channel builds from source in Guix
+  (so no JVM/Gradle there: Guix cannot build modern Kotlin from source).
+  Other parts of the repo (CI, `lab/`, docs, specs, and `android/`, shipped
+  through F-Droid) are outside the channel and never become Guix packages.
+  Never commit build outputs (APK, AAB, jars, `build/`).
 
 ## Key files
 
