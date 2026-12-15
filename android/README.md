@@ -1,24 +1,34 @@
 # android/: ZUMI for Android and Wear OS
 
-Kotlin because the platform mandates it: Wear OS Tiles, haptic primitives and
-foreground services have no Lisp route (FUNDAMENTO P1, exception proposed as
-D-ZUMI-2).
+**ClojureDart on Flutter** (FUNDAMENTO P1: Clojure by default, ClojureDart
+for mobile and watches). No Kotlin of our own: Tiles, complications, haptics
+and background work come from Flutter plugins.
 
-**Nothing builds here yet, by design.** This folder is a placeholder until:
+Nothing builds here yet: the first code is the spike
+[ZUMI-011](../specs/zumi/ZUMI-011-spike-watch.md).
 
-1. D-ZUMI-1 is decided (Gradle in FIDI; `AGENTS.md` currently forbids it
-   because Guix cannot build modern Kotlin; ZUMI would ship through F-Droid,
-   never through the Guix channel), and
-2. the specs in [specs/zumi/](../specs/zumi/README.md) are accepted.
+## Toolchain
+
+| Piece | From | Why |
+|---|---|---|
+| JDK, Clojure, Rust | Guix (from source) | the trusted layer |
+| Flutter, Dart, Android SDK command-line tools | pinned Nix shell (flake here) | not in Guix; binary layer, labelled as such |
+| Gradle, Kotlin plugin | fetched by Flutter's Android build | binary layer, never committed |
+
+No Android Studio. On macOS (the Mac mini) the whole toolchain comes from
+Nix, since Guix does not run there.
+
+## Devices
+
+Physical devices only, no emulators: Galaxy Watch 5 (small) for the spike,
+then Galaxy Watch 5 and 6, and the Pixel. The watch is paired once with the
+Pixel, then reached from the Mac over wireless ADB.
 
 Planned layout:
 
 ```
 android/
-  app/     phone app (ZUMI-004)
-  wear/    Wear OS module: Tile, complication, ZUMADO toggle (ZUMI-005, ZUMI-007)
-  core/    Kotlin wrapper of the UniFFI bindings to rust/zumi-core (ZUMI-003)
+  flake.nix   pinned development shell
+  phone/      phone app (ZUMI-004)
+  wear/       Wear OS app: Tile, complication, ZUMADO toggle (ZUMI-005, ZUMI-007)
 ```
-
-Test devices at HQ: Galaxy Watch 6, Galaxy Watch 5, Galaxy Watch 5 (small
-screen), a Pixel.

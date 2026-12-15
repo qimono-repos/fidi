@@ -2,23 +2,35 @@
 
 Status: draft
 Milestone: M2
-Depends on: ZUMI-003, D-ZUMI-1, D-ZUMI-2
+Depends on: ZUMI-003, ZUMI-011 (spike)
 
 ## Why
 
 The phone is the hub: it polls the mailbox, posts notifications, and Android
 mirrors them to paired Wear OS watches for free (notification bridging).
 
+## Language and toolchain
+
+- **ClojureDart** on Flutter (FUNDAMENTO P1: Clojure by default, ClojureDart
+  for mobile and watches). No Kotlin of our own: Android APIs are reached
+  through Flutter plugins; their Kotlin is plugin code.
+- Rust core (`rust/zumi-core`) called from Dart through `flutter_rust_bridge`
+  (replaces UniFFI for this platform).
+- Toolchain: Guix (JDK, Clojure, Rust) plus a pinned Nix development shell
+  (Flutter, Dart, Android SDK command-line tools). No Android Studio. Gradle
+  runs only as Flutter's Android build step.
+- Development on physical devices only (see ZUMI-011): the Pixel, over
+  `adb` wireless debugging. No emulators.
+
 ## Scope
 
-- Kotlin, Jetpack Compose, minimum SDK chosen to match the Galaxy watches'
-  companion phones (decided at M2 start).
 - Package `online.qimono.zumi`.
-- WorkManager periodic work every 15 minutes (the Android minimum), network
-  required; plus a "Check now" button.
-- Notification channels: `critical`, `warning`, `info`. Runtime permission
-  `POST_NOTIFICATIONS` requested on first launch with a one-line reason.
-- DataStore: device token, last cursor, already-notified alert IDs.
+- Polling every 15 minutes (Android minimum) with the `workmanager` plugin,
+  network required; plus a "Check now" button.
+- Notification channels `critical`, `warning`, `info` with
+  `flutter_local_notifications`; runtime permission `POST_NOTIFICATIONS`
+  requested on first launch with a one-line reason.
+- Local state (device token, last cursor, already-notified alert IDs).
 - Screens: inbox (firing and recently resolved), status (last check, last
   error from ZUMI-003 shown verbatim), settings (token, ZUMADO toggle).
 
@@ -37,7 +49,5 @@ home. These also keep ZUMI eligible for F-Droid (ZUMI-009).
 - [ ] AC4 Notifications appear on a paired Galaxy Watch without watch code.
 - [ ] AC5 No dependency on `com.google.firebase` or `com.google.android.gms`
       (checked in CI on the dependency tree).
-
-## Decisions needed
-
-D-ZUMI-1 and D-ZUMI-2 (see README) before the first Gradle file lands.
+- [ ] AC6 All application code is ClojureDart (`.cljd`); Kotlin appears only
+      inside third-party plugins.

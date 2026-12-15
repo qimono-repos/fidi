@@ -31,7 +31,7 @@ Prometheus (HQ) -> Alertmanager (HQ) -> webhook over the PQ tunnel
 |---|---|---|
 | M0 | Alerts leave Prometheus and wait in the Gardisto mailbox | ZUMI-001, ZUMI-002 |
 | M1 | Rust post-quantum core callable from Kotlin, fails fast | ZUMI-003 |
-| M2 | Android phone app: polling, notifications, bridged to Galaxy watches | ZUMI-004 |
+| M2 | ClojureDart proven on the physical watch; Android phone app | ZUMI-011, ZUMI-004 |
 | M3 | Wear OS module and the haptic grammar | ZUMI-005, ZUMI-006, ZUMI-007 |
 | M4 | Apple (iPhone and watchOS), distribution, branding | ZUMI-008, ZUMI-009, ZUMI-010 |
 
@@ -50,6 +50,7 @@ difficulty, it moves in Linear without touching the other specs.
 - [ZUMI-008](ZUMI-008-apple.md) iPhone and Apple Watch
 - [ZUMI-009](ZUMI-009-distribution.md) Distribution: F-Droid and TestFlight
 - [ZUMI-010](ZUMI-010-branding.md) Name, mascot and artwork
+- [ZUMI-011](ZUMI-011-spike-watch.md) Spike: ClojureDart on a physical Galaxy Watch 5
 
 ## Decisions needed before M2 (blocking code, not specs)
 
@@ -57,10 +58,9 @@ difficulty, it moves in Linear without touching the other specs.
   `AGENTS.md` rule was clarified, not changed: it always protected what the
   Guix channel ships. `android/` is outside the channel and ships through
   F-Droid.
-- **D-ZUMI-2, P1 language exception.** Kotlin (Android, Wear OS) and Swift
-  (iOS, watchOS) because the platform mandates them: Wear OS Tiles, haptic
-  primitives and foreground services, and watchOS, have no Lisp route.
-  Proposed in FUNDAMENTO as a pull request; Albert decides.
+- **D-ZUMI-2, language: decided 2026-12-15 (QIM-20, FUNDAMENTO PR #1).**
+  ClojureDart on Flutter, Kotlin only inside plugins; to be confirmed by
+  ZUMI-011 on the physical watch.
 
 ## Devices at HQ
 
