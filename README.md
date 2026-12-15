@@ -62,6 +62,7 @@ signature verifies. The exact criteria are in
 |---|---|---|---|
 | FIDI | trust layer: verifier, suite check, MCP server, Guix utilities | Guile | `fidi` |
 | [ARANGXU](arangxu/README.md) | lowest-energy arrangements: H2 ground state with exact diagonalization and VQE (fleet routing with QAOA next) | Python (NumPy, SciPy) | `python-arangxu` |
+| [ZUMI](specs/zumi/README.md) | *zumi*, to buzz: post-quantum alerts on your wrist (Wear OS, Apple Watch); mascot the hummingbird. Specs first, code after | Kotlin, Swift, Rust core (proposed) | none (F-Droid, TestFlight) |
 | [fidi-pq-probe](rust/pq-probe/README.md) | post-quantum-only TLS probe; the weekly whitelist, with a [Prometheus and Grafana report](lab/grafana/README.md) | Rust (rustls, aws-lc-rs) | not yet |
 
 ## How it works
