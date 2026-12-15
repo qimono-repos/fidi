@@ -57,3 +57,7 @@ hostinger.com
 registry-1.docker.io
 ghcr.io
 grafana.com
+
+# AI tooling supply chain (dotfiles scripts/claude-code)
+downloads.claude.ai
+claude.ai
