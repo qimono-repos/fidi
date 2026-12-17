@@ -28,3 +28,6 @@ rust/target/
 .gradle/
 .direnv/
 android/**/.cljd/
+
+# VS Code per-folder settings stay local; the shared setup is vscode/ (no dot).
+.vscode/

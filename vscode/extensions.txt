@@ -1,0 +1,5 @@
+# VS Code extensions for the ZUMI profile, one ID per line.
+# Installed by install-profile.sh / install-profile.ps1.
+dart-code.dart-code
+dart-code.flutter
+betterthantomorrow.calva
