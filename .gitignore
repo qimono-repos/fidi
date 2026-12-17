@@ -19,3 +19,12 @@ dist/
 
 # Rust build output
 rust/target/
+
+# Android and Flutter build output (android/, ZUMI). Never commit APK, AAB, jars.
+*.apk
+*.aab
+*.jar
+.dart_tool/
+.gradle/
+.direnv/
+android/**/.cljd/
