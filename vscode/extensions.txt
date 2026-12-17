@@ -1,5 +1,17 @@
 # VS Code extensions for the ZUMI profile, one ID per line.
 # Installed by install-profile.sh / install-profile.ps1.
+
+# Vim keybindings: Qimono uses Vim keys wherever possible.
+vscodevim.vim
+
+# Flutter / Dart (device picker, run on the watch, hot reload)
 dart-code.dart-code
 dart-code.flutter
+
+# Clojure / ClojureDart
 betterthantomorrow.calva
+
+# Look: theme "Vega", file icons, product icons
+rayconcepts.vega-dark-theme
+file-icons.file-icons
+miguelsolorio.fluent-icons

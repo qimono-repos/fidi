@@ -19,11 +19,48 @@ enabling an extension per workspace is only possible by hand in the UI.)
 | File | What |
 |---|---|
 | `extensions.txt` | the extensions of the ZUMI profile, one ID per line |
+| `settings.json` | the profile's settings: look, layout, Vim |
+| `keybindings.json` | the profile's keybindings (Vim and Calva reconciliation) |
 | `install-profile.sh` | macOS / Linux: create or update the profile |
 | `install-profile.ps1` | Windows PowerShell: the same |
 
-Extensions: Dart and Flutter (run on the watch, hot reload, device picker) and
-Calva (Clojure / ClojureDart).
+Extensions: Vim, Dart and Flutter (run on the watch, hot reload, device
+picker), Calva (Clojure / ClojureDart), and the look: theme Vega, file-icons,
+fluent-icons.
+
+The scripts overwrite the profile's `settings.json` and `keybindings.json`
+with the ones here. Change settings here, not in the VS Code UI (or copy UI
+changes back here), so they stay committed.
+
+## Vim and Calva
+
+Qimono uses Vim keybindings wherever possible (VSCodeVim). Vim and Calva both
+want some keys; the rule is: **Esc belongs to Vim, the other clashing keys to
+Calva.**
+
+| Key | Goes to | Calva command | Instead |
+|---|---|---|---|
+| Esc | Vim | `calva.clearInlineResults` | Shift+Esc clears inline results |
+| Ctrl+W | Calva | expand selection | Vim window commands: use VS Code's own |
+| Ctrl+K | Calva | paredit kill right | |
+| Ctrl+I | Calva | indent | Vim jump forward is lost |
+| Ctrl+J | Calva | join lines in the REPL input | |
+
+Ctrl+R stays with Vim (redo); Calva uses it only in the REPL input.
+
+## Layout and look
+
+Copied from the Default profile on the Mac mini: theme Vega, side bar (file
+explorer) on the right, no minimap, no breadcrumbs, word wrap, font
+Caskaydia Cove Nerd Font 15, auto save. The font must be installed on the
+machine; it is not an extension.
+
+On macOS, holding hjkl repeats only after turning off the accent pop-up for
+VS Code (once per machine):
+
+```sh
+defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
+```
 
 ## Use
 

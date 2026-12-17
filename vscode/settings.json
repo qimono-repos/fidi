@@ -1,0 +1,43 @@
+// VS Code settings of the ZUMI profile. Copied into the profile by
+// install-profile.sh / .ps1, which overwrites the profile's settings.json:
+// change them here, not in the VS Code UI, or copy UI changes back here.
+{
+  // Look
+  "workbench.colorTheme": "Vega",
+  "workbench.iconTheme": "file-icons",
+  "workbench.productIconTheme": "fluent-icons",
+  "editor.fontFamily": "'Caskaydia Cove Nerd Font', 'monospace', monospace",
+  "editor.fontSize": 15,
+
+  // Layout: side bar (file explorer) on the right, quiet editor
+  "workbench.sideBar.location": "right",
+  "workbench.startupEditor": "none",
+  "workbench.editor.pinnedTabSizing": "compact",
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "editor.wordWrap": "on",
+  "terminal.integrated.hideOnStartup": "whenEmpty",
+  "terminal.integrated.hideOnLastClosed": false,
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+
+  // Files and git
+  "files.autoSave": "afterDelay",
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "git.openRepositoryInParentFolders": "always",
+
+  // Vim. Reconciliation with Calva: <Esc> always belongs to Vim; the other
+  // clashing Ctrl keys go to Calva (see keybindings.json for Esc).
+  "vim.useCtrlKeys": true,
+  "vim.handleKeys": {
+    "<C-w>": false,  // Calva: expand selection (paredit.sexpRangeExpansion)
+    "<C-k>": false,  // Calva: kill right (paredit.killRight)
+    "<C-i>": false,  // Calva: indent (calva-fmt.tabIndent)
+    "<C-j>": false   // Calva: join lines in the REPL input
+  },
+  "vim.hlsearch": true,
+  "vim.incsearch": true
+}
