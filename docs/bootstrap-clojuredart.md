@@ -54,7 +54,15 @@ So a ClojureDart app is an ordinary Flutter project, with your code in
    `adb devices -l`; an `offline` line can be removed with
    `adb disconnect <ip>:<port>`.
 
-3. **Stay in the dev shell** for all the steps below.
+3. **Free disk space: at least 8 GB.** Check with `df -h /` (column
+   `Avail`). The first build downloads the NDK (about 3.2 GB while it
+   unpacks) and fills the Gradle cache. With a full disk the failures are
+   silent or confusing (`symlink error`, `do not know how to unpack`,
+   `Failed to read or create install properties file`).
+
+4. **Stay in the dev shell** for all the steps below. If `nix develop`
+   fails, you are **not** in the shell (the prompt stays `%`); fix the
+   error before going on.
 
 ## Step 1: make the project folder
 
@@ -375,3 +383,29 @@ git add .
 git commit -m "baza: Say Hello to Qimono on the watch"
 git push
 ```
+
+## Lessons from the first run (2026-12-17)
+
+What went wrong the first time, so nobody loses the time again:
+
+- **ClojureDart release too old for Dart 3.14**: silent hang. The tell is
+  `+ analyzer 6.x` in the package list (Step 3b).
+- **Disk full**: the NDK unpack and Gradle failed with unrelated-looking
+  messages. Check `df -h /` first (Step 0).
+- **NDK version**: Flutter 3.50.1 wants NDK `28.2.13676358`; the read-only
+  Nix SDK must have exactly that (`android/flake.nix`).
+- **`sed -i ''` inside the dev shell**: the shell's `sed` is GNU sed, which
+  reads `''` as a file name and prints `can't read : No such file or
+  directory` (the edit still happens). Use `sed -i.bak … && rm file.bak`,
+  which works with both GNU and macOS sed.
+- **Old shell still open in another terminal**: `nix-collect-garbage`
+  keeps whatever a running program uses, so the old SDK (3.2 GB) stayed.
+  `exit` every old dev shell before collecting garbage.
+- **`init` with another namespace**: if `:main` in `deps.edn` is, say,
+  `qimono.baza`, the file must be `src/qimono/baza.cljd` with
+  `(ns qimono.baza …)`; `init` writes `lib/main.dart` for that name.
+- **Relaunch from the watch**: the first launch (by `flutter run`) worked;
+  after closing the app, opening it again from the watch's app list did not
+  start it. Not yet explained; see ZUMI-011 findings.
+
+A proposal to automate these checks: `docs/proposals/babashka-build-wrapper.md`.

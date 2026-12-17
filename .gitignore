@@ -31,3 +31,10 @@ android/**/.cljd/
 
 # VS Code per-folder settings stay local; the shared setup is vscode/ (no dot).
 .vscode/
+
+# Clojure editor and build caches (clojure-lsp, clj-kondo, Clojure CLI, ClojureDart).
+**/.clj-kondo/.cache/
+**/.clj-kondo/imports/
+**/.lsp/.cache/
+.cpcache/
+.clojuredart/
