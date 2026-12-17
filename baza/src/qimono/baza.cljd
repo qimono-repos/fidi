@@ -1,0 +1,16 @@
+(ns qimono.baza
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]))
+
+(defn main []
+  (f/run
+   (m/MaterialApp
+    .debugShowCheckedModeBanner false
+    .theme (m/ThemeData .brightness m/Brightness.dark))
+   .home
+   (m/Scaffold .backgroundColor m.Colors/black)
+   .body
+   m/Center
+   (m/Text "Say Hello to Qimono"
+           .textAlign m/TextAlign.center
+           .style (m/TextStyle .color m.Colors/white .fontSize 20.0))))

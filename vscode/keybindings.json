@@ -1,0 +1,26 @@
+// Keybindings of the ZUMI profile. Copied into the profile by
+// install-profile.sh / .ps1 (overwrites the profile's keybindings.json).
+[
+  // <Esc> is Vim's: remove Calva's Escape (clear inline eval results) ...
+  {
+    "key": "escape",
+    "command": "-calva.clearInlineResults"
+  },
+  // ... and give it Shift+Esc instead.
+  {
+    "key": "shift+escape",
+    "command": "calva.clearInlineResults",
+    "when": "calva:keybindingsEnabled && calva:hasInlineResults && editorTextFocus"
+  },
+  // Ctrl+I is Vim's (jump forward): remove Calva's indent from it ...
+  {
+    "key": "ctrl+i",
+    "command": "-calva-fmt.tabIndent"
+  },
+  // ... and give Calva indent Ctrl+Shift+I instead.
+  {
+    "key": "ctrl+shift+i",
+    "command": "calva-fmt.tabIndent",
+    "when": "calva:keybindingsEnabled && editorLangId == clojure && editorTextFocus && !editorReadOnly && !suggestWidgetVisible && !hasOtherSuggestions"
+  }
+]

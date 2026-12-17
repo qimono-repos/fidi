@@ -1,0 +1,7 @@
+{:paths ["src"]
+ :deps {tensegritics/clojuredart
+        {:git/url "https://github.com/tensegritics/ClojureDart.git"
+         :sha "8f9787e48f0559e61951f17e87e265072de30ce5"}}
+ :aliases {:cljd {:main-opts ["-m" "cljd.build"]}}
+ :cljd/opts {:kind :flutter ; choose :flutter or :dart
+             :main qimono.baza}} ; replace change.me with your main namespace
