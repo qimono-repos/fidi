@@ -188,10 +188,14 @@ lose the friendly version label. When a release newer than 2026-12-11
 exists, go back to the release template (Step 3), which is preferable.
 
 How to recognise this problem later: `clj -M:cljd compile` (or
-`clj -M:cljd flutter`) prints `Got dependencies` and then nothing, for
-minutes, and Activity Monitor shows `java` and `dartvm` idle. Stop it with
-`Ctrl+C`, delete the helper cache with `rm -rf .clojuredart`, and pin a newer
-ClojureDart as above.
+`clj -M:cljd flutter`) prints `Got dependencies` or
+`Compiling cljd.core to Dart 3` and then nothing, for minutes, and Activity
+Monitor shows `java` and `dartvm` at 0% CPU. The early warning is in the
+package list it prints first: **`+ analyzer 6.4.1`** (any `6.x`) means the old
+helper, which will hang on Dart 3.14. The fixed helper uses analyzer `14.x`.
+ClojureDart has no verbose flag that shows this; the CPU check is the test.
+Stop it with `Ctrl+C`, delete the helper cache with `rm -rf .clojuredart`,
+and pin a newer ClojureDart as above.
 
 ## Step 4: name the main namespace
 
