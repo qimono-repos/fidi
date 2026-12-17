@@ -344,6 +344,12 @@ Not working (look for these words in the output):
   not found`: Gradle wants an Android SDK part (platform, build tools, NDK
   version) that the Nix shell does not have. The SDK is read-only, so add
   the version it names to `android/flake.nix` and enter `nix develop` again.
+  The same problem can look like `Installing NDK (Side by side) 28.2` then
+  `sdkmanager'' finished with non-zero exit value 1`: Gradle tried to
+  download the NDK into the read-only SDK. Seen on 2026-12-17: Flutter 3.50.1
+  wants NDK `28.2.13676358`, so the flake now has that one.
+- `No space left on device`: the first build writes several GB (Gradle
+  cache, NDK). Check `df -h /` before starting.
 - `INSTALL_FAILED_INSUFFICIENT_STORAGE`: free space on the watch.
 - `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: an old build with another signature
   is installed; uninstall it on the watch, or `adb uninstall <package>`.

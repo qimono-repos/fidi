@@ -42,9 +42,15 @@
           # version here instead of making the SDK writable.
           android = pkgs.androidenv.composeAndroidPackages {
             platformVersions = [ "35" "36" ];
-            buildToolsVersions = [ "35.0.0" ];
+            # 36.0.0: default of the Android Gradle plugin 9.x that
+            # `flutter create` (3.50) puts in new apps.
+            buildToolsVersions = [ "35.0.0" "36.0.0" ];
             includeNDK = true;
-            ndkVersions = [ "27.0.12077973" ];
+            # Must equal `ndkVersion` in Flutter's FlutterExtension.kt
+            # (flutter.ndkVersion, 28.2.13676358 in Flutter 3.50.1). After a
+            # Flutter upgrade, check it again: grep ndkVersion in
+            # packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt
+            ndkVersions = [ "28.2.13676358" ];
             cmakeVersions = [ ];
             includeEmulator = false;
             includeSystemImages = false;
