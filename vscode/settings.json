@@ -30,12 +30,12 @@
   "git.openRepositoryInParentFolders": "always",
 
   // Vim. Reconciliation with Calva: <Esc> always belongs to Vim; the other
-  // clashing Ctrl keys go to Calva (see keybindings.json for Esc).
+  // clashing Ctrl keys go to Calva, except Ctrl+I and Ctrl+A (Vim), see
+  // keybindings.json.
   "vim.useCtrlKeys": true,
   "vim.handleKeys": {
     "<C-w>": false,  // Calva: expand selection (paredit.sexpRangeExpansion)
     "<C-k>": false,  // Calva: kill right (paredit.killRight)
-    "<C-i>": false,  // Calva: indent (calva-fmt.tabIndent)
     "<C-j>": false   // Calva: join lines in the REPL input
   },
   "vim.hlsearch": true,

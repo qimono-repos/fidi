@@ -35,18 +35,19 @@ changes back here), so they stay committed.
 ## Vim and Calva
 
 Qimono uses Vim keybindings wherever possible (VSCodeVim). Vim and Calva both
-want some keys; the rule is: **Esc belongs to Vim, the other clashing keys to
-Calva.**
+want some keys; the rule is: **Esc, Ctrl+I and Ctrl+A belong to Vim, the other
+clashing keys to Calva.**
 
 | Key | Goes to | Calva command | Instead |
 |---|---|---|---|
 | Esc | Vim | `calva.clearInlineResults` | Shift+Esc clears inline results |
 | Ctrl+W | Calva | expand selection | Vim window commands: use VS Code's own |
 | Ctrl+K | Calva | paredit kill right | |
-| Ctrl+I | Calva | indent | Vim jump forward is lost |
+| Ctrl+I | Vim | indent (`calva-fmt.tabIndent`) | Ctrl+Shift+I indents (Calva) |
 | Ctrl+J | Calva | join lines in the REPL input | |
 
-Ctrl+R stays with Vim (redo); Calva uses it only in the REPL input.
+Ctrl+R stays with Vim (redo); Calva uses it only in the REPL input. Ctrl+A
+(Vim: increment number) has no Calva binding, so it is Vim's too.
 
 ## Layout and look
 

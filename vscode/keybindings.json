@@ -11,5 +11,16 @@
     "key": "shift+escape",
     "command": "calva.clearInlineResults",
     "when": "calva:keybindingsEnabled && calva:hasInlineResults && editorTextFocus"
+  },
+  // Ctrl+I is Vim's (jump forward): remove Calva's indent from it ...
+  {
+    "key": "ctrl+i",
+    "command": "-calva-fmt.tabIndent"
+  },
+  // ... and give Calva indent Ctrl+Shift+I instead.
+  {
+    "key": "ctrl+shift+i",
+    "command": "calva-fmt.tabIndent",
+    "when": "calva:keybindingsEnabled && editorLangId == clojure && editorTextFocus && !editorReadOnly && !suggestWidgetVisible && !hasOtherSuggestions"
   }
 ]
