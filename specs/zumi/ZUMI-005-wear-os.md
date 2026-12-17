@@ -19,6 +19,26 @@ control.
 - Haptics: `haptic_kit` (composition primitives, ZUMI-006).
 - Development and testing on the physical watches only (ZUMI-011).
 
+## Starting point (ZUMI-011, 2026-12-17)
+
+The spike proved the app itself: a ClojureDart app (`baza/`) runs on a
+physical Galaxy Watch5 Pro, installed from the Mac mini over wireless ADB, no
+Kotlin written. It did **not** build the Tile or the complication, and found a
+relaunch problem. So this spec starts with three feasibility tasks, in this
+order, before the real screens:
+
+1. **Relaunch:** after closing the app, reopening it from the watch's app list
+   starts it. First try a release build (`flutter run --release`), then read
+   `adb logcat` while opening it. Fix before building anything else: ZUMI must
+   survive being closed.
+2. **Tile feasibility:** one static Tile from ClojureDart through
+   `wear_os_tiles`, added on the watch.
+3. **Complication feasibility:** one short-text complication from ClojureDart,
+   added to a watch face.
+
+If 2 or 3 cannot be done from ClojureDart, record why here and reopen the
+FUNDAMENTO P1 use case for ZUMI for that surface only.
+
 ## Scope
 
 - A **Tile**: "31 of 37 post-quantum, last probe 2 days ago, 0 alerts" plus
@@ -39,11 +59,14 @@ native Compose.
 
 ## Acceptance criteria
 
+- [ ] AC0 Relaunch: closing the app and reopening it from the app list
+      starts it, on every test watch (debug and release builds).
 - [ ] AC1 The Tile is readable on the small Galaxy Watch 5 without
       truncating the alert count.
 - [ ] AC2 The complication updates within one poll cycle of a change.
 - [ ] AC3 Toggling ZUMADO on the watch is reflected on the phone within
       seconds, and the reverse.
-- [ ] AC4 Tested on Galaxy Watch 5 (small), Galaxy Watch 5, Galaxy Watch 6.
+- [ ] AC4 Tested on Galaxy Watch 5 (small), Galaxy Watch 5, Galaxy Watch5 Pro
+      (the spike watch) and Galaxy Watch 6.
 - [ ] AC5 All application code is ClojureDart; Kotlin appears only inside
       third-party plugins.

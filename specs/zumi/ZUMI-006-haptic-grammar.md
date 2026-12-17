@@ -9,6 +9,14 @@ Depends on: ZUMI-004 (phone), ZUMI-005 (watch)
 Most apps treat vibration as on or off. ZUMI's promise is that you know how
 serious it is before you look. This is the haptic UX milestone.
 
+## Starting point (ZUMI-011, 2026-12-17)
+
+The spike did not build a haptic pattern. First task here, before the full
+grammar: **haptic feasibility**, one pattern (warning: two taps) played from
+ClojureDart through `haptic_kit` on the physical Galaxy Watch5 Pro, recording
+`arePrimitivesSupported` for each primitive. Then the same on the other
+watches.
+
 ## The grammar (v1)
 
 | Meaning | Pattern | Intent |
