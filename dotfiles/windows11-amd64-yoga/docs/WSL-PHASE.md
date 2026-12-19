@@ -41,6 +41,11 @@ is a development userland, not a second desktop.
 - The Arch virtual disk already reports about 1007 GB. Resize only to grow it,
   and only if free space inside the distro is actually short.
 - Do not mount or change the Ubuntu partition.
+- `%USERPROFILE%\.wslconfig` uses mirrored networking, so Windows and WSL share
+  `127.0.0.1`. Windows Ollama and Linux Ollama cannot both bind port 11434.
+  During this phase the Linux service owns that port. The Windows Ollama
+  install stays in place. Its Startup shortcut is held as
+  `Ollama.lnk.wsl-phase-held`.
 
 ## Tasks
 
@@ -53,6 +58,7 @@ is a development userland, not a second desktop.
 | W5 | Ollama plus one small model; Linux `opencode` | done |
 | W6 | Verify from a fresh shell and record versions | done |
 | W7 | Persist JupyterLab as a systemd user service | done |
+| W8 | Give Linux Ollama port 11434 and point opencode at Qwen | done |
 
 ## Verified 2026-12-19
 
@@ -64,8 +70,8 @@ is a development userland, not a second desktop.
 | Oh My Posh | 33.4.2; Catppuccin init succeeds in zsh |
 | Qiskit | 2.6.3 on Guix Python 3.12.15; Bell state `00`/`11` at 0.5 |
 | JupyterLab | 4.7.0; `qimono-jupyter.service` on `127.0.0.1:5005`, HTTP 302 |
-| Ollama | 0.40.24; one model `qwen2.5:1.5b` (986 MB); reply smoke test passed |
-| opencode | 2.6.4 in `~/.opencode/bin` |
+| Ollama | 0.40.24 Linux service; one model `qwen2.5:1.5b` (986 MB); reply `qwen-ok` |
+| opencode | 2.6.4; `opencode run -m ollama/qwen2.5:1.5b` replied `oc-ok` |
 | Nix | 2.36.1; `nix eval` works for `qi` |
 | Disk | Arch virtual disk already about 1007 GB; not resized |
 
