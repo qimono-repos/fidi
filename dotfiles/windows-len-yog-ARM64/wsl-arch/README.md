@@ -25,6 +25,11 @@ cd dotfiles\windows-len-yog-ARM64\wsl-arch
 pwsh -File .\install-wsl-arch.ps1            # idempotent; -Force wipes + rebuilds
 ```
 
+Reproducibility verified 2026-12-19: a second box (`-Distro arch-verify`)
+built from zero by this script alone (exit 0) reached the same Guix commit
+`b51fd17`, OpenJDK 25.0.2, Clojure 1.12.6, Flutter 3.50.3, and built the same
+43.1 MB release APK.
+
 It downloads and **GPG-verifies** the ALARM rootfs, imports it, then runs:
 
 | Script | As | What |
