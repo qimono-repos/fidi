@@ -1,8 +1,9 @@
 ;;; init.el --- Evil Emacs for the Yoga WSL Arch userland -*- lexical-binding: t; -*-
 
-;; No mail setup. Leave user-mail-address unset on purpose, and do not load
-;; Gnus, Rmail, or Mu4e. Those are what pop up and ask for an email identity.
-(setq user-mail-address nil
+;; No mail setup. Do not load Gnus, Rmail, or Mu4e.
+;; Emacs replaces a nil address with the local hostname, which is what opens
+;; the mail prompt. An empty string is not a mailbox and stops that prompt.
+(setq user-mail-address ""
       user-full-name "qi")
 
 (setq inhibit-startup-screen t
@@ -23,17 +24,8 @@
 (when (fboundp 'tool-bar-mode) (tool-bar-mode -1))
 (when (fboundp 'scroll-bar-mode) (scroll-bar-mode -1))
 
-(require 'package)
-(setq package-archives
-      '(("gnu" . "https://elpa.gnu.org/packages/")
-        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-        ("melpa" . "https://melpa.org/packages/")))
-(package-initialize)
-
-(unless (package-installed-p 'evil)
-  (package-refresh-contents)
-  (package-install 'evil))
-
+;; Evil comes from the Guix package emacs-evil. Do not install packages into
+;; this directory: it is a symlink into the git repo.
 (require 'evil)
 (evil-mode 1)
 

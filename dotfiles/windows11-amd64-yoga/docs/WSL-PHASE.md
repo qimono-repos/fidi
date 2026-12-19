@@ -59,7 +59,7 @@ is a development userland, not a second desktop.
 |------|--------|
 | Guix | pull `1c0db44`; profile of 22 packages |
 | Neovim | 0.12.1 from Guix; LazyVim plugins synced |
-| Emacs | 31.1; Evil loaded; `user-mail-address` left unset |
+| Emacs | 31.1; Evil loaded; `user-mail-address` set to empty so no mail prompt |
 | Oh My Posh | 33.4.2; Catppuccin init succeeds in zsh |
 | Qiskit | 2.6.3 on Guix Python 3.12.15; Bell state `00`/`11` at 0.5 |
 | JupyterLab | 4.7.0 listening on `127.0.0.1:5005`, HTTP 302 |
