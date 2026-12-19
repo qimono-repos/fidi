@@ -59,20 +59,38 @@ is a development userland, not a second desktop.
 | W6 | Verify from a fresh shell and record versions | done |
 | W7 | Persist JupyterLab as a systemd user service | done |
 | W8 | Give Linux Ollama port 11434 and point opencode at Qwen | done |
+| W9 | Copy fleet zsh snippets and keep Guix Python on PATH | done |
+| W10 | Add daily Guix tools: rust, cargo, JDK 21, cmake, ninja, bat, tree-sitter CLI, fonts | done |
+| W11 | Quantum venv: Aer, PennyLane, qdk, and the `quantum` Jupyter kernel | done |
 
 ## Verified 2026-12-19
 
 | Item | Result |
 |------|--------|
-| Guix | pull `1c0db44`; profile of 22 packages |
+| Guix | pull `1c0db44`; profile of 32 packages after additive installs |
 | Neovim | 0.12.1 from Guix; LazyVim plugins synced |
 | Emacs | 31.1; Evil loaded; `user-mail-address` set to empty so no mail prompt |
 | Oh My Posh | 33.4.2; Catppuccin init succeeds in zsh |
-| Qiskit | 2.6.3 on Guix Python 3.12.15; Bell state `00`/`11` at 0.5 |
-| JupyterLab | 4.7.0; `qimono-jupyter.service` on `127.0.0.1:5005`, HTTP 302 |
+| zsh | login shell sources `~/.zshrc.d`; Guix `python3`; `HISTSIZE=50000` |
+| Rust | `rustc` 1.98.1 and `cargo` from Guix |
+| Java | OpenJDK 21.0.2 from Guix |
+| Qiskit | 2.6.3 on Guix Python 3.12.15; Aer 0.18.4 Bell counts on `00`/`11` |
+| PennyLane | 0.45.1; Bell probabilities `[0.5, 0, 0, 0.5]` |
+| Q# | `qdk` in the uv venv; Bell shots succeed without a Linux `dotnet` CLI |
+| JupyterLab | 4.7.0; `qimono-jupyter.service` on `127.0.0.1:5005`, HTTP 302; kernel `Python (quantum)` |
+| Fonts | Caskaydia Cove Nerd Font in `~/.local/share/fonts`; Arch Terminal profile uses CaskaydiaCove Nerd Font Mono |
 | Ollama | 0.40.24 Linux service; one model `qwen2.5:1.5b` (986 MB); reply `qwen-ok` |
 | opencode | 2.6.4; `opencode run -m ollama/qwen2.5:1.5b` replied `oc-ok` |
 | Nix | 2.36.1; `nix eval` works for `qi` |
 | Disk | Arch virtual disk already about 1007 GB; not resized |
+
+Linux `dotnet` is still absent. Guix has no clean SDK package, and a Nix
+`dotnet-sdk` search exhausted RAM on this 7.3 GiB host. Q# notebooks use the
+Python `qdk` package. A later SDK can land in `/usr/lib/dotnet` or
+`$HOME/.local/share/dotnet`; `30-dotnet-quantum.zsh` already activates those
+paths when they exist.
+
+Apply the Guix list with additive `guix install`, not a partial
+`guix package -m`. The manifest is the complete intended profile.
 
 Shell configs in this pack must stay LF. CRLF made zsh reject `.zshrc`.

@@ -4,7 +4,7 @@ set -u
 echo "user=$(whoami) home=$HOME"
 echo "PATH=$PATH"
 echo "--- tools ---"
-for c in git zsh nvim emacs rg fd fzf uv python3 ollama opencode jupyter oh-my-posh fastfetch tmux stow guix nix gcc make; do
+for c in git zsh nvim emacs rg fd fzf uv python3 ollama opencode jupyter oh-my-posh fastfetch tmux stow guix nix gcc make rustc cargo java cmake ninja bat tree-sitter fc-list; do
   if command -v "$c" >/dev/null 2>&1; then
     echo "$c $(command -v "$c")"
   else
