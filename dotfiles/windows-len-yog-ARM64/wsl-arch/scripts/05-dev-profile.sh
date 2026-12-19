@@ -60,7 +60,12 @@ done
 stow -d "$pack/stow-source" -t "$HOME" --restow --no-folding shell nvim emacs
 
 echo "[5/6] LazyVim plugins at the versions in lazy-lock.json"
-nvim --headless "+Lazy! restore" +qa
+# Guix git has no built-in CA path; use Arch's bundle (same as 10-guix.zsh).
+export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+export SSL_CERT_DIR=/etc/ssl/certs
+export GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt
+# lazy.lua waits for a key on clone failure: no stdin, and a hard time limit.
+timeout 1200 nvim --headless "+Lazy! restore" +qa </dev/null
 echo "    nvim: $(nvim --version | head -1)"
 
 echo "[6/6] Emacs loads init.el with Evil"
