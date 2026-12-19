@@ -18,7 +18,7 @@ the Windows sibling of [`ubuntu-len-yog-AMD64/`](../ubuntu-len-yog-AMD64/).
 | Disk | `C:` ≈318.8 GB NTFS + unlettered ≈156.2 GB partition (Ubuntu ext4, see sibling pack) |
 | Shell | PowerShell 7 (`pwsh` 7.6.10) |
 | Package manager ranking | 1 **winget** · 2 **uv** · 3 **Store/msix** — no native Guix |
-| Status | **Scaffold + profile linked** — no software installs yet (2026-12-02) |
+| Status | **Native phase halted 2026-12-19.** Active branch: WSL Arch. Native pack kept. See [`docs/WSL-PHASE.md`](docs/WSL-PHASE.md) |
 
 ## Goal
 

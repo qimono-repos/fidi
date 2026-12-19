@@ -4,6 +4,8 @@ Architecture and policy decisions for this pack. **Status values:** `proposed` �
 `accepted` · `rejected` · `superseded`.
 
 > Current bundle status: **D1–D6 accepted 2026-12-02; D7, D8 still proposed.**
+> **D9 accepted 2026-12-19:** native phase halted, WSL Arch is the active branch.
+> D4 stays in the record. It is superseded, not deleted.
 > Accepted decisions authorize the corresponding phase work, not a blanket
 > install. Large downloads and elevation still need an explicit go-ahead.
 
@@ -151,6 +153,25 @@ possible but is not local and may require an account/payment.
 
 No native Guix on Windows; Guix stays on the Ubuntu sibling.
 
+## D9 — WSL Arch phase (accepted, supersedes D4)
+
+**Context:** On 2026-12-19 the host already runs WSL2 with an `archlinux`
+distro, user `qi`, systemd, Guix 1.5.0, and Nix 2.36.1. The native Windows
+toolchain was not finished. The user directed that maximum effort move to WSL,
+without deleting or undoing the native pack.
+
+**Decision (accepted):** halt the native phase and branch. Keep every native
+file and decision. Make Arch WSL the place where this machine reaches fleet
+parity: Guix userland, LazyVim, Oh My Posh, Emacs Evil, Qiskit, and Jupyter on
+localhost. Details and tasks: [`WSL-PHASE.md`](./WSL-PHASE.md).
+
+**Why:** the Ubuntu sibling needs a reboot. WSL gives a Linux userland on the
+running Windows session. D4's reason, that Guix parity lived only on the Ubuntu
+partition, no longer matches the host.
+
+**Caveats:** WSL RAM stays capped at 4 GB unless a measurement says otherwise.
+Resize the Arch disk only to grow it. Do not touch the Ubuntu partition.
+
 ## Approval record
 
 | ID | Decision | Status | Approved by / date |
@@ -162,4 +183,5 @@ No native Guix on Windows; Guix stays on the Ubuntu sibling.
 | D5 | Quantum workspace at `$HOME\quantum` | **accepted** | user / 2026-12-02 |
 | D6 | `qwen3:4b`; no `gemma4:e2b` | **accepted** | user / 2026-12-02 |
 | D7 | Per-user installs, scoped elevation | proposed | |
-| D8 | winget → uv → Store → podman | proposed | | |
+| D8 | winget → uv → Store → podman | proposed | |
+| D9 | WSL Arch phase; native pack kept | **accepted** | user / 2026-12-19 |

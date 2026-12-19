@@ -33,7 +33,7 @@ One folder per computer, matching the Ubuntu pack for the other OS on that chass
 | Pack | Machine | Notes |
 |------|---------|-------|
 | [`windows11/`](./windows11/) | Snapdragon X / **ARM64** "Yin" | ARM64 template: vendored `win_arm64` wheels · Do **not** run on x64 · [**QA/**](./windows11/QA/) |
-| [`windows11-amd64-yoga/`](./windows11-amd64-yoga/) | Lenovo Yoga 7 14AHP9 / Ryzen 5 8640HS (**AMD64**) | Windows sibling of `ubuntu-len-yog-AMD64` · planning/read-only scaffold · winget-first · [**QA/**](./windows11-amd64-yoga/QA/) |
+| [`windows11-amd64-yoga/`](./windows11-amd64-yoga/) | Lenovo Yoga 7 14AHP9 / Ryzen 5 8640HS (**AMD64**) | Native pack kept. Active branch since 2026-12-19: WSL Arch · [**WSL phase**](./windows11-amd64-yoga/docs/WSL-PHASE.md) · [**QA/**](./windows11-amd64-yoga/QA/) |
 
 - **Package manager ranking (Windows laptops):** 1 **winget** · 2 **uv** · 3 **Store/MSIX** · 4 **podman** — no native Guix.
 - **Architecture guard:** ARM64 and AMD64 Windows packs are separate. Never copy ARM64 wheels or bootstrap scripts onto an x64 host (or vice versa).
