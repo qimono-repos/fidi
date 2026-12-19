@@ -46,9 +46,26 @@ is a development userland, not a second desktop.
 
 | ID | Task | Status |
 |----|------|--------|
-| W1 | Record this phase and supersede D4 | done when this file is committed |
-| W2 | Guix pull and user profile for `qi` | in progress |
-| W3 | zsh, Oh My Posh, LazyVim, Emacs Evil | pending |
-| W4 | uv quantum workspace, Qiskit, Jupyter on `127.0.0.1:5005` | pending |
-| W5 | Ollama plus one small model; Linux `opencode` | pending |
-| W6 | Verify from a fresh shell and record versions | pending |
+| W1 | Record this phase and supersede D4 | done |
+| W2 | Guix pull and user profile for `qi` | done |
+| W3 | zsh, Oh My Posh, LazyVim, Emacs Evil | done |
+| W4 | uv quantum workspace, Qiskit, Jupyter on `127.0.0.1:5005` | done |
+| W5 | Ollama plus one small model; Linux `opencode` | done |
+| W6 | Verify from a fresh shell and record versions | done |
+
+## Verified 2026-12-19
+
+| Item | Result |
+|------|--------|
+| Guix | pull `1c0db44`; profile of 22 packages |
+| Neovim | 0.12.1 from Guix; LazyVim plugins synced |
+| Emacs | 31.1; Evil loaded; `user-mail-address` left unset |
+| Oh My Posh | 33.4.2; Catppuccin init succeeds in zsh |
+| Qiskit | 2.6.3 on Guix Python 3.12.15; Bell state `00`/`11` at 0.5 |
+| JupyterLab | 4.7.0 listening on `127.0.0.1:5005`, HTTP 302 |
+| Ollama | 0.40.24; one model `qwen2.5:1.5b` (986 MB); reply smoke test passed |
+| opencode | 2.6.4 in `~/.opencode/bin` |
+| Nix | 2.36.1; `nix eval` works for `qi` |
+| Disk | Arch virtual disk already about 1007 GB; not resized |
+
+Shell configs in this pack must stay LF. CRLF made zsh reject `.zshrc`.

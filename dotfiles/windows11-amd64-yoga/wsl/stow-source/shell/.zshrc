@@ -4,7 +4,7 @@
 [[ -o interactive ]] || return
 
 typeset -U path PATH
-path=("$HOME/.local/bin" "$HOME/.config/guix/current/bin" "$HOME/.guix-profile/bin" $path)
+path=("$HOME/.opencode/bin" "$HOME/.local/bin" "$HOME/.config/guix/current/bin" "$HOME/.guix-profile/bin" $path)
 export PATH
 
 HISTFILE="${HOME}/.zsh_history"

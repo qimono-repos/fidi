@@ -1,7 +1,9 @@
 ;;; init.el --- Evil Emacs for the Yoga WSL Arch userland -*- lexical-binding: t; -*-
 
-;; No mail setup. Do not set user-mail-address, and do not load Gnus, Rmail,
-;; or Mu4e. Those are what pop up and ask for an email identity.
+;; No mail setup. Leave user-mail-address unset on purpose, and do not load
+;; Gnus, Rmail, or Mu4e. Those are what pop up and ask for an email identity.
+(setq user-mail-address nil
+      user-full-name "qi")
 
 (setq inhibit-startup-screen t
       inhibit-startup-message t
