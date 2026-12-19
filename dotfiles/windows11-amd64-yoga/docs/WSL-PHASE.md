@@ -52,6 +52,7 @@ is a development userland, not a second desktop.
 | W4 | uv quantum workspace, Qiskit, Jupyter on `127.0.0.1:5005` | done |
 | W5 | Ollama plus one small model; Linux `opencode` | done |
 | W6 | Verify from a fresh shell and record versions | done |
+| W7 | Persist JupyterLab as a systemd user service | done |
 
 ## Verified 2026-12-19
 
@@ -62,7 +63,7 @@ is a development userland, not a second desktop.
 | Emacs | 31.1; Evil loaded; `user-mail-address` set to empty so no mail prompt |
 | Oh My Posh | 33.4.2; Catppuccin init succeeds in zsh |
 | Qiskit | 2.6.3 on Guix Python 3.12.15; Bell state `00`/`11` at 0.5 |
-| JupyterLab | 4.7.0 listening on `127.0.0.1:5005`, HTTP 302 |
+| JupyterLab | 4.7.0; `qimono-jupyter.service` on `127.0.0.1:5005`, HTTP 302 |
 | Ollama | 0.40.24; one model `qwen2.5:1.5b` (986 MB); reply smoke test passed |
 | opencode | 2.6.4 in `~/.opencode/bin` |
 | Nix | 2.36.1; `nix eval` works for `qi` |
