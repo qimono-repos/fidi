@@ -58,7 +58,9 @@ So a ClojureDart app is an ordinary Flutter project, with your code in
    `Avail`). The first build downloads the NDK (about 3.2 GB while it
    unpacks) and fills the Gradle cache. With a full disk the failures are
    silent or confusing (`symlink error`, `do not know how to unpack`,
-   `Failed to read or create install properties file`).
+   `Failed to read or create install properties file`). For a new or
+   reinstalled machine, plan more: the whole lab needs about 19 GB, and
+   swap matters on small machines; see [machine-budget.md](machine-budget.md).
 
 4. **Stay in the dev shell** for all the steps below. If `nix develop`
    fails, you are **not** in the shell (the prompt stays `%`); fix the

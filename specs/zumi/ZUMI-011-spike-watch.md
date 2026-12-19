@@ -86,3 +86,8 @@ open: they need a follow-up issue, or go into ZUMI-005 and ZUMI-006.
 - **Disk space:** the first build needs about 8 GB free on the Mac; with
   less, several failures were silent. See
   `docs/proposals/babashka-build-wrapper.md`.
+- **Second machine (2026-12-18):** reproduced on a Windows 11 laptop, in
+  Arch Linux on WSL2 with the same `android/flake.nix` and `flake.lock`;
+  "Say Hello to Qimono" read on the same watch. ClojureDart compile 60 s,
+  first Gradle build 4 min 52 s (VM capped at 4 GB). See
+  `docs/journal/2026-12-18T2057-windows-wsl-watch.md`.
