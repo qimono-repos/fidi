@@ -66,6 +66,12 @@ The short list:
    package names at `;` and still exits 0; a ClojureTools module in OneDrive
    was missing its jar.
 
+7. **Swap size and free disk are planning inputs, not afterthoughts**
+   (Albert, end of session): measured sizes and per-platform rules for
+   Linux, macOS and Windows reinstalls are in
+   [docs/machine-budget.md](../machine-budget.md). The lab took about
+   19 GB inside Linux; the WSL swap was set to 32 GB.
+
 ## Not done
 
 - **Relaunch from the watch's app list** (ZUMI-005 AC0, open since ZUMI-011)

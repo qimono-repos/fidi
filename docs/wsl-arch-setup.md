@@ -279,6 +279,9 @@ What tripped us, so you can skip it:
 
 ## Memory on a 7.3 GB laptop
 
+Disk and swap sizes for every platform, measured on this laptop:
+[machine-budget.md](machine-budget.md).
+
 What happened on 2026-12-18, and the settings that came out of it:
 
 - With `memory=5GB`, the first Gradle build inside Arch left Windows with

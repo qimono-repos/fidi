@@ -41,6 +41,7 @@ and the Rust workspace `rust/`).
 - `Qimono-quantum-ready-badge.md`: badge level 1 criteria
 - `docs/plan.md`: agreed decisions and phases; `docs/proposals/`: ideas not adopted yet
 - `docs/journal/`: dated session logs (what happened); how-to pages stay in `docs/`
+- `docs/machine-budget.md`: disk and swap to plan before setting up or reinstalling a machine
 - ZUMI toolchain: `android/flake.nix` on the Mac and on Windows in Arch on WSL2 (`docs/wsl-arch-setup.md`); native Windows fallback `android/windows-native/` (`docs/windows-zumi-setup.md`)
 - `docs/key-policy.md`, `docs/release.md`, `docs/licensing.md`
 - `docs/threat-model-qday.md` (design basis), `docs/attestation.md`, `docs/howto-package-sequoia-sq-pqc.md`
