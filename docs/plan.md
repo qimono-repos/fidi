@@ -22,6 +22,7 @@ Ideas that are not decided yet live in `proposals/`.
 | D13 | Channel and Guix revision attestations are required for level 1 (no longer a proposal) | channel and Guix commits are classically signed |
 | D14 | Trust checks build with `--no-substitutes` | substitutes skip the verification and are classically signed |
 | D15 | The language rule is a Qimono (TM) policy, not a FIDI rule | it lives with Qimono (TM) policies (`proposals/language-rule.md` points there) |
+| D16 | On Windows, development runs in Arch Linux on WSL2 with the same Nix flake as the Mac (Guix next to it); the native Windows toolchain (`android/windows-native/`) stays in the repo as a maintained fallback (decided 2026-12-18) | one pinned toolchain on every machine; the fallback covers machines where WSL2 is not possible (`wsl-arch-setup.md`, `windows-zumi-setup.md`) |
 
 ## Phases
 
