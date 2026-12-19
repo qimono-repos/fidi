@@ -75,3 +75,38 @@ The short list:
 - The tests in AGENTS.md (`cargo test`, Guile tests) were not run on this
   machine.
 - Release APK size and start-up time: still not measured.
+
+## Next platform
+
+**Ubuntu Linux** (Albert, 2026-12-19). Goal: Windows 11, macOS and Linux
+machines end up with similar work laboratories, driven by the same Nix
+flake and Guix. On Ubuntu, Nix and Guix install natively (no WSL layer),
+so most of `wsl-arch-setup.md` reduces to its Nix, Guix, repository and
+watch steps; note there that apt replaces pacman for the base system, and
+check whether Ubuntu's AppArmor needs the Guix installer's AppArmor profile.
+
+## HANDOFF
+
+- **Task:** set up the Windows laptop for FIDI and ZUMI, reproducibly, and
+  run the hello-world app on the physical watch.
+- **Completed:** native Windows toolchain (now the fallback); Arch on WSL2
+  with Nix 2.36.1 and Guix 1.5.0; `nix develop` gives the Mac's versions;
+  `baza` built in Arch; watch paired over mDNS; app ran, text confirmed on
+  the watch by Albert.
+- **Files changed:** PR #16 (`docs/wsl-arch-setup.md`,
+  `docs/windows-zumi-setup.md`, `android/windows-native/`, `docs/journal/`,
+  `docs/plan.md` D16 and D17, `AGENTS.md`, `android/README.md`, ZUMI-011
+  findings). Outside the repo: `%USERPROFILE%\.wslconfig`,
+  `~/.gradle/gradle.properties` on Windows and in Arch, `/etc/wsl.conf` and
+  sudoers in Arch.
+- **Commands run and results:** `nix develop` OK (28 min first time);
+  `clj -M:cljd compile` OK (60 s); `flutter build apk --debug` OK (4 min
+  52 s); `adb pair` OK; `flutter run --no-resident` OK, app started on the
+  watch. Not run: `cargo test`, Guile tests.
+- **Decisions:** D16 (Windows: Nix flake in Arch on WSL2, `windows-native/`
+  kept as fallback); D17 (journal: one file per session, named by start
+  time); swap 32 GB and WSL RAM cap 4 GB; Gradle capped per user, not in
+  the repo; `flake.nix` unchanged after the libusb guess was disproved.
+- **Open questions:** none from this session.
+- **Next step:** relaunch test on the watch with `adb logcat` (ZUMI-005
+  AC0); then the Ubuntu machine.

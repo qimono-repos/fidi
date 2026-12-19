@@ -90,4 +90,4 @@ open: they need a follow-up issue, or go into ZUMI-005 and ZUMI-006.
   Arch Linux on WSL2 with the same `android/flake.nix` and `flake.lock`;
   "Say Hello to Qimono" read on the same watch. ClojureDart compile 60 s,
   first Gradle build 4 min 52 s (VM capped at 4 GB). See
-  `docs/journal/2026-12-18-windows-wsl-watch.md`.
+  `docs/journal/2026-12-18T2057-windows-wsl-watch.md`.

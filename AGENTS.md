@@ -65,4 +65,4 @@ and the Rust workspace `rust/`).
 - Agent commits use the author `Claude_at_Qimono <claude@qimono.vip>` unless the human committing says otherwise.
 - Tests: `cd rust && cargo test` (Rust workspace, offline TLS servers), `guile -L guile tests/test-mcp.scm`, `guile -L guile tests/sq-pqc-smoke.scm` (needs a PQ-capable sq) and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
 - Report exactly what ran. Say plainly what could not be verified (for example Guix package definitions when no `guix` is available).
-- Finish substantial work with a HANDOFF block (Task, Completed, Files changed, Commands run and results, Decisions, Open questions, Next step).
+- Finish substantial work with a HANDOFF block (Task, Completed, Files changed, Commands run and results, Decisions, Open questions, Next step), written into a new session file in `docs/journal/` named by the session's start time (`YYYY-MM-DDTHHMM-topic.md`, Paramaribo time; rules in `docs/journal/README.md`).
