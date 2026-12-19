@@ -48,8 +48,7 @@ pack is [`windows-len-yog-AMD64`](../windows-len-yog-AMD64/).
 ## Preexisting software (not reinstalled by this pack)
 
 Git (2.55+), GitHub CLI, Bun, Ollama (0.33.x), VSCodium + VS Code, Podman
-Desktop (CLI needs explicit init), Windows Terminal (+Preview), WSL2 (no distro
-installed), tree, tig.
+Desktop (CLI needs explicit init), Windows Terminal (+Preview), WSL2, tree, tig.
 
 ## Deferred / excluded (with pointers)
 
@@ -71,3 +70,13 @@ where.exe rg fd fzf nvim emacs node python uv fastfetch oh-my-posh
 pwsh .\scripts\check-network-budget.ps1
 Get-ChildItem "$env:USERPROFILE\.rustup\toolchains" | Select-Object -ExpandProperty Name
 
+
+## WSL2 dev box (added 2026-12-19)
+
+| Item | Detail |
+|------|--------|
+| WSL | 3.0.5, kernel 6.18.58.1, WSLg 1.0.79 |
+| Distro | `arch` = Arch Linux ARM aarch64, `%USERPROFILE%\WSL\arch\ext4.vhdx` |
+| Guix / Nix | Guix 1.5.0 (pulled, locked) · Nix 2.36.1 multi-user |
+| Java (box only) | Guix `openjdk@25` 25.0.2; Windows JBR untouched |
+| Pack | [`wsl-arch/`](wsl-arch/README.md) |

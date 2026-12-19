@@ -54,6 +54,13 @@ and its Ubuntu pack is [`ubuntu-len-yog-AMD64`](../ubuntu-len-yog-AMD64/).
 - **Package manager ranking (Windows):** 1 **winget** · 2 **uv** · 3 **Store/msix**.
   No Guix here.
 
+## WSL-first dev box (2026-12-19)
+
+Development now happens **inside WSL2**: Arch Linux ARM (`arch` distro) with
+Guix (OpenJDK 25, Clojure) and Nix (Flutter, Android SDK, babashka), pinned by
+lock files. Full pack: [`wsl-arch/`](wsl-arch/README.md). The native Windows
+toolchain below stays as is; Windows Java stays frozen.
+
 ## Documentation index
 
 | Doc | Purpose |
@@ -62,6 +69,7 @@ and its Ubuntu pack is [`ubuntu-len-yog-AMD64`](../ubuntu-len-yog-AMD64/).
 | [`doc/BUILD-QUANTUM-WIN_ARM64.md`](doc/BUILD-QUANTUM-WIN_ARM64.md) | **Build record** for qiskit 2.5.2 / rustworkx 0.18.1 source build (2026-09-17) |
 | [`doc/NETWORK-BUDGET.md`](doc/NETWORK-BUDGET.md) | The 1 GiB received-cap monitor: how it works, usage, caveats |
 | [`doc/TROUBLESHOOTING.md`](doc/TROUBLESHOOTING.md) | Real failures hit during provisioning + fixes |
+| [`wsl-arch/README.md`](wsl-arch/README.md) | WSL2 Arch ARM dev box: Guix + Nix, Flutter, Java 25, Clojure |
 | [`doc/SSH-POST-QUANTUM.md`](doc/SSH-POST-QUANTUM.md) | OpenSSH 10 client; default key exchange `mlkem768x25519-sha256` |
 
 ## Quick start (this machine)

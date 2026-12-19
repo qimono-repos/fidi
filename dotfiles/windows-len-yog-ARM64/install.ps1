@@ -9,8 +9,10 @@ if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
 
 Write-Host "--- Starting Qimono Bootstrapping (2026 Edition) ---" -ForegroundColor Cyan
 
-Write-Host "Enabling WSL 2 and installing Ubuntu..." -ForegroundColor Green
-wsl --install -d Ubuntu
+Write-Host "WSL 2 is enabled; dev distro is installed by wsl-arch (Arch Linux ARM)." -ForegroundColor Green
+# NOTE 2026-12-19: the dev box is now Arch Linux ARM, see wsl-arch\install-wsl-arch.ps1.
+# This legacy Ubuntu step is kept for reference only.
+# wsl --install -d Ubuntu
 
 $apps = @("Git.Git", "GitHub.cli", "RedHat.Podman-Desktop")
 

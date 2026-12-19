@@ -30,6 +30,11 @@ The OpenSSH 10 client installer for both Windows Yogas is
 Winget selects the ARM64 or AMD64 package. See
 [`fleet/SSH-POST-QUANTUM.md`](fleet/SSH-POST-QUANTUM.md).
 
+On the Snapdragon Yoga, development is WSL-first: the `arch` WSL2 distro
+(Arch Linux ARM + Guix + Nix) lives in
+[`windows-len-yog-ARM64/wsl-arch/`](windows-len-yog-ARM64/wsl-arch/README.md).
+Its Java is Guix OpenJDK 25; the Windows JBR stays frozen.
+
 Other packs are one operating system, not a pair: `ubuntu-hp-pro`,
 `ubuntu-mini-pc`, `darwin`, `fedora`.
 
