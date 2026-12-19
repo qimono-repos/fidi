@@ -28,6 +28,16 @@ One folder per computer, matching the Ubuntu pack for the other OS on that chass
 
 **Package manager ranking (Linux laptops):** 1 **guix** · 2 **apt** · 3 **snap** · 4 **podman** · 5 **nix**
 
+## Windows machine packs
+
+| Pack | Machine | Notes |
+|------|---------|-------|
+| [`windows11/`](./windows11/) | Snapdragon X / **ARM64** "Yin" | ARM64 template: vendored `win_arm64` wheels · Do **not** run on x64 · [**QA/**](./windows11/QA/) |
+| [`windows11-amd64-yoga/`](./windows11-amd64-yoga/) | Lenovo Yoga 7 14AHP9 / Ryzen 5 8640HS (**AMD64**) | Windows sibling of `ubuntu-len-yog-AMD64` · planning/read-only scaffold · winget-first · [**QA/**](./windows11-amd64-yoga/QA/) |
+
+- **Package manager ranking (Windows laptops):** 1 **winget** · 2 **uv** · 3 **Store/MSIX** · 4 **podman** — no native Guix.
+- **Architecture guard:** ARM64 and AMD64 Windows packs are separate. Never copy ARM64 wheels or bootstrap scripts onto an x64 host (or vice versa).
+
 **QA is use-case scoped** (not a repo-root folder): each machine pack has its own `QA/` with **Human + AI** checklists (`- [ ]` / `- [x]`, or print + pen). Born from AppArmor/reboot lessons — Qimono celebrates error → process.
 
 The machine chart for agents is [`AGENTS.md`](./AGENTS.md). The suffix `ARM64` or `AMD64` is the computer. The prefix `ubuntu-` or `windows-` is which OS is booted.
