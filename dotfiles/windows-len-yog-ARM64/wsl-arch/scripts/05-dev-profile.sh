@@ -43,6 +43,20 @@ rmdir "$HOME/.bashrc.d" 2>/dev/null || true
 if [[ -f "$HOME/.bashrc" ]]; then
   sed -i '\|for f in "$HOME"/.bashrc.d/\*.sh; do|d' "$HOME/.bashrc"
 fi
+# Guix perl (stow) needs the Guix locales.
+export GUIX_LOCPATH="$HOME/.guix-profile/lib/locale"
+# A plain file in the way (e.g. zsh's first-run "Created by newuser" .zshrc)
+# makes stow abort. Move such files aside, never delete them.
+stamp="$(date +%Y%m%d%H%M%S)"
+for pkg in shell nvim emacs; do
+  (cd "$pack/stow-source/$pkg" && find . -type f) | while read -r rel; do
+    t="$HOME/${rel#./}"
+    if [[ -e "$t" && ! -L "$t" ]]; then
+      mv "$t" "$t.pre-qimono-$stamp"
+      echo "    moved aside: $t -> $t.pre-qimono-$stamp"
+    fi
+  done
+done
 stow -d "$pack/stow-source" -t "$HOME" --restow --no-folding shell nvim emacs
 
 echo "[5/6] LazyVim plugins at the versions in lazy-lock.json"
