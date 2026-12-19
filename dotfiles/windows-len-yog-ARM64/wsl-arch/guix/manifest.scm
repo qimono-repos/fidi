@@ -3,8 +3,10 @@
 ;;   guix package -m <pack>/guix/manifest.scm
 ;;
 ;; CRITICAL: `guix package -m` installs EXACTLY this list (replaces the
-;; profile). Keep it complete. Flutter / Android SDK / babashka are NOT here:
-;; Guix does not package them -> Nix devShell (../nix/flake.nix).
+;; profile). Keep it complete. Not here, on purpose:
+;;   zsh         pacman (login shell must live in /usr/bin, /etc/shells)
+;;   oh-my-posh  Nix shell-tools (Guix does not package it)
+;;   Flutter, Android SDK, babashka: Nix devShell (../nix/flake.nix)
 
 (specifications->manifest
  (list
@@ -16,7 +18,27 @@
   "clojure"
   "clojure-tools"
 
+  ;; Editors (same set as the Linux packs): LazyVim on Neovim, Evil Emacs
+  "neovim"
+  "emacs"
+  "emacs-evil"
+
+  ;; LazyVim needs: git, ripgrep, fd, fzf, a C compiler (treesitter), tree-sitter CLI
+  "git"
+  "ripgrep"
+  "fd"
+  "fzf"
+  "gcc-toolchain"
+  "tree-sitter-cli"
+
+  ;; Dotfiles + daily CLI (fleet parity)
+  "stow"
+  "fastfetch"
+  "bat"
+  "tree"
+  "htop"
+  "tmux"
+
   ;; Basics so Guix programs find locales and certs on the foreign distro
   "glibc-locales"
-  "nss-certs"
-  "git"))
+  "nss-certs"))

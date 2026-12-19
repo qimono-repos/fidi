@@ -35,7 +35,7 @@ echo "[3/6] upgrade + base tools"
 pacman -Syu --noconfirm
 pacman -S --needed --noconfirm \
   base-devel sudo git curl wget gnupg xz unzip zip which man-db less \
-  openssh vim tar rsync ca-certificates
+  openssh vim tar rsync ca-certificates zsh
 
 echo "[4/6] locale"
 sed -i 's/^#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
@@ -47,11 +47,17 @@ if id alarm >/dev/null 2>&1; then
   userdel -r alarm 2>/dev/null || userdel alarm
 fi
 if ! id "$USER_NAME" >/dev/null 2>&1; then
-  useradd -m -G wheel -s /bin/bash "$USER_NAME"
+  useradd -m -G wheel -s /usr/bin/zsh "$USER_NAME"
 fi
+# zsh is the login shell (fleet parity); config comes from stow in 05.
+chsh -s /usr/bin/zsh "$USER_NAME" >/dev/null
 passwd -l root >/dev/null
-echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/10-wheel
-chmod 0440 /etc/sudoers.d/10-wheel
+# Bootstrap rule only: written once. If you later switch to password sudo
+# (`sudo passwd qi`, then `%wheel ALL=(ALL:ALL) ALL`), re-runs keep it.
+if [[ ! -e /etc/sudoers.d/10-wheel ]]; then
+  echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/10-wheel
+  chmod 0440 /etc/sudoers.d/10-wheel
+fi
 visudo -cf /etc/sudoers.d/10-wheel
 
 echo "[5b] networking: WSL owns eth0 + resolv.conf"

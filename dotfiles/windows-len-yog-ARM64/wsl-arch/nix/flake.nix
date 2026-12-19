@@ -85,6 +85,12 @@
         box64 = pkgs.box64;
         inherit flutter;
         default = pkgs.box64;
+        # Interactive-shell tools that neither Guix nor pacman (ALARM) carry.
+        # 05-dev-profile.sh builds this into ~/.local/state/qimono/shell-tools.
+        shell-tools = pkgs.buildEnv {
+          name = "qimono-shell-tools";
+          paths = [ pkgs.oh-my-posh ];
+        };
       };
 
       devShells.${system}.default = pkgs.mkShell {

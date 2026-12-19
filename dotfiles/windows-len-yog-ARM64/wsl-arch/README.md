@@ -16,6 +16,7 @@ stays **frozen** and is never used by the box.
 | pacman | base system only (like apt on the Ubuntu packs) |
 | Guix (rank 1) | 1.5.0 + `guix pull` pinned by [`guix/channels-lock.scm`](guix/channels-lock.scm); profile [`guix/manifest.scm`](guix/manifest.scm): OpenJDK 25.0.2, Clojure 1.12.6 + CLI |
 | Nix (rank 5, escape hatch) | multi-user 2.36, flakes; [`nix/flake.nix`](nix/flake.nix) + `flake.lock`: Flutter 3.50.3 (Dart 3.14.3), Android SDK 36 + NDK 28.2, native adb, babashka 1.13, box64, Chromium |
+| Shell + editors | zsh (pacman, login shell), Oh My Posh Catppuccin (Nix `shell-tools`), LazyVim on Guix Neovim, Evil Emacs (Guix); dotfiles via stow from [`stow-source/`](stow-source/), adapted from `windows11-amd64-yoga/wsl/stow-source` |
 | x86_64 shim | `box64` via `binfmt_misc` (Google ships Linux Android SDK binaries for x86_64 only) |
 
 ## Rebuild from zero (reproducible)
@@ -38,17 +39,23 @@ It downloads and **GPG-verifies** the ALARM rootfs, imports it, then runs:
 | `scripts/02-guix.sh` | root | upstream `guix-install.sh` (verifies tarball signature), guix-daemon unit |
 | `scripts/03-nix.sh` | root | upstream multi-user Nix installer, flakes on |
 | `scripts/04-box64-binfmt.sh` | root | box64 from the flake lock → `/nix/var/nix/profiles/qimono-box64`, `/etc/binfmt.d` rule |
-| `scripts/05-dev-profile.sh` | qi | `guix pull -C channels-lock.scm`, `guix package -m manifest.scm`, GC-rooted devShell, `qdev` |
+| `scripts/05-dev-profile.sh` | qi | `guix pull -C channels-lock.scm`, `guix package -m manifest.scm`, GC-rooted devShell + `shell-tools`, stow `shell nvim emacs`, LazyVim plugins from `lazy-lock.json` |
 
 ## Daily use
 
 ```bash
-wsl -d arch          # from Windows
+wsl                  # from Windows (arch is the default distro); from your
+                     # Windows home it starts in ~ (.zshrc.d/05-start-home.zsh)
 qdev                 # enter the pinned Flutter/Android/babashka shell
 java -version        # Guix JDK (also outside qdev)
 clojure -M -e '(println (clojure-version))'
 bb -e '(+ 1 2)'      # babashka (inside qdev)
+nvim                 # LazyVim  (alias vi)
+emacs -nw            # Evil Emacs (alias e)
 ```
+
+Shell config is zsh only: `~/.zshrc` sources `~/.zshrc.d/*.zsh` (stow links
+into this repo; edit here, then `stow -d stow-source -t ~ --restow --no-folding shell`).
 
 Keep projects on the Linux filesystem (`~/src`), not `/mnt/c`: 10× faster
 builds and no CRLF trouble.

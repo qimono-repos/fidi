@@ -40,3 +40,13 @@ Run from Windows PowerShell; `$env:WSL_UTF8=1` keeps wsl.exe output readable.
 ## Frozen / untouched
 
 - [ ] Windows `java -version` still JBR 25.0.3 (this pack never touches it)
+
+## Shell and editors
+
+- [ ] `getent passwd qi | cut -d: -f7` → `/usr/bin/zsh`
+- [ ] `wsl` from `C:\Users\qi` opens in `/home/qi` (05-start-home)
+- [ ] new shell: Oh My Posh Catppuccin prompt, `oh-my-posh --version`
+- [ ] `ls -l ~/.zshrc ~/.config/nvim ~/.config/emacs` → stow links into `wsl-arch/stow-source`
+- [ ] `nvim --headless "+Lazy! restore" +qa` exits 0; `nvim --version` from Guix
+- [ ] `emacs --batch -l ~/.config/emacs/init.el --eval '(princ evil-mode)'` → `t`
+- [ ] `type qdev` → shell function
