@@ -30,5 +30,6 @@ the check on the Galaxy Watch5 Pro yet.
   installed were each reported correctly. Nothing ran on a real watch.
 - Decisions: the manifest stays unchanged until the first run.
 - Open questions: why the app does not start from the app list.
-- Next step: run the check with the debug build, then the release build, and
-  fix what it names.
+- Next step: on the Windows laptop (Arch on WSL2), which installed the app
+  last ([previous entry](2026-12-18T2057-windows-wsl-watch.md)), run the check
+  with the debug build, then the release build, and fix what it names.
