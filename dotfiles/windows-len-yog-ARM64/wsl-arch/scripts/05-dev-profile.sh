@@ -28,7 +28,8 @@ GUIX="$HOME/.config/guix/current/bin/guix"
 echo "[2/6] guix profile from manifest.scm"
 "$GUIX" package -m "$pack/guix/manifest.scm"
 # Search paths (EMACSLOADPATH for Evil, GUIX_LOCPATH, ...), as 10-guix.zsh does.
-GUIX_PROFILE="$HOME/.guix-profile"; source "$GUIX_PROFILE/etc/profile"
+# (etc/profile reads unset variables such as TREE_SITTER_GRAMMAR_PATH: no -u.)
+set +u; GUIX_PROFILE="$HOME/.guix-profile"; source "$GUIX_PROFILE/etc/profile"; set -u
 hash -r
 
 echo "[3/6] nix devShell + shell-tools (GC-rooted)"
