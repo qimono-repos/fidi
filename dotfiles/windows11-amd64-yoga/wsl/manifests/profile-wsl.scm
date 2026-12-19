@@ -17,6 +17,7 @@
   "htop"
   "tmux"
   "fastfetch"
+  "bat"
   "stow"
   "python"
   "uv"
@@ -26,4 +27,13 @@
   "gcc-toolchain"
   "pkg-config"
   "openssl"
-  "zlib"))
+  "zlib"
+  "tree-sitter"
+  "tree-sitter-cli"
+  "fontconfig"
+  "cmake"
+  "ninja"
+  "openblas"
+  "rust"
+  "rust:cargo"
+  "openjdk@21:jdk"))
