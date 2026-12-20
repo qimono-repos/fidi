@@ -37,6 +37,12 @@ Run from Windows PowerShell; `$env:WSL_UTF8=1` keeps wsl.exe output readable.
 - [ ] `flutter build apk --debug` and `--release` → `build/app/outputs/flutter-apk/*.apk`
 - [ ] `flutter doctor -v` saved as evidence
 
+## Git
+
+- [ ] `bash dotfiles/scripts/git-pq/git-quantum-ready.sh --check-only` → all PASS (git 2.55.1+, ssh 10+, ML-KEM with github.com)
+- [ ] `ssh -T git@github.com` → `Hi <user>!`
+- [ ] `git config --global user.email` → `claude@qimono.vip`
+
 ## Frozen / untouched
 
 - [ ] Windows `java -version` still JBR 25.0.3 (this pack never touches it)
@@ -46,7 +52,8 @@ Run from Windows PowerShell; `$env:WSL_UTF8=1` keeps wsl.exe output readable.
 - [ ] `getent passwd qi | cut -d: -f7` → `/usr/bin/zsh`
 - [ ] `wsl` from `C:\Users\qi` opens in `/home/qi` (05-start-home)
 - [ ] new shell: Oh My Posh Catppuccin prompt, `oh-my-posh --version`
-- [ ] `ls -l ~/.zshrc ~/.config/nvim ~/.config/emacs` → stow links into `wsl-arch/stow-source`
+- [ ] `ls -l ~/.zshrc ~/.config/nvim ~/.config/emacs` → stow links into the **ext4** clone `~/source/repos/qimono-repos/dotfiles/.../wsl-arch/stow-source`; `find ~ -lname '*mnt/c*'` prints nothing
+- [ ] new shell: `echo $QIMONO_WSL_PACK` → the ext4 pack, not `/mnt/c`
 - [ ] `nvim --headless "+Lazy! restore" +qa` exits 0; `nvim --version` from Guix
 - [ ] `emacs --batch -l ~/.config/emacs/init.el --eval '(princ evil-mode)'` → `t`
 - [ ] `type qdev` → shell function

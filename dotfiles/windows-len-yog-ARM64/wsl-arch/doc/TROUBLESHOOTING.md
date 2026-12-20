@@ -58,3 +58,39 @@ or `usbipd-win` to attach the USB device to WSL.
   `[experimental]`.
 - Long jobs: log inside the box (`... > ~/job.log 2>&1`) so a dropped client
   does not lose the output.
+
+## LazyVim, ClojureDart or any git clone fails after git-pq
+
+- **Symptom:** `Lazy! restore` (05-dev-profile.sh step 5), `clj` git deps or
+  `git clone https://github.com/...` fail with `Permission denied (publickey)`
+  or `transport 'https' not allowed`.
+- **Cause:** `scripts/git-pq` switches git's HTTPS transport off and rewrites
+  `https://github.com/` to SSH (fundamento P3). Every clone now needs the
+  box's SSH key on GitHub, also for public repositories.
+- **Fix:** add the key first (`gh auth login`, or GitHub settings), then
+  rerun. On a rebuild from zero, run step 5 before git-pq or after the key is
+  on GitHub. Never re-enable HTTPS: that is the classical fallback P3 forbids.
+
+## git-pq wants to `guix pull`
+
+- **Symptom:** `git-quantum-ready.sh` says Guix offers git 2.55.0 and starts
+  `guix pull`.
+- **Cause:** the pinned Guix revision predates the 2026-11-10 git fixes.
+- **Fix:** stop it (Ctrl+C). The pack manifest already builds git 2.55.1
+  with `--with-version`; import the Git maintainer key, run
+  `guix package -m guix/manifest.scm`, then rerun the script. An unpinned
+  `guix pull` makes the box differ from `channels-lock.scm`.
+
+## Guix: `gpgv: Can't check signature: No public key` for git 2.55.1
+
+- **Symptom:** `guix package -m guix/manifest.scm` fails to fetch
+  `git-2.55.1.tar.xz`: signature verification failed, key
+  `E1F036B1FEE7221FC778ECEFB0B5E88696AFE6CB`.
+- **Cause:** Arch's GnuPG 2.4 sets `use-keyboxd`, which ignores
+  `--keyring`. The import landed in the user's keyboxd store, and Guix's
+  `~/.config/guix/gpg/trustedkeys.kbx` stayed empty (0 bytes).
+- **Fix:** fixed in `scripts/git-pq/git-quantum-ready.sh` (2026-12-19): it
+  imports through a throwaway `GNUPGHOME` with an empty `common.conf`. By
+  hand: `T=$(mktemp -d); : > $T/common.conf; gpg --homedir $T
+  --no-default-keyring --keyring ~/.config/guix/gpg/trustedkeys.kbx --import
+  key.asc`.

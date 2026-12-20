@@ -85,8 +85,13 @@ GIT_MAINTAINER_FPR="96E07AF25771955980DAD10020D04E5A713660A7"
 GIT_SIGNING_SUBKEY="E1F036B1FEE7221FC778ECEFB0B5E88696AFE6CB"
 import_git_maintainer_key() {
   ring="$HOME/.config/guix/gpg/trustedkeys.kbx"
-  if gpg --no-default-keyring --keyring "$ring" --list-keys "$GIT_MAINTAINER_FPR" >/dev/null 2>&1; then
-    return 0
+  # GnuPG 2.4 with use-keyboxd (Arch's default) ignores --keyring and
+  # reads and writes the user's keyboxd store instead, so Guix's keyring
+  # stays empty. A throwaway GNUPGHOME with an empty common.conf turns
+  # keyboxd off for these calls only.
+  kgh=$(mktemp -d); chmod 700 "$kgh"; : > "$kgh/common.conf"
+  if gpg --homedir "$kgh" --no-default-keyring --keyring "$ring" --list-keys "$GIT_MAINTAINER_FPR" >/dev/null 2>&1; then
+    rm -rf "$kgh"; return 0
   fi
   tmp=$(mktemp -d)
   git -C "$tmp" init -q &&
@@ -97,8 +102,8 @@ import_git_maintainer_key() {
   [ "$fpr" = "$GIT_MAINTAINER_FPR" ] || { rm -rf "$tmp"; stop_now "maintainer key fingerprint '$fpr' does not match the pin $GIT_MAINTAINER_FPR"; }
   gpg --show-keys --with-colons "$tmp/key.asc" | grep -q "$GIT_SIGNING_SUBKEY" || { rm -rf "$tmp"; stop_now "signing subkey $GIT_SIGNING_SUBKEY missing from the maintainer key"; }
   mkdir -p "$(dirname "$ring")"
-  gpg --no-default-keyring --keyring "$ring" --import "$tmp/key.asc" >/dev/null 2>&1 || { rm -rf "$tmp"; stop_now "could not import the maintainer key into $ring"; }
-  rm -rf "$tmp"
+  gpg --homedir "$kgh" --no-default-keyring --keyring "$ring" --import "$tmp/key.asc" >/dev/null 2>&1 || { rm -rf "$tmp" "$kgh"; stop_now "could not import the maintainer key into $ring"; }
+  rm -rf "$tmp" "$kgh"
   info "imported Git maintainer key $GIT_MAINTAINER_FPR into $ring"
 }
 

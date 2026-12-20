@@ -57,8 +57,52 @@ emacs -nw            # Evil Emacs (alias e)
 Shell config is zsh only: `~/.zshrc` sources `~/.zshrc.d/*.zsh` (stow links
 into this repo; edit here, then `stow -d stow-source -t ~ --restow --no-folding shell`).
 
-Keep projects on the Linux filesystem (`~/src`), not `/mnt/c`: 10× faster
-builds and no CRLF trouble.
+Keep projects on the Linux filesystem, not `/mnt/c`: 10× faster builds and
+no CRLF trouble.
+
+## Where the repos live (decided 2026-12-19)
+
+All Qimono (TM) repos are cloned side by side on ext4 at
+`~/source/repos/qimono-repos/` (`dotfiles`, `fidi`, `fundamento`, ...), the
+same layout as on Windows. Siblings are found by relative path
+(`../fundamento`). The box never commits from the Windows checkout under
+`/mnt/c`: git on Linux and Windows disagree on line endings
+(`core.autocrlf=true` there), and 9P is slow.
+
+The bootstrap scripts still start from the Windows checkout, because the box
+does not exist yet. After the box is up and git push works (below), move the
+stow links to the ext4 clone once:
+
+```bash
+W=/mnt/c/Users/qi/source/repos/qimono-repos/dotfiles/windows-len-yog-ARM64/wsl-arch/stow-source
+L=~/source/repos/qimono-repos/dotfiles/windows-len-yog-ARM64/wsl-arch/stow-source
+export GUIX_LOCPATH=~/.guix-profile/lib/locale
+stow -d "$W" -t ~ -D shell nvim emacs && stow -d "$L" -t ~ --no-folding shell nvim emacs
+```
+
+`QIMONO_WSL_PACK` (and so `qdev`) follows the `50-qdev.zsh` link: open a new
+terminal and it points at the ext4 pack. Run the pack scripts from the ext4
+clone from then on.
+
+## Git push from the box
+
+Git is post-quantum only (`../../scripts/git-pq`, fundamento P3): SSH pinned
+to `mlkem768x25519-sha256`, HTTPS for git switched off, `https://github.com/`
+rewritten to SSH.
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519          # user auth key
+gh auth login                                        # once, interactive; uploads the key
+bash ~/source/repos/qimono-repos/dotfiles/scripts/git-pq/git-quantum-ready.sh
+git config --global user.name Claude_at_Qimono       # agent commits (fundamento)
+git config --global user.email claude@qimono.vip
+```
+
+The pinned Guix ships git 2.55.0, which lacks the 2026-11-10 fixes, so
+`guix/manifest.scm` builds 2.55.1 from the same recipe (`--with-version`).
+Import the Git maintainer key first (the function `import_git_maintainer_key`
+in the git-pq script). Do not let the script run its own `guix pull`: that
+would move the box off `channels-lock.scm`.
 
 ## Updating (deliberate, like `guix pull` on the Ubuntu packs)
 
