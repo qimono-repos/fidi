@@ -15,6 +15,18 @@
 
 # Agents
 
+This repository documents the fleet: every machine, its operating system pack, and
+the SSH, TLS and Guix settings they share.
+
+## Qimono (TM) rules
+
+This repository follows [FUNDAMENTO](https://github.com/qimono-repos/fundamento),
+the policies of Qimono (TM). Read its `AGENTS.md` first.
+If the human says "TS" or "troubleshooting", follow policy P10 at once.
+Project knowledge: [wiki/index.md](wiki/index.md).
+
+## Machines
+
 The suffix is the computer. The prefix is the operating system that is booted.
 `ARM64` and `AMD64` are written that way on purpose so the same machine is
 obvious in both packs.
@@ -77,7 +89,7 @@ Status and rules: [`fleet/OMARCHY-2027.md`](fleet/OMARCHY-2027.md).
 ## Q-day game and fail fast (quantum-ready security)
 
 Qimono (TM) designs as if a quantum computer exists today and every classical
-session has already been recorded (`qimono-repos/fidi`, `docs/threat-model-qday.md`).
+session has already been recorded (`qimono-repos/fidi`, `wiki/threat-model-qday.md`).
 Never add a classical fallback (key exchange group, signature, skipped check);
 missing post-quantum support is an error. Fleet settings:
 [`fleet/FAIL-FAST-PQ.md`](fleet/FAIL-FAST-PQ.md). Release key custody:
