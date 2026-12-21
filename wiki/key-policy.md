@@ -76,7 +76,7 @@ not anchors), upload the certificate as
 
 ## Signing a release
 
-See `docs/release.md`. Only the release tarball travels into the lobby on a
+See `wiki/release.md`. Only the release tarball travels into the lobby on a
 transfer stick, and only the `.sig` file travels back out.
 
 ## Lobby configuration (proposal for the dotfiles repository)

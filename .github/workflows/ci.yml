@@ -2,7 +2,7 @@
 #
 # CI is evidence, not trust: runners download toolchains over classical TLS
 # and use substitutes-like binaries, so nothing built here is ever released or
-# trusted (docs/threat-model-qday.md, Q6). What CI proves is behaviour: the
+# trusted (wiki/threat-model-qday.md, Q6). What CI proves is behaviour: the
 # tests pass, and a post-quantum sq really verifies ML-DSA and really rejects
 # tampering and classical signatures. Fail fast: any step failing fails the job.
 
@@ -149,7 +149,7 @@ jobs:
           rust/target/release/fidi-pq-probe --mode both --prom-dir pq-out/rust lab/pq-probe-hosts.txt pq-out/rust
       - name: Cross-check the two hybrid probes (fail on any disagreement)
         # One weekly cycle with both probes; after it the OpenSSL path goes
-        # (docs/proposals/rust-sim-core.md, Part A). "down" is not a verdict,
+        # (wiki/proposals/rust-sim-core.md, Part A). "down" is not a verdict,
         # so only hosts with a verdict from both probes are compared.
         shell: bash
         run: |

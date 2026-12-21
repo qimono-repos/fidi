@@ -126,4 +126,4 @@ and impossible while it runs.
 3. Gradle capped in the per-user `~/.gradle/gradle.properties` when RAM is
    8 GB or less.
 4. Note RAM, free disk and swap size in the session's journal entry
-   (`docs/journal/`), so later machines can be compared.
+   (`wiki/journal/`), so later machines can be compared.

@@ -23,7 +23,7 @@
 ;;;
 ;;; The sha256 values below are placeholders until the first release; with
 ;;; them the download fails, so the package is (correctly) not buildable yet.
-;;; docs/release.md fills them in.
+;;; wiki/release.md fills them in.
 
 (define %fidi-version "0.1.0")
 
@@ -54,7 +54,7 @@
           ("bin/fidi.scm" "bin/")
           ("guile" "share/fidi/guile")
           ("keys" "share/fidi/keys")
-          ("docs" "share/doc/fidi"))
+          ("wiki" "share/doc/fidi"))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'install 'wrap-fidi

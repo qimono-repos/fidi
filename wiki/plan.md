@@ -23,7 +23,7 @@ Ideas that are not decided yet live in `proposals/`.
 | D14 | Trust checks build with `--no-substitutes` | substitutes skip the verification and are classically signed |
 | D15 | The language rule is a Qimono (TM) policy, not a FIDI rule | it lives with Qimono (TM) policies (`proposals/language-rule.md` points there) |
 | D16 | On Windows, development runs in Arch Linux on WSL2 with the same Nix flake as the Mac (Guix next to it); the native Windows toolchain (`android/windows-native/`) stays in the repo as a maintained fallback (decided 2026-12-18) | one pinned toolchain on every machine; the fallback covers machines where WSL2 is not possible (`wsl-arch-setup.md`, `windows-zumi-setup.md`) |
-| D17 | `docs/journal/` is a folder of session logs: one file per session, named by its start time (`YYYY-MM-DDTHHMM-topic.md`), written once, ending with the HANDOFF block (decided 2026-12-19) | handoffs between machines and agents outlive the chat; one file per session never conflicts across branches (`journal/README.md`) |
+| D17 | `wiki/journal/` is a folder of session logs: one file per session, named by its start time (`YYYY-MM-DDTHHMM-topic.md`), written once, ending with the HANDOFF block (decided 2026-12-19) | handoffs between machines and agents outlive the chat; one file per session never conflicts across branches (`journal/README.md`) |
 
 ## Phases
 

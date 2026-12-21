@@ -37,10 +37,10 @@ session. Windows Smart App Control on.
 
 Details, with exact error messages, are in the docs:
 
-- [docs/wsl-arch-setup.md](../wsl-arch-setup.md): the WSL route, step by
+- [wiki/wsl-arch-setup.md](../wsl-arch-setup.md): the WSL route, step by
   step (apt to pacman table, `.wslconfig`, Nix and Guix on Arch, the watch,
   memory).
-- [docs/windows-zumi-setup.md](../windows-zumi-setup.md): the native
+- [wiki/windows-zumi-setup.md](../windows-zumi-setup.md): the native
   Windows fallback.
 
 The short list:
@@ -69,7 +69,7 @@ The short list:
 7. **Swap size and free disk are planning inputs, not afterthoughts**
    (Albert, end of session): measured sizes and per-platform rules for
    Linux, macOS and Windows reinstalls are in
-   [docs/machine-budget.md](../machine-budget.md). The lab took about
+   [wiki/machine-budget.md](../machine-budget.md). The lab took about
    19 GB inside Linux; the WSL swap was set to 32 GB.
 
 ## Not done
@@ -99,9 +99,9 @@ check whether Ubuntu's AppArmor needs the Guix installer's AppArmor profile.
   with Nix 2.36.1 and Guix 1.5.0; `nix develop` gives the Mac's versions;
   `baza` built in Arch; watch paired over mDNS; app ran, text confirmed on
   the watch by Albert.
-- **Files changed:** PR #16 (`docs/wsl-arch-setup.md`,
-  `docs/windows-zumi-setup.md`, `android/windows-native/`, `docs/journal/`,
-  `docs/plan.md` D16 and D17, `AGENTS.md`, `android/README.md`, ZUMI-011
+- **Files changed:** PR #16 (`wiki/wsl-arch-setup.md`,
+  `wiki/windows-zumi-setup.md`, `android/windows-native/`, `wiki/journal/`,
+  `wiki/plan.md` D16 and D17, `AGENTS.md`, `android/README.md`, ZUMI-011
   findings). Outside the repo: `%USERPROFILE%\.wslconfig`,
   `~/.gradle/gradle.properties` on Windows and in Arch, `/etc/wsl.conf` and
   sudoers in Arch.

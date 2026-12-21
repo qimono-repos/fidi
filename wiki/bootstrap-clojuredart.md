@@ -37,11 +37,11 @@ So a ClojureDart app is an ordinary Flutter project, with your code in
    a `bash` prompt. Check with `flutter --version` and `clj --version`.
 
    Not working: `command not found: flutter` means you are not in the shell
-   (see `docs/direnv-for-cd.md`). `could not find a flake.nix` means you ran
+   (see `wiki/direnv-for-cd.md`). `could not find a flake.nix` means you ran
    `nix develop` in the wrong folder.
 
 2. **The watch is paired** and wireless debugging is on: follow
-   `docs/pair-wear-os-watch.md`. Check:
+   `wiki/pair-wear-os-watch.md`. Check:
 
    ```sh
    flutter devices
@@ -410,4 +410,4 @@ What went wrong the first time, so nobody loses the time again:
   after closing the app, opening it again from the watch's app list did not
   start it. Not yet explained; see ZUMI-011 findings.
 
-A proposal to automate these checks: `docs/proposals/babashka-build-wrapper.md`.
+A proposal to automate these checks: `wiki/proposals/babashka-build-wrapper.md`.

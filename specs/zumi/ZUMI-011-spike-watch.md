@@ -59,10 +59,10 @@ open: they need a follow-up issue, or go into ZUMI-005 and ZUMI-006.
 - **Device:** Galaxy Watch5 **Pro** (SM-R920), Android 16 (API 36), not the
   small Galaxy Watch 5 named above. Paired directly from the Mac over
   wireless debugging (`adb pair`), not via the Pixel
-  (`docs/pair-wear-os-watch.md`).
+  (`wiki/pair-wear-os-watch.md`).
 - **App:** `baza/` (Esperanto for "basic"), namespace `qimono.baza`, a
   black screen with the text "Say Hello to Qimono". Steps from zero:
-  `docs/bootstrap-clojuredart.md`.
+  `wiki/bootstrap-clojuredart.md`.
 - **Toolchain:** Flutter 3.50.1, Dart 3.14.0, JDK 17, Clojure CLI
   1.12.6.1673, Android Gradle plugin 9.3.1, Gradle 9.5.0, from
   `android/flake.nix`.
@@ -85,9 +85,9 @@ open: they need a follow-up issue, or go into ZUMI-005 and ZUMI-006.
   `adb logcat` while opening the app.
 - **Disk space:** the first build needs about 8 GB free on the Mac; with
   less, several failures were silent. See
-  `docs/proposals/babashka-build-wrapper.md`.
+  `wiki/proposals/babashka-build-wrapper.md`.
 - **Second machine (2026-12-18):** reproduced on a Windows 11 laptop, in
   Arch Linux on WSL2 with the same `android/flake.nix` and `flake.lock`;
   "Say Hello to Qimono" read on the same watch. ClojureDart compile 60 s,
   first Gradle build 4 min 52 s (VM capped at 4 GB). See
-  `docs/journal/2026-12-18T2057-windows-wsl-watch.md`.
+  `wiki/journal/2026-12-18T2057-windows-wsl-watch.md`.

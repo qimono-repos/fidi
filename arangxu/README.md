@@ -24,7 +24,7 @@ it stays verifiable after a cryptographically relevant quantum computer exists.
 >
 > Since 2026-12-09 ARANGXU is a member of the FIDI suite by Qimono (TM)
 > (`qimono-repos/fidi`, folder `arangxu/`). Signing, verification, the MCP
-> server and Guix packaging are FIDI's job; see [../docs/plan.md](../docs/plan.md).
+> server and Guix packaging are FIDI's job; see [../wiki/plan.md](../wiki/plan.md).
 
 ## Try it (M1)
 

@@ -3,7 +3,7 @@
 FIDI has two kinds of truth, kept apart on purpose:
 
 - **What and why** lives in git: `specs/` (behaviour, acceptance criteria) and
-  `docs/` (decisions, policies). Changing it is a reviewed diff.
+  `wiki/` (decisions, policies). Changing it is a reviewed diff.
 - **When and in what order** lives in the tracker. Re-prioritising never
   edits a spec, so plans can change every day without rewriting documents.
 

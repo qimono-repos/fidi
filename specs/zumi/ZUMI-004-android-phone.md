@@ -27,7 +27,7 @@ mirrors them to paired Wear OS watches for free (notification bridging).
 Proven by the spike on the watch, and reused here: the toolchain
 (`android/flake.nix`: Flutter 3.50.1, Dart 3.14.0, JDK 17, Gradle 9.5.0),
 ClojureDart pinned to `main` 8f9787e until a release supports Dart 3.14, and
-the bootstrap steps in `docs/bootstrap-clojuredart.md`. Also measure what the
+the bootstrap steps in `wiki/bootstrap-clojuredart.md`. Also measure what the
 spike did not: release APK size, Gradle build time and start-up time.
 
 ## Scope

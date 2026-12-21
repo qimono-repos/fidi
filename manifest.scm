@@ -13,7 +13,7 @@
 ;;;
 ;;; sq is not in this list on purpose: Guix's sequoia-sq uses Nettle, which
 ;;; has no ML-DSA, and the smoke test would (correctly) fail with it.  Until
-;;; the channel ships sequoia-sq-pqc (P1, docs/howto-package-sequoia-sq-pqc.md)
+;;; the channel ships sequoia-sq-pqc (P1, wiki/howto-package-sequoia-sq-pqc.md)
 ;;; build sq with the OpenSSL backend inside this shell, the way CI does:
 ;;;
 ;;;   cargo install --locked sequoia-sq --version 1.5.1 \

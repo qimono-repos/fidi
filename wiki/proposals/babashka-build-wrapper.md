@@ -2,11 +2,11 @@
 
 Status: **proposed**, 2026-12-17. Albert proposed it after the first
 ClojureDart run on the watch (ZUMI-011). Nothing here is a decision until it
-moves to `docs/plan.md`.
+moves to `wiki/plan.md`.
 
 ## Summary
 
-Wrap the commands of `docs/bootstrap-clojuredart.md` (`nix develop`,
+Wrap the commands of `wiki/bootstrap-clojuredart.md` (`nix develop`,
 `clj -M:cljd init|compile|flutter`, `flutter devices`) in one
 [Babashka](https://babashka.org) script, for example `bb zumi run`. Before
 each step the script checks that the step can succeed, and it turns the known
@@ -53,7 +53,7 @@ these it was.
 
 ## Open questions
 
-- Is the language rule (`docs/proposals/language-rule.md`) fine with
+- Is the language rule (`wiki/proposals/language-rule.md`) fine with
   Babashka for tooling? It is Clojure, but a separate runtime.
 - Where does it live: `android/bb.edn` with tasks, or `scripts/`?
 - Do we keep the plain commands documented as well? (Recommended: yes, the

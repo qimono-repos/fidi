@@ -13,14 +13,14 @@ FIDI brings together a suite of Guix packages whose software signatures can be v
 
 FIDI also exposes this capability through an MCP server, allowing users and AI agents to ask whether the package suite is quantum-ready, trigger the validation, and receive the result in natural language.
 
-> **Design basis: the Q-day game** ([docs/threat-model-qday.md](docs/threat-model-qday.md)):
+> **Design basis: the Q-day game** ([wiki/threat-model-qday.md](wiki/threat-model-qday.md)):
 > assume a quantum computer exists today and everything harvestable is already
 > harvested. Classical cryptography counts for nothing; fail fast, never fall back.
 >
 > **Status (2026-12-09, Paramaribo UTC-3): badge level 0, honestly.**
 > The verification machinery is real, but the Qimono (TM) release key has not
 > been generated yet and no release has been signed, so `fidi check` answers
-> "Not yet" with the reasons. See [docs/plan.md](docs/plan.md).
+> "Not yet" with the reasons. See [wiki/plan.md](wiki/plan.md).
 
 ## About the name
 
@@ -109,7 +109,7 @@ A channel introduction (first signed commit and key fingerprint) will be publish
 
 ## Public key
 
-The release certificate is embedded in the channel (`(fidi packages keyring)`) and published at `https://www.qimono.online/fidi/keyring.pgp`. Its fingerprint is listed on www.qimono.online and in this README, two independent places. The secret key lives offline on an encrypted SD card and is only used inside the Guix lobby ([docs/key-policy.md](docs/key-policy.md)).
+The release certificate is embedded in the channel (`(fidi packages keyring)`) and published at `https://www.qimono.online/fidi/keyring.pgp`. Its fingerprint is listed on www.qimono.online and in this README, two independent places. The secret key lives offline on an encrypted SD card and is only used inside the Guix lobby ([wiki/key-policy.md](wiki/key-policy.md)).
 
 ## Qimono quantum-ready badge
 
@@ -117,7 +117,7 @@ FIDI is designed so other developers can win the **Qimono quantum-ready badge** 
 
 ## Licence
 
-AGPL-3.0-or-later for the whole repository ([LICENSE](LICENSE), [docs/licensing.md](docs/licensing.md)).
+AGPL-3.0-or-later for the whole repository ([LICENSE](LICENSE), [wiki/licensing.md](wiki/licensing.md)).
 
 ## FIDI — by Qimono
 

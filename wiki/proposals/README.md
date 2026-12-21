@@ -1,7 +1,7 @@
 # Proposals
 
 Ideas under discussion. Nothing in this folder is a decision until it moves to
-`docs/plan.md`. Each proposal says what it would change, why, and what is
+`wiki/plan.md`. Each proposal says what it would change, why, and what is
 still unknown.
 
 | Proposal | Status |

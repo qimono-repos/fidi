@@ -116,6 +116,6 @@ badge `https://f-droid.org/badge/get-it-on.svg`.
 
 ## Acceptance criteria
 
-- [ ] AC1 Both images generated and stored under `docs/artwork/` with the
+- [ ] AC1 Both images generated and stored under `wiki/artwork/` with the
       prompt that made them.
 - [ ] AC2 No unentitled logo in any published version (ZUMI-009, AC3).

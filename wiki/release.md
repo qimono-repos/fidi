@@ -12,7 +12,7 @@ Example: ARANGXU 0.1.0. FIDI itself works the same with the whole repository
    git archive --format=tar --prefix=arangxu-0.1.0/ arangxu-v0.1.0:arangxu \
      | gzip -n > arangxu-0.1.0.tar.gz
    ```
-4. **Sign offline** in the Guix lobby (`docs/key-policy.md`). Check
+4. **Sign offline** in the Guix lobby (`wiki/key-policy.md`). Check
    `sq sign --help` on the installed version first:
    ```sh
    sq --home "$SQ_HOME" sign --signer <FINGERPRINT> \

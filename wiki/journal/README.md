@@ -4,7 +4,7 @@ A folder of session logs: what was tried, what worked, what was learned,
 where the work stopped. Albert works from several machines (Mac mini,
 Windows laptop, soon Ubuntu) and with several agents, and an agent's memory
 stays on its machine; the journal is how the next session, on any machine,
-finds out where things stand. Decided 2026-12-19 (`docs/plan.md`, D17).
+finds out where things stand. Decided 2026-12-19 (`wiki/plan.md`, D17).
 
 ## Rules
 
@@ -18,8 +18,8 @@ finds out where things stand. Decided 2026-12-19 (`docs/plan.md`, D17).
 - **Written once.** Later sessions do not rewrite an entry (fixing a mistake
   is fine); they write their own and link back.
 - **Link, do not copy.** Lasting how-to knowledge goes into the matching
-  page in `docs/` (kept up to date); the entry links to it. Decisions go
-  into `docs/plan.md`.
+  page in `wiki/` (kept up to date); the entry links to it. Decisions go
+  into `wiki/plan.md`.
 - **End with the HANDOFF block** that AGENTS.md asks for (Task, Completed,
   Files changed, Commands run and results, Decisions, Open questions, Next
   step), so it outlives the chat.
@@ -35,7 +35,7 @@ Who, which machine, which agent.
 
 ## Result
 ## Timeline (optional)
-## What we learned   (links to docs/ pages)
+## What we learned   (links to wiki/ pages)
 ## Not done
 
 ## HANDOFF

@@ -17,9 +17,9 @@ Nothing builds here yet: the first code is the spike
 
 No Android Studio. On macOS (the Mac mini) the whole toolchain comes from
 Nix, since Guix does not run there. On Windows the same flake runs in Arch
-Linux on WSL2, next to Guix ([docs/wsl-arch-setup.md](../docs/wsl-arch-setup.md));
+Linux on WSL2, next to Guix ([wiki/wsl-arch-setup.md](../wiki/wsl-arch-setup.md));
 `windows-native/` is a fallback without WSL
-([docs/windows-zumi-setup.md](../docs/windows-zumi-setup.md)).
+([wiki/windows-zumi-setup.md](../wiki/windows-zumi-setup.md)).
 
 ## Devices
 

@@ -15,7 +15,7 @@
 ;;; https://www.qimono.online/fidi/keyring.pgp.
 ;;;
 ;;; Do not edit by hand: run `guile scripts/embed-certificate.scm` after the
-;;; key ceremony (docs/key-policy.md).  #f means "no key yet", and every
+;;; key ceremony (wiki/key-policy.md).  #f means "no key yet", and every
 ;;; pqc-verified-origin then refuses to build.
 
 (define %qimono-release-certificate-text #f)

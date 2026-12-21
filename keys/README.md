@@ -2,7 +2,7 @@
 
 Public material only. This folder holds `qimono-release.cert`, the public
 Qimono (TM) release certificate (ML-DSA-65+Ed25519), once the key ceremony in
-`docs/key-policy.md` has happened.
+`wiki/key-policy.md` has happened.
 
 - What belongs here: the armored public certificate, nothing else.
 - What never belongs here: secret keys, revocation certificates, passphrases,

@@ -31,7 +31,7 @@ is correct but means no package can reach badge level 1.
 
 - `guix build sequoia-sq-pqc` succeeds and `sq version` reports the OpenSSL backend.
 - `pqc-verified-origin` defaults to it.
-- The tamper test in `docs/release.md` step 9 fails as expected.
+- The tamper test in `wiki/release.md` step 9 fails as expected.
 
 ## Unknowns
 

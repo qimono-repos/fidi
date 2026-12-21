@@ -15,7 +15,7 @@
   #:export (python-arangxu))
 
 ;;; ARANGXU lives in fidi/arangxu/ and is released as its own tarball
-;;; (tag arangxu-v<version>, see docs/release.md), signed with the Qimono (TM)
+;;; (tag arangxu-v<version>, see wiki/release.md), signed with the Qimono (TM)
 ;;; release key.  NumPy and SciPy come from Guix, built from source.
 
 (define %arangxu-version "0.1.0")
@@ -34,7 +34,7 @@
       (origin
         (method url-fetch)
         (uri (arangxu-release-url (string-append "arangxu-" version ".tar.gz")))
-        ;; Placeholder until the first release (docs/release.md).
+        ;; Placeholder until the first release (wiki/release.md).
         (sha256 (base32 "0000000000000000000000000000000000000000000000000000")))
       (origin
         (method url-fetch)

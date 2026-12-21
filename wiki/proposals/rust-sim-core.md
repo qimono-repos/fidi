@@ -2,7 +2,7 @@
 
 Status: **proposed**, 2026-12-13 (Paramaribo, UTC-3). Albert marked all four
 steps of Part B and the whole of Part A as **must have**, not nice to have.
-Nothing here is a decision until it moves to `docs/plan.md`.
+Nothing here is a decision until it moves to `wiki/plan.md`.
 
 ## Summary
 
@@ -172,7 +172,7 @@ before it ever touches hardware.
   ones that ZNE handles better).
 - Later: probabilistic error cancellation, once a learned noise model exists.
 
-**Evidence report** (`docs/milestones/`): H2 ground-state energy and one
+**Evidence report** (`wiki/milestones/`): H2 ground-state energy and one
 fleet instance, each as ideal vs noisy vs mitigated, with error bars, over a
 sweep of noise strength. Independent oracle: the same circuits run through
 Mitiq's ZNE (Python) must agree within error bars. Real-device run: the same
