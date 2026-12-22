@@ -42,3 +42,10 @@ Read this first, then open only what you need. How the wiki works: [README](READ
 - [Journal](journal/README.md): dated session logs.
 - [Specs](../specs/README.md): spec-driven work, including ZUMI.
 - [ARANGXU](../arangxu/README.md): keeps its own `arangxu/docs/`, because it is a self-contained engine.
+
+## The FIDI group
+
+- [Linear initiative](https://linear.app/qimono-workspace/initiative/fidi-06de30204be3)
+- [ARANGXU](../arangxu/README.md)
+- [ZUMI](../specs/zumi/README.md)
+- [dotfiles](../dotfiles/wiki/index.md)

@@ -9,12 +9,20 @@ the Guix channel and FIDI's Guile runtime at the root, suite members in
 subfolders (today: `arangxu/`, which has its own `AGENTS.md` for its code,
 and the Rust workspace `rust/`).
 
+## The FIDI group
+
+This repository is the FIDI group monorepo ([Linear initiative](https://linear.app/qimono-workspace/initiative/fidi-06de30204be3)).
+Members live in their own folders: `arangxu/` (ARANGXU), `specs/zumi/` (ZUMI), `dotfiles/` (dotfiles).
+GitHub only runs workflows in the root `.github/workflows/`; a member's own
+`.github/` folder is inert. No submodules, no subtrees.
+
 ## Qimono (TM) rules
 
 This repository follows [FUNDAMENTO](https://github.com/qimono-repos/fundamento),
 the policies of Qimono (TM). Read its `AGENTS.md` first.
 If the human says "TS" or "troubleshooting", follow policy P10 at once.
 Project knowledge: [wiki/index.md](wiki/index.md).
+Work is tracked in Linear, team QIM, initiative FIDI (policy P13).
 
 ## Core principles
 
