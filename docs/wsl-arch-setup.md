@@ -50,7 +50,7 @@ upgrade* and can break shared libraries.
 
 ```ini
 [wsl2]
-memory=5GB              # RAM cap; leaves ~2.3 GB for Windows on a 7.3 GB laptop
+memory=4GB              # RAM cap; leaves ~3.3 GB for Windows on a 7.3 GB laptop (5GB got builds killed, see "Memory")
 swap=32GB               # safety net for build peaks (disk is plentiful, RAM is not)
 networkingMode=mirrored # Linux shares Windows' Wi-Fi: adb finds the watch directly
 dnsTunneling=true

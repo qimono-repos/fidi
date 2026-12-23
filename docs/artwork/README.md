@@ -1,11 +1,20 @@
 # Artwork
 
 Generated assets for FIDI and ZUMI, from the prompts in
-`specs/zumi/ZUMI-010-branding.md`.
+`specs/zumi/ZUMI-010-branding.md`. Each image sits next to the prompt that
+made it.
 
-- `zumi-poster.jpg` — Prompt 1 (ZUMI promotional poster)
-- `fidi-panfleto.jpg` — Prompt 2 (FIDI suite wide illustration)
-- `*-prompt.txt` — the exact prompt used for each image
+| File | What | Status |
+|---|---|---|
+| `zumi-poster.jpg` | ZUMI poster, version 1 (Grok) | done |
+| `fidi-panfleto.jpg` | FIDI suite illustration, version 1 (Grok) | done |
+| `zumi-poster-v2-prompt.txt` | ZUMI poster in the STILo palette, simplified | generated in Canva, export pending |
+| `fidi-panfleto-v2-prompt.txt` | FIDI illustration in the STILo palette | prompt only |
 
-Official store badges are composited later in layout; the badge plates
-in the ZUMI poster are intentionally empty.
+Version 2 uses the official palette from `qimono-repos/stilo`
+(`skills/qimono-palette`): Krypton Void `#2B0642`, Xenon Navy `#202B44`,
+Oxygen Blue `#477AC8`, Neon Magenta `#E65BB2`, Nitrogen Sky `#71B8F4`,
+Sodium Amber `#FBAD78`, Silicon Glass `#BCB8E9`, Platinum Frost `#E8EEF7`.
+
+Version 1 has empty badge plates for official store badges, added later in
+layout. Version 2 has none.
