@@ -340,9 +340,11 @@ Success: lines like `Installing build/app/outputs/flutter-apk/app-debug.apk…`
 then `Syncing files to device SM R920…`, and **"Say Hello to Qimono"** in
 white on black on the watch.
 
-Try a change: edit the text in `hello.cljd` and save. The watch updates in a
-second or two. If it does not, press Enter in the terminal to restart the
-app.
+Try a change: edit the text in `baza/src/qimono/baza.cljd` and save. The
+watch updates without a new install. The commands, and the VS Code profile,
+are in [watch-debug-live-reload.md](watch-debug-live-reload.md). If it does
+not update, press `r` in the `flutter run` terminal (hot reload) or `R`
+(hot restart).
 
 Not working (look for these words in the output):
 - `No supported devices connected` or `No devices found with name or id`:
