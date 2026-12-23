@@ -1,0 +1,27 @@
+Prompt 2, version 2: FIDI panfleto in the STILo palette (2026-12-23)
+
+Changes from version 1: colours only. Composition unchanged, right third
+kept open for the cards. Colours from qimono-repos/stilo,
+skills/qimono-palette.
+
+Not generated yet: Grok and Canva were both out of image credits on
+2026-12-23. Save the result as fidi-panfleto-v2.jpg in this folder.
+
+Wide promotional illustration for FIDI, a quantum-ready software suite. Landscape 16:9. Premium 3D illustration, cinematic golden-hour light.
+
+Palette: Krypton Void purple (#2B0642) as the deep base of the sky's upper edge and shadows, Oxygen Blue (#477AC8) and Neon Magenta (#E65BB2) accents, warm Sodium Amber (#FBAD78) and Sulfur Orange light on the savanna, Silicon Glass (#BCB8E9) reflections.
+
+Scene: an African savanna at golden hour, tall dry grass, two flat-top acacia trees, a warm sky with a faint lattice pattern in the clouds hinting at quantum cryptography.
+
+The guardian: on a large flat rock, left of centre, a secretary bird drawn naturalistically: long legs, upright posture, eagle-like head, black crest feathers, orange face. One foot firmly planted on the rock. Calm and watchful, looking up and to the right.
+
+The messenger: at the secretary bird's eye level, a hummingbird (iridescent emerald green, glittering throat) hovers, wings a blur with faint Oxygen Blue and Neon Magenta waveform lines in the blur. The two birds look at each other.
+
+Keep the right third of the image calm: open sky and grass, no objects.
+
+Text on the image, exactly and nothing else, in Platinum Frost white (#E8EEF7):
+- Top left, bold geometric lettering: FIDI
+- Under it: The quantum-ready suite
+- Bottom left, small: By Qimono™
+
+No store logos, no extra words, no watermarks. Real birds, no clothes, gadgets or props.

@@ -1,0 +1,4 @@
+Pending component: savanna-background.jpg (FIDI's scene)
+
+An African savanna at golden hour with no animals and no text: tall dry grass, two flat-top acacia trees on the left half, open sky and grass on the right third. Sky from Krypton Void #2B0642 at the top through Neon Magenta #E65BB2 to Sodium Amber #FBAD78 at the horizon. Landscape 16:9, 3840 x 2160. Premium 3D illustration, cinematic light.
+Leave the lattice out: it is its own component (lattice-overlay.svg).

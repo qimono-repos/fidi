@@ -1,0 +1,18 @@
+Prompt 1 from specs/zumi/ZUMI-010-branding.md (generated 2026-12-23)
+
+Create a vibrant, polished promotional poster for ZUMI, a smartwatch and phone app by Qimono (TM). Deep navy background with electric cyan accents, clean modern typography, high-end 3D illustration quality with soft cinematic lighting. Landscape 4:3 aspect ratio.
+
+Hero: a real South American hummingbird with iridescent emerald green back, glittering throat, slim straight bill, drawn naturalistically with warm personality, no cartoon props, hovering in the centre. Its wings are a motion blur, and inside the blur the wingbeats become glowing cyan haptic waveform lines, like a vibration signal on an oscilloscope. The waveform flows from the bird's wings to two wrists below it.
+
+Two wrists, one bird: bottom left, a wrist wearing a round smartwatch (Galaxy-Watch-style round face); bottom right, a wrist wearing a rounded-rectangle smartwatch. Generic devices, no real brand logos. Both screens show the same simple dark alert card with a small hummingbird icon and one short line: "qimono.online · post-quantum OK". Tiny vibration arcs around both watches.
+
+Background: a modern tech headquarters at blue hour, softly out of focus: server rack lights, a large window with a city skyline, a subtle lattice pattern hinting at quantum cryptography. Calm, confident, not busy.
+
+Text on the image (exactly, nothing else):
+- Title, top centre, bold geometric 3D lettering in cyan and white with a thin glowing outline: ZUMI
+- Tagline under the title: Alerts you can feel.
+- A round seal, top right: POST-QUANTUM ONLY with a small padlock.
+- Bottom right: two empty dark rounded-rectangle badge plates with a thin cyan border, stacked, with no text and no logos inside.
+- Bottom left: a simple circular Qi logo mark and By Qimono™, small.
+
+Do not draw any app store, Google, Apple, Amazon or F-Droid logos. Do not add extra words, fake UI text or watermarks. The bird remains a real bird.

@@ -70,6 +70,12 @@ Work is tracked in Linear, team QIM, initiative FIDI (policy P13).
 - Write "Qimono (TM)" in prose. Do not name people other than Albert Gruning; use roles or `[NAME]`.
 - No em dashes or double dashes in new prose (existing branding text by Albert stays as he wrote it).
 - Dates and times in Paramaribo time (UTC-3).
+- Images belong to their product, not to `wiki/`: FIDI's in `assets/`, ZUMI's
+  in `zumi/assets/`. Each has `components/` (one file per element: bird,
+  background, wordmark, logotype) and `compositions/` (finished pictures with
+  a `.layers.md`). A `.prompt.txt` or `.pending.md` with no image is a
+  pending asset (`assets/README.md`). Never generate the Qimono (TM)
+  logotype: copy the official file.
 
 ## Security
 

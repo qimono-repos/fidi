@@ -1,0 +1,4 @@
+Pending component: hummingbird-icon.svg (the small icon on the watch's alert card, and later the app icon)
+
+A minimal line-art hummingbird in flight, facing right, one continuous stroke where possible, Nitrogen Sky #71B8F4 with a soft glow, on a transparent background. Must read at 48 x 48 pixels. Vector (SVG) preferred; if generated as an image, 1024 x 1024 PNG with alpha, to be traced.
+It sits in the icon slot (id "icon-slot") of watch-face.svg.

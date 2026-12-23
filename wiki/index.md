@@ -24,6 +24,7 @@ Read this first, then open only what you need. How the wiki works: [README](READ
 - [Pair a Wear OS watch with the Mac for development](pair-wear-os-watch.md)
 - [ZUMI on Windows: from a bare laptop to ClojureDart on the watch](windows-zumi-setup.md)
 - [Windows laptop: Arch Linux on WSL2 with Nix and Guix](wsl-arch-setup.md)
+- [Pair the watch, debug, and reload a text change](watch-debug-live-reload.md)
 
 ## Proposals
 

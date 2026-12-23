@@ -1,0 +1,23 @@
+Prompt 1, version 2: ZUMI poster in the STILo palette (2026-12-23)
+
+Changes from version 1: no wrists, no second watch, no POST-QUANTUM ONLY
+seal, no badge plates. One frosted Silicon Glass watch face under the bird.
+Colours from qimono-repos/stilo, skills/qimono-palette.
+
+Generated in Canva on 2026-12-23 (Grok was out of image credits). Exported as
+zumi-poster.jpg (1599 x 1205), Canva media MAHelEfi8E4.
+
+Polished promotional poster for ZUMI, a smartwatch alert app. Landscape 4:3. High-end 3D illustration, soft cinematic lighting.
+
+Background: deep Krypton Void purple (#2B0642) fading into Xenon Navy (#202B44), with a faint lattice pattern hinting at quantum cryptography. Accents in Oxygen Blue (#477AC8) and Neon Magenta (#E65BB2). Calm, confident, not busy.
+
+Hero: a real South American hummingbird, iridescent emerald green back, glittering throat, slim straight bill, drawn naturalistically, hovering in the upper centre. Its wings are a motion blur, and inside the blur the wingbeats become glowing Oxygen Blue and Neon Magenta waveform lines, like a vibration signal on an oscilloscope.
+
+Below the bird floats a single round smartwatch face made of frosted Silicon Glass (#BCB8E9), with no wrist, no strap logo and no hands. The screen shows a simple dark alert card with a small hummingbird icon. Oxygen Blue and Neon Magenta waveform arcs radiate from the watch face.
+
+Text on the image, exactly and nothing else, in Platinum Frost white (#E8EEF7):
+- Title, top centre, bold geometric lettering: ZUMI
+- Tagline under it: Alerts you can feel.
+- Bottom left, small: By Qimono™
+
+No seal, no badges, no store logos, no extra words, no watermarks. The bird is a real bird with no props.

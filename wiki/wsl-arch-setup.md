@@ -50,7 +50,7 @@ upgrade* and can break shared libraries.
 
 ```ini
 [wsl2]
-memory=5GB              # RAM cap; leaves ~2.3 GB for Windows on a 7.3 GB laptop
+memory=4GB              # RAM cap; leaves ~3.3 GB for Windows on a 7.3 GB laptop (5GB got builds killed, see "Memory")
 swap=32GB               # safety net for build peaks (disk is plentiful, RAM is not)
 networkingMode=mirrored # Linux shares Windows' Wi-Fi: adb finds the watch directly
 dnsTunneling=true
@@ -217,7 +217,10 @@ start in seconds. Success: `ZUMI shell: Flutter 3.50.1 …, JDK 17, Clojure CLI
 version 1.12.6.1673`, the same line as on the Mac.
 
 Then follow [bootstrap-clojuredart.md](bootstrap-clojuredart.md) and
-[pair-wear-os-watch.md](pair-wear-os-watch.md) unchanged.
+[pair-wear-os-watch.md](pair-wear-os-watch.md). On the ARM box the shell is
+`qdev`, not this `nix develop`, and the watch may be unreachable from the
+5 GHz radio of the same SSID. The path that was read on the watch is
+[watch-debug-live-reload.md](watch-debug-live-reload.md).
 
 ## Step 8: the watch, from Arch
 

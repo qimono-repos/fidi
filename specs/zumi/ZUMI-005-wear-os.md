@@ -36,6 +36,55 @@ order, before the real screens:
 3. **Complication feasibility:** one short-text complication from ClojureDart,
    added to a watch face.
 
+### How to run task 1 (relaunch)
+
+It runs the same on the Mac mini and on the Windows laptop, where the shell
+lives in Arch on WSL2 (`wiki/wsl-arch-setup.md`; keep an Arch terminal open).
+
+**Use the machine that installed the app last** (the Windows laptop, since
+2026-12-18 23:48). Each machine signs with its own debug key, so `adb install
+-r` from the other one fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. To
+switch machines, first run `adb uninstall com.example.cljd_baza`, then install
+the debug build again.
+
+Inside the ZUMI shell, watch connected, in `android/`:
+
+```sh
+clojure -M relaunch_check.clj          # the debug build already on the watch
+
+cd ../baza
+clj -M:cljd compile
+flutter build apk --release --target-platform android-arm
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+cd ../android
+clojure -M relaunch_check.clj          # same check, release build
+```
+
+The script closes the app in two ways (back, force-stop), starts it again in
+two ways (a launcher intent, your tap in the app list) and names each result:
+`started`, `crashed`, `running-but-not-in-front` or `no-process`. Logs and
+screenshots go to `baza/build/relaunch/` (ignored by git). `started` means
+Android put the app in front; check the screenshot for the text.
+
+How to read it:
+
+| Result | Likely direction |
+|---|---|
+| debug fails, release starts | debug build only; release is what users get, record it |
+| intent starts, tap does not | the launcher side: manifest or a stale launcher entry |
+| `crashed` in both builds | read the exception the script prints |
+| everything `started` | probably a slow cold start; compare the times |
+
+### Known before task 2 (2026-12-19, read from the code and plugin docs)
+
+`baza/` still has the phone manifest from `flutter create`. The
+`wear_os_tiles` documentation asks for `uses-feature
+android.hardware.type.watch`, the `com.google.android.wearable.standalone`
+metadata and `minSdk = 30`. It also ships one ready-made Tile and one
+complication (id `default`), so the first static Tile should need no Kotlin.
+The manifest is left unchanged until the relaunch check has run once, so that
+the check tests one change at a time.
+
 If 2 or 3 cannot be done from ClojureDart, record why here and reopen the
 FUNDAMENTO P1 use case for ZUMI for that surface only.
 

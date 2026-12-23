@@ -116,7 +116,7 @@ signature verifies. The exact criteria are in
 |---|---|---|---|
 | FIDI | trust layer: verifier, suite check, MCP server, Guix utilities | Guile | `fidi` |
 | [ARANGXU](arangxu/README.md) | lowest-energy arrangements: H2 ground state with exact diagonalization and VQE (fleet routing with QAOA next) | Python (NumPy, SciPy) | `python-arangxu` |
-| [ZUMI](specs/zumi/README.md) | *zumi*, to buzz: post-quantum alerts on your wrist (Wear OS, Apple Watch); mascot the hummingbird. Specs first, code after | Kotlin, Swift, Rust core (proposed) | none (F-Droid, TestFlight) |
+| [ZUMI](specs/zumi/README.md) | *zumi*, to buzz: post-quantum alerts on your wrist (Wear OS, Apple Watch); mascot the hummingbird. Specs first, code after | ClojureDart on Flutter (Kotlin only inside plugins), Rust core (proposed) | none (F-Droid, TestFlight) |
 | [fidi-pq-probe](rust/pq-probe/README.md) | post-quantum-only TLS probe; the weekly whitelist, with a [Prometheus and Grafana report](lab/grafana/README.md) | Rust (rustls, aws-lc-rs) | not yet |
 
 ## How it works
@@ -139,6 +139,9 @@ FIDI is an independent Qimono project that uses Sequoia tooling.
 | `fidi_is_quantum_ready` | computes the badge status of the whole suite, with reasons |
 | `sq_version`, `sq_inspect`, `sq_verify` | the Sequoia CLI, made agent-reachable (`sq_verify` is hard fail) |
 | `arangxu_chem_h2`, `arangxu_chem_scan` | ARANGXU chemistry results as JSON |
+| `fidi_howto` | short how-to answers about the suite ("how do I debug the frontend?"), with the doc page for the details |
+
+`summarize_this_project` gives FIDI in one page; every Qimono (TM) MCP is to have this topic (QIM-54, a FUNDAMENTO policy to come). The same answers are the `howto` prompt, which clients show as a slash command (Claude Code: `/mcp__fidi__howto how do I debug the frontend?`). They live in `guile/fidi/howto.scm`.
 
 Example MCP client entry:
 
