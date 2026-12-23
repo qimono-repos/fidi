@@ -22,7 +22,32 @@
 ;;; gets the topic list instead of a guess.
 
 (define %howto-topics
-  `(((id . "debug-frontend")
+  `(((id . "getting-started")
+     (title . "Getting started with FIDI")
+     (keywords "getting started" "get started" "start" "begin" "overview" "new here"
+               "rust" "probe" "pq-probe" "whitelist" "hosts" "websites" "web pages" "sites")
+     (docs . "rust/pq-probe/README.md")
+     (answer . "FIDI checks two things: whether its own packages are quantum-ready (releases signed with ML-DSA), and whether the websites we depend on speak post-quantum TLS.
+
+1. Shell with every dependency (Guile, Rust, Python):
+   guix shell -m manifest.scm
+
+2. The Rust part, fidi-pq-probe: it opens a TLS 1.3 handshake to each site that offers only a post-quantum key exchange, so nothing can fall back to classical.
+   cd rust
+   cargo build --release
+   target/release/fidi-pq-probe --mode both ../lab/pq-probe-hosts.txt out/
+   Read out/pq-whitelist.md (hybrid X25519MLKEM768) and out/pq-whitelist-pure.md (pure MLKEM768); the CSVs beside them have the details.
+   pq = on the whitelist, classical = refused the post-quantum offer, down = no answer (not a verdict).
+
+3. The web page list: lab/pq-probe-hosts.txt, one host per line, grouped by why we care. Add a site there and run the probe again. CI probes the list every Monday; for the weekly Grafana report run lab/grafana/scripts/weekly-probe.sh.
+
+4. Checks:
+   cd rust && cargo test     (real TLS servers on 127.0.0.1, no network needed)
+   bin/fidi check            (the suite's own badge status; says \"Not yet\", with reasons, until the first signed release)
+
+Next, the frontend: to debug ZUMI on real hardware, a Galaxy watch, ask \"how do I debug the frontend?\" (topic debug-frontend)."))
+
+    ((id . "debug-frontend")
      (title . "Debug the frontend (ZUMI) on the watch, with live reload")
      (keywords "debug" "frontend" "zumi" "reload" "hot reload" "live reload"
                "run the app" "baza" "flutter" "vscode" "vs code")

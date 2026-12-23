@@ -69,7 +69,7 @@
                                 (shots . ((type . "integer") (description . "Optional finite-shot estimation"))))
                               '())))
    `((name . "fidi_howto")
-     (description . "Short how-to answers about the FIDI suite: the few commands, in order, and the doc page with the details. Topics: debug the frontend (ZUMI) on the watch with live reload, pair a watch, check quantum-readiness, run the tests, set up a machine. With no question, or one that matches nothing, it lists the topics.")
+     (description . "Short how-to answers about the FIDI suite: the few commands, in order, and the doc page with the details. Topics: getting started (the Rust probe and the web page list), debug the frontend (ZUMI) on the watch with live reload, pair a watch, check quantum-readiness, run the tests, set up a machine. With no question, or one that matches nothing, it lists the topics.")
      (inputSchema . ,(schema `((question . ,(string-prop "The question, in plain words, e.g. how do I debug the frontend?"))) '())))
    `((name . "arangxu_chem_scan")
      (description . "H2 dissociation curve over the fixture grid (0.30 to 2.50 angstrom): Hartree-Fock, exact and VQE energies per bond length. Returns ARANGXU's JSON.")

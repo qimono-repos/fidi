@@ -45,6 +45,13 @@
          (string-contains t "code --profile ZUMI")
          (string-contains t "docs/watch-debug-live-reload.md"))))
 
+(test-assert "howto: getting started explains the Rust probe and points to the frontend topic"
+  (let ((t (howto-text "how do I get started?")))
+    (and (string-contains t "fidi-pq-probe")
+         (string-contains t "lab/pq-probe-hosts.txt")
+         (string-contains t "cargo test")
+         (string-contains t "debug-frontend"))))
+
 (test-assert "howto: pairing gets the pairing answer"
   (string-contains (howto-text "how do I pair the galaxy watch with adb") "docs/pair-wear-os-watch.md"))
 
