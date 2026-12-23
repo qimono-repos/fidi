@@ -85,6 +85,9 @@ FIDI is an independent Qimono project that uses Sequoia tooling.
 | `fidi_is_quantum_ready` | computes the badge status of the whole suite, with reasons |
 | `sq_version`, `sq_inspect`, `sq_verify` | the Sequoia CLI, made agent-reachable (`sq_verify` is hard fail) |
 | `arangxu_chem_h2`, `arangxu_chem_scan` | ARANGXU chemistry results as JSON |
+| `fidi_howto` | short how-to answers about the suite ("how do I debug the frontend?"), with the doc page for the details |
+
+The same answers are the `howto` prompt, which clients show as a slash command (Claude Code: `/mcp__fidi__howto how do I debug the frontend?`). They live in `guile/fidi/howto.scm`.
 
 Example MCP client entry:
 

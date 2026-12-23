@@ -4,6 +4,7 @@
 
 (define-module (fidi mcp)
   #:use-module (fidi check)
+  #:use-module (fidi howto)
   #:use-module (fidi process)
   #:use-module (json)
   #:use-module (ice-9 rdelim)
@@ -24,7 +25,8 @@
 ;;;     protocol mistakes (unknown method, bad arguments) as JSON-RPC errors.
 ;;;
 ;;; Lifecycle implemented: initialize / notifications/initialized / ping /
-;;; tools/list / tools/call (MCP revision 2025-11-25 and earlier ones).
+;;; tools/list / tools/call / prompts/list / prompts/get (MCP revision
+;;; 2025-11-25 and earlier ones).
 
 (define %fidi-version "0.1.0.dev0")
 (define %supported-protocols '("2025-11-25" "2025-06-18" "2025-03-26"))
@@ -66,6 +68,9 @@
      (inputSchema . ,(schema `((bond_angstrom . ((type . "number") (description . "Bond length in angstrom, a fixture grid value such as 0.735")))
                                 (shots . ((type . "integer") (description . "Optional finite-shot estimation"))))
                               '())))
+   `((name . "fidi_howto")
+     (description . "Short how-to answers about the FIDI suite: the few commands, in order, and the doc page with the details. Topics: debug the frontend (ZUMI) on the watch with live reload, pair a watch, check quantum-readiness, run the tests, set up a machine. With no question, or one that matches nothing, it lists the topics.")
+     (inputSchema . ,(schema `((question . ,(string-prop "The question, in plain words, e.g. how do I debug the frontend?"))) '())))
    `((name . "arangxu_chem_scan")
      (description . "H2 dissociation curve over the fixture grid (0.30 to 2.50 angstrom): Hartree-Fock, exact and VQE energies per bond length. Returns ARANGXU's JSON.")
      (inputSchema . ,(schema '() '())))))
@@ -123,7 +128,32 @@
         (append '("chem" "h2" "--solver" "all" "--json")
                 (if bond (list "--bond" (number->string bond)) '())
                 (if shots (list "--shots" (number->string shots)) '())))))
+    ("fidi_howto"
+     (call-with-values (lambda () (howto-answer (argument args "question")))
+       (lambda (text topic) (text-result text #f))))
     ("arangxu_chem_scan" (arangxu-result '("chem" "scan" "h2" "--json")))))
+
+;;; prompts ------------------------------------------------------------------
+;;; Clients show MCP prompts as slash commands (Claude Code: /mcp__fidi__howto),
+;;; so "how do I debug the frontend?" works without the model choosing a tool.
+
+(define %prompts
+  (list `((name . "howto")
+          (title . "FIDI how-to")
+          (description . "Ask FIDI how to do something in the suite, e.g. how do I debug the frontend?")
+          (arguments . #(((name . "question")
+                          (description . "Your question in plain words")
+                          (required . #f)))))))
+
+(define (get-prompt name args)
+  (call-with-values (lambda () (howto-answer (argument args "question")))
+    (lambda (text topic)
+      `((description . "FIDI how-to")
+        (messages . #(((role . "user")
+                       (content . ((type . "text")
+                                   (text . ,(string-append
+                                             "Answer my question with this cheat sheet from the FIDI suite, as it is:\n\n"
+                                             text)))))))))))
 
 (define (missing-required name args)
   "Names of required arguments of tool NAME that ARGS lacks."
@@ -143,10 +173,11 @@
      (let* ((asked (argument params "protocolVersion"))
             (version (if (member asked %supported-protocols) asked (car %supported-protocols))))
        (reply id `((protocolVersion . ,version)
-                   (capabilities . ((tools . ((listChanged . #f)))))
+                   (capabilities . ((tools . ((listChanged . #f)))
+                                     (prompts . ((listChanged . #f)))))
                    (serverInfo . ((name . "fidi") (title . "FIDI by Qimono (TM)")
                                   (version . ,%fidi-version)))
-                   (instructions . "FIDI checks whether the Qimono (TM) package suite is quantum-ready (post-quantum signed releases) and runs ARANGXU chemistry demos.")))))
+                   (instructions . "FIDI checks whether the Qimono (TM) package suite is quantum-ready (post-quantum signed releases) runs ARANGXU chemistry demos, and answers how-to questions about the suite (fidi_howto, or the howto prompt).")))))
     ("ping" (reply id '()))
     ("tools/list" (reply id `((tools . ,(list->vector %tools)))))
     ("tools/call"
@@ -159,6 +190,12 @@
          (error-reply id -32602 (format #f "missing arguments for ~a: ~a" name
                                         (string-join (missing-required name args) ", "))))
         (else (reply id (call-tool name args))))))
+    ("prompts/list" (reply id `((prompts . ,(list->vector %prompts)))))
+    ("prompts/get"
+     (let ((name (argument params "name")))
+       (if (equal? name "howto")
+           (reply id (get-prompt name (or (argument params "arguments") '())))
+           (error-reply id -32602 (format #f "unknown prompt: ~a" name)))))
     (_ (error-reply id -32601 (format #f "method not found: ~a" method)))))
 
 (define (handle-message msg)
