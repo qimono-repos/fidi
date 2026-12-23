@@ -1,0 +1,5 @@
+Pending component: hummingbird.png (ZUMI's mascot, used by ZUMI and FIDI artwork)
+
+A real South American hummingbird hovering, seen from the front three quarters, facing right: iridescent emerald green back, glittering magenta throat, white chest, slim straight bill. Wings fully spread, with natural motion blur at the tips only. 2048 x 2048. Transparent background (PNG with alpha), no text, no shadow on the ground, soft cinematic light from the upper left. Palette from qimono-repos/stilo: Oxygen Blue #477AC8, Neon Magenta #E65BB2, Silicon Glass #BCB8E9 for rim light. High-end 3D illustration, naturalistic, the bird remains a real bird: no props, no clothes.
+Leave the wingbeat waveform out: it is its own component (waveform.svg).
+Reference look: compositions/zumi-poster.jpg.

@@ -1,10 +1,18 @@
 # zumi/assets/: ZUMI's images
 
-| File | What |
-|---|---|
-| `zumi-poster.jpg` | the ZUMI poster in use (Canva, STILo palette, accepted 2026-12-23) |
-| `zumi-poster.prompt.txt` | its prompt |
-| `zumi-poster-v1.jpg` | first poster (Grok, 2026-12-23): two wrists, seal, empty badge plates |
-| `zumi-poster-v1.prompt.txt` | its prompt |
+Same layout and file states as FIDI's [`assets/`](../../assets/README.md):
+`components/` holds one file per element, `compositions/` the finished
+pictures with their layer lists.
 
-Each image sits next to the prompt that made it. `docs/` holds prose only.
+| File | State |
+|---|---|
+| `compositions/zumi-poster.jpg` | done (Canva, STILo palette), in use |
+| `compositions/zumi-poster-v1.jpg` | done (Grok), first version, kept for the record |
+| `components/background.svg` | done (drawn in code) |
+| `components/waveform.svg` | done (drawn in code), shared with FIDI |
+| `components/watch-face.svg` | done (drawn in code), with an empty slot for the icon |
+| `components/hummingbird.prompt.txt` | pending, shared with FIDI |
+| `components/hummingbird-icon.prompt.txt` | pending |
+| `components/zumi-wordmark.pending.md` | pending, set by hand |
+
+The Qimono (TM) logotype is shared: `assets/components/qimono-logotype.pending.md`.

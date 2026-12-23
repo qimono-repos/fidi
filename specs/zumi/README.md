@@ -1,6 +1,6 @@
 # ZUMI: alerts you can feel
 
-![ZUMI, alerts you can feel. By Qimono (TM)](../../zumi/assets/zumi-poster.jpg)
+![ZUMI, alerts you can feel. By Qimono (TM)](../../zumi/assets/compositions/zumi-poster.jpg)
 
 ZUMI is a suite member of FIDI by Qimono (TM). Its name is the Esperanto verb
 **zumi**, "to buzz": an infinitive like **fidi**, "to trust". FIDI keeps

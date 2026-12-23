@@ -56,8 +56,11 @@ and the Rust workspace `rust/`).
 - No em dashes or double dashes in new prose (existing branding text by Albert stays as he wrote it).
 - Dates and times in Paramaribo time (UTC-3).
 - Images belong to their product, not to `docs/`: FIDI's in `assets/`, ZUMI's
-  in `zumi/assets/`, each next to its `<name>.prompt.txt`. `docs/` is prose
-  that links to them.
+  in `zumi/assets/`. Each has `components/` (one file per element: bird,
+  background, wordmark, logotype) and `compositions/` (finished pictures with
+  a `.layers.md`). A `.prompt.txt` or `.pending.md` with no image is a
+  pending asset (`assets/README.md`). Never generate the Qimono (TM)
+  logotype: copy the official file.
 
 ## Security
 

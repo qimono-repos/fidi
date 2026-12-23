@@ -1,6 +1,6 @@
 # ZUMI
 
-![ZUMI, alerts you can feel. By Qimono (TM)](assets/zumi-poster.jpg)
+![ZUMI, alerts you can feel. By Qimono (TM)](assets/compositions/zumi-poster.jpg)
 
 **ZUMI is the frontend of FIDI.** FIDI keeps watch: it checks that software
 and hosts are post-quantum ready and reports to Prometheus and Grafana.
