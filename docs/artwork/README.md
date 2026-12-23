@@ -8,8 +8,8 @@ made it.
 |---|---|---|
 | `zumi-poster.jpg` | ZUMI poster, version 1 (Grok) | done |
 | `fidi-panfleto.jpg` | FIDI suite illustration, version 1 (Grok) | done |
-| `zumi-poster-v2-prompt.txt` | ZUMI poster in the STILo palette, simplified | generated in Canva, export pending |
-| `fidi-panfleto-v2-prompt.txt` | FIDI illustration in the STILo palette | prompt only |
+| `zumi-poster-v2.jpg` | ZUMI poster in the STILo palette, simplified (Canva) | done, shown in `specs/zumi/README.md` |
+| `fidi-panfleto-v2-prompt.txt` | FIDI illustration in the STILo palette | prompt only; version 1 stays in use |
 
 Version 2 uses the official palette from `qimono-repos/stilo`
 (`skills/qimono-palette`): Krypton Void `#2B0642`, Xenon Navy `#202B44`,
