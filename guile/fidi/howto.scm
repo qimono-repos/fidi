@@ -22,7 +22,26 @@
 ;;; gets the topic list instead of a guess.
 
 (define %howto-topics
-  `(((id . "getting-started")
+  `(((id . "summarize_this_project")
+     (title . "FIDI in one page")
+     (keywords "summarize" "summary" "summarise" "overview of the project" "what is fidi"
+               "about this project" "this project" "tldr")
+     (docs . "README.md")
+     (answer . "FIDI (Esperanto fidi, \"to trust\") is the quantum-ready libre suite by Qimono (TM): software whose origin and integrity are checked with post-quantum signatures, and whose status you can ask at any time.
+
+Design basis, the Q-day game: assume a quantum computer exists today and everything harvestable is already harvested. Classical cryptography counts for nothing; fail fast, never fall back.
+
+The suite, one monorepo on branch trunk:
+- FIDI (Guile): a Guix channel whose packages build only from release tarballs signed with ML-DSA-65+Ed25519, the `fidi check` command, and this MCP server.
+- fidi-pq-probe (Rust): tests a list of websites with post-quantum-only TLS and builds the weekly whitelist, with a Prometheus and Grafana report.
+- ARANGXU (Python, NumPy and SciPy): lowest-energy arrangements, the H2 ground state with exact diagonalization and VQE.
+- ZUMI (ClojureDart on Flutter): the frontend, post-quantum alerts on your wrist. It runs on a Galaxy watch today.
+
+Status: badge level 0, honestly. The verification machinery is real, but the release key has not been generated and nothing is signed yet, so `fidi check` says \"Not yet\" with the reasons.
+
+Where to go next: ask \"how do I get started?\" (getting-started) or \"how do I debug the frontend?\" (debug-frontend). Plans and decisions: docs/plan.md; tasks: Linear, initiative FIDI."))
+
+    ((id . "getting-started")
      (title . "Getting started with FIDI")
      (keywords "getting started" "get started" "start" "begin" "overview" "new here"
                "rust" "probe" "pq-probe" "whitelist" "hosts" "websites" "web pages" "sites")

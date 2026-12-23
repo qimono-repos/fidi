@@ -52,6 +52,17 @@
          (string-contains t "cargo test")
          (string-contains t "debug-frontend"))))
 
+(test-assert "howto: summarize_this_project gives FIDI in one page"
+  (let ((t (howto-text "summarize_this_project")))
+    (and (string-contains t "FIDI in one page")
+         (string-contains t "ZUMI")
+         (string-contains t "badge level 0"))))
+
+(test-assert "prompts/get summarize_this_project needs no arguments"
+  (let* ((r (handle-message (msg "{\"jsonrpc\":\"2.0\",\"id\":10,\"method\":\"prompts/get\",\"params\":{\"name\":\"summarize_this_project\"}}")))
+         (m (vector-ref (ref r 'result 'messages) 0)))
+    (string-contains (assq-ref (assq-ref m 'content) 'text) "Q-day game")))
+
 (test-assert "howto: pairing gets the pairing answer"
   (string-contains (howto-text "how do I pair the galaxy watch with adb") "docs/pair-wear-os-watch.md"))
 

@@ -69,7 +69,7 @@
                                 (shots . ((type . "integer") (description . "Optional finite-shot estimation"))))
                               '())))
    `((name . "fidi_howto")
-     (description . "Short how-to answers about the FIDI suite: the few commands, in order, and the doc page with the details. Topics: getting started (the Rust probe and the web page list), debug the frontend (ZUMI) on the watch with live reload, pair a watch, check quantum-readiness, run the tests, set up a machine. With no question, or one that matches nothing, it lists the topics.")
+     (description . "Short how-to answers about the FIDI suite: the few commands, in order, and the doc page with the details. Topics: summarize_this_project (FIDI in one page), getting started (the Rust probe and the web page list), debug the frontend (ZUMI) on the watch with live reload, pair a watch, check quantum-readiness, run the tests, set up a machine. With no question, or one that matches nothing, it lists the topics.")
      (inputSchema . ,(schema `((question . ,(string-prop "The question, in plain words, e.g. how do I debug the frontend?"))) '())))
    `((name . "arangxu_chem_scan")
      (description . "H2 dissociation curve over the fixture grid (0.30 to 2.50 angstrom): Hartree-Fock, exact and VQE energies per bond length. Returns ARANGXU's JSON.")
@@ -143,7 +143,11 @@
           (description . "Ask FIDI how to do something in the suite, e.g. how do I debug the frontend?")
           (arguments . #(((name . "question")
                           (description . "Your question in plain words")
-                          (required . #f)))))))
+                          (required . #f)))))
+        `((name . "summarize_this_project")
+          (title . "Summarize this project")
+          (description . "FIDI in one page: what it is, the suite members, the status, where to go next.")
+          (arguments . #()))))
 
 (define (get-prompt name args)
   (call-with-values (lambda () (howto-answer (argument args "question")))
@@ -193,9 +197,13 @@
     ("prompts/list" (reply id `((prompts . ,(list->vector %prompts)))))
     ("prompts/get"
      (let ((name (argument params "name")))
-       (if (equal? name "howto")
-           (reply id (get-prompt name (or (argument params "arguments") '())))
-           (error-reply id -32602 (format #f "unknown prompt: ~a" name)))))
+       (cond
+        ((equal? name "howto")
+         (reply id (get-prompt name (or (argument params "arguments") '()))))
+        ((equal? name "summarize_this_project")
+         (reply id (get-prompt name '(("question" . "summarize_this_project")))))
+        (else
+         (error-reply id -32602 (format #f "unknown prompt: ~a" name))))))
     (_ (error-reply id -32601 (format #f "method not found: ~a" method)))))
 
 (define (handle-message msg)

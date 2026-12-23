@@ -87,7 +87,7 @@ FIDI is an independent Qimono project that uses Sequoia tooling.
 | `arangxu_chem_h2`, `arangxu_chem_scan` | ARANGXU chemistry results as JSON |
 | `fidi_howto` | short how-to answers about the suite ("how do I debug the frontend?"), with the doc page for the details |
 
-The same answers are the `howto` prompt, which clients show as a slash command (Claude Code: `/mcp__fidi__howto how do I debug the frontend?`). They live in `guile/fidi/howto.scm`.
+`summarize_this_project` gives FIDI in one page; every Qimono (TM) MCP is to have this topic (QIM-54, a FUNDAMENTO policy to come). The same answers are the `howto` prompt, which clients show as a slash command (Claude Code: `/mcp__fidi__howto how do I debug the frontend?`). They live in `guile/fidi/howto.scm`.
 
 Example MCP client entry:
 
