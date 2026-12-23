@@ -55,6 +55,9 @@ and the Rust workspace `rust/`).
 - Write "Qimono (TM)" in prose. Do not name people other than Albert Gruning; use roles or `[NAME]`.
 - No em dashes or double dashes in new prose (existing branding text by Albert stays as he wrote it).
 - Dates and times in Paramaribo time (UTC-3).
+- Images belong to their product, not to `docs/`: FIDI's in `assets/`, ZUMI's
+  in `zumi/assets/`, each next to its `<name>.prompt.txt`. `docs/` is prose
+  that links to them.
 
 ## Security
 

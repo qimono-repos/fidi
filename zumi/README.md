@@ -1,6 +1,6 @@
 # ZUMI
 
-![ZUMI, alerts you can feel. By Qimono (TM)](../docs/artwork/zumi-poster-v2.jpg)
+![ZUMI, alerts you can feel. By Qimono (TM)](assets/zumi-poster.jpg)
 
 **ZUMI is the frontend of FIDI.** FIDI keeps watch: it checks that software
 and hosts are post-quantum ready and reports to Prometheus and Grafana.
@@ -18,7 +18,7 @@ Emergency mode is **ZUMADO**, continuous buzzing.
 | [`baza/`](../baza/) | the first app: "Say Hello to Qimono" in ClojureDart, running on a Galaxy Watch5 Pro |
 | [`android/`](../android/README.md) | the pinned toolchain (Nix flake) for Android and Wear OS, and the relaunch check |
 | [`apple/`](../apple/README.md) | placeholder for iPhone and Apple Watch (ZUMI-008) |
-| [`docs/artwork/`](../docs/artwork/README.md) | the poster above and the prompts that made it |
+| [`zumi/assets/`](assets/README.md) | the poster above, and the prompts that made it |
 
 ## Language
 
