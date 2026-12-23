@@ -1,0 +1,18 @@
+Prompt 2 from specs/zumi/ZUMI-010-branding.md (generated 2026-12-23)
+
+Create a wide promotional illustration for FIDI, a quantum-ready software suite by Qimono (TM). Deep navy, electric cyan, warm golden accents, premium 3D illustration, cinematic golden-hour light. Landscape 16:9.
+
+Scene: an African savanna at golden hour: tall dry grass, two flat-top acacia trees, a warm sky with a faint lattice pattern in the clouds hinting at quantum cryptography.
+
+The guardian: on a large flat rock, left of centre, a secretary bird (FIDI's mascot), drawn naturalistically: long legs, upright posture, eagle-like head, black crest feathers, orange face. One foot firmly planted on the rock. It stands calm and watchful, looking up and to the right.
+
+The messenger: at the secretary bird's eye level, a hummingbird (ZUMI's mascot, iridescent emerald green, glittering throat) hovers, wings a blur with faint cyan waveform lines in the blur. The two birds look at each other: guardian and messenger, two continents meeting.
+
+Space for content: keep the right third of the image calmer (open sky and grass) for three content cards added later in layout.
+
+Text on the image (exactly, nothing else):
+- Top left, bold geometric lettering: FIDI
+- Under it: The quantum-ready suite
+- Bottom left, small: a simple circular Qi logo mark and By Qimono™
+
+No store logos, no extra words, no watermarks. The birds remain real birds: no clothes, gadgets or props.
