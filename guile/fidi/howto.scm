@@ -39,7 +39,7 @@ The suite, one monorepo on branch trunk:
 
 Status: badge level 0, honestly. The verification machinery is real, but the release key has not been generated and nothing is signed yet, so `fidi check` says \"Not yet\" with the reasons.
 
-Where to go next: ask \"how do I get started?\" (getting-started) or \"how do I debug the frontend?\" (debug-frontend). Plans and decisions: docs/plan.md; tasks: Linear, initiative FIDI."))
+Where to go next: ask \"how do I get started?\" (getting-started) or \"how do I debug the frontend?\" (debug-frontend). Plans and decisions: wiki/plan.md; tasks: Linear, initiative FIDI."))
 
     ((id . "getting-started")
      (title . "Getting started with FIDI")
@@ -70,7 +70,7 @@ Next, the frontend: to debug ZUMI on real hardware, a Galaxy watch, ask \"how do
      (title . "Debug the frontend (ZUMI) on the watch, with live reload")
      (keywords "debug" "frontend" "zumi" "reload" "hot reload" "live reload"
                "run the app" "baza" "flutter" "vscode" "vs code")
-     (docs . "docs/watch-debug-live-reload.md")
+     (docs . "wiki/watch-debug-live-reload.md")
      (answer . "Try it on your Android watch: ZUMI is the frontend.
 
 Shell first: `cd android && nix develop` (on the ARM laptop: `qdev`).
@@ -98,7 +98,7 @@ Another machine installed the app last? `adb uninstall com.example.cljd_baza` fi
     ((id . "pair-watch")
      (title . "Pair a Wear OS watch for development")
      (keywords "pair" "pairing" "adb" "connect" "wireless" "watch offline" "galaxy watch")
-     (docs . "docs/pair-wear-os-watch.md")
+     (docs . "wiki/pair-wear-os-watch.md")
      (answer . "On the watch: Settings, Developer options, ADB debugging on, Wireless debugging on, Pair new device (keep that screen open: the code dies with it).
 
    adb pair <watch-ip>:<pairing-port> <code>
@@ -127,11 +127,11 @@ Say exactly what ran, and what could not."))
     ((id . "set-up-machine")
      (title . "Set up a new machine for FIDI and ZUMI")
      (keywords "setup" "set up" "install" "new machine" "windows" "wsl" "mac" "ubuntu" "nix" "guix")
-     (docs . "docs/wsl-arch-setup.md")
-     (answer . "Plan disk and swap first: docs/machine-budget.md (about 40 GB free, RAM plus swap at least 16 GB).
+     (docs . "wiki/wsl-arch-setup.md")
+     (answer . "Plan disk and swap first: wiki/machine-budget.md (about 40 GB free, RAM plus swap at least 16 GB).
 - Mac: `cd android && nix develop`.
-- Windows: Arch on WSL2 with Nix and Guix, docs/wsl-arch-setup.md (native fallback: docs/windows-zumi-setup.md).
-- Then docs/bootstrap-clojuredart.md, from an empty folder to the app on the watch."))))
+- Windows: Arch on WSL2 with Nix and Guix, wiki/wsl-arch-setup.md (native fallback: wiki/windows-zumi-setup.md).
+- Then wiki/bootstrap-clojuredart.md, from an empty folder to the app on the watch."))))
 
 (define (normalize text)
   (string-downcase (string-map (lambda (c) (if (char-alphabetic? c) c (if (char-numeric? c) c #\space)))

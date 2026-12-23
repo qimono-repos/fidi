@@ -69,7 +69,7 @@ function Get-Checked($url, $algo, $hash) {
   $file
 }
 
-# Free disk: the first build needs about 8 GB (docs/bootstrap-clojuredart.md).
+# Free disk: the first build needs about 8 GB (wiki/bootstrap-clojuredart.md).
 $free = (Get-PSDrive ($Root.Substring(0,1))).Free / 1GB
 Write-Step ("free disk on {0}: {1:N1} GB" -f $Root.Substring(0,1), $free)
 if ($free -lt 12) { Write-Warning "less than 12 GB free: toolchain (~6 GB) plus first Gradle build (~3 GB) may not fit" }

@@ -1,0 +1,10 @@
+# Copied to %USERPROFILE%\.wslconfig by install-wsl-arch.ps1 (applies after wsl --shutdown).
+# 32 GB host. Default WSL cap (50%) let Guix/Nix store downloads grow the
+# page cache to ~16 GB and starve Windows (2026-12-19). Cap it and give the
+# cache back to Windows.
+[wsl2]
+memory=10GB
+swap=8GB
+
+[experimental]
+autoMemoryReclaim=dropCache

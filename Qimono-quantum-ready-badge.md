@@ -10,13 +10,13 @@ Qimono (TM), or the badge holder, did not sign.
 
 It does not claim that the software runs quantum algorithms (that is the
 separate *quantum-capable* label, proposed in
-`docs/proposals/label-quantum-capable.md`), and it does not yet claim anything
+`wiki/proposals/label-quantum-capable.md`), and it does not yet claim anything
 about the cryptography the software itself uses at runtime (that is the
-proposed level 2, `docs/proposals/badge-level-2-quantum-safe-in-use.md`).
+proposed level 2, `wiki/proposals/badge-level-2-quantum-safe-in-use.md`).
 
 ## Level 1: post-quantum signed releases (adopted 2026-12-09)
 
-Level 1 is judged under the **Q-day game** (`docs/threat-model-qday.md`): a
+Level 1 is judged under the **Q-day game** (`wiki/threat-model-qday.md`): a
 quantum computer exists today and everything harvestable has been harvested.
 Classical cryptography counts for nothing, and a missing piece is a failure,
 never a fallback.
@@ -40,7 +40,7 @@ A package is at level 1 when all of these hold:
    verification, and substitute signatures are classical.
 7. **Attested foundation.** The Guix revision and the channel commit in use
    carry ML-DSA attestations of their SHA-256 content
-   (`docs/proposals/channel-pqc-attestation.md`, now required).
+   (`wiki/proposals/channel-pqc-attestation.md`, now required).
 
 ## How to qualify
 
@@ -65,5 +65,5 @@ FIDI is designed as a protocol, not only an application. Projects that include t
 
 ## Future
 
-- Level 2 and the quantum-capable label: see `docs/proposals/`.
+- Level 2 and the quantum-capable label: see `wiki/proposals/`.
 - A small badge image with public criteria on www.qimono.online.

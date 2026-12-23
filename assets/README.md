@@ -1,7 +1,7 @@
 # assets/: FIDI's images, the way designers keep them
 
 Images belong to their product: FIDI's here, ZUMI's in
-[`zumi/assets/`](../zumi/assets/README.md). `docs/` is prose that links to them.
+[`zumi/assets/`](../zumi/assets/README.md). `wiki/` is prose that links to them.
 
 ## Two folders
 

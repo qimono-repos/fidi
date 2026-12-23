@@ -1,3 +1,57 @@
+# FIDI
+
+**The quantum-ready libre suite: the Guix channel, its trust chain, and the members that ship with it.**
+
+> The artwork is on its way: [QIM-49](https://linear.app/qimono-workspace/issue/QIM-49) adds `assets/fidi-mascots.png`.
+
+The elephant holds the golden key, the hummingbird buzzes an alert to the watch on its trunk, the ant arranges molecules and routes, and the hermit crab carries the configuration scrolls. They pass the key along a chain.
+
+A FIDI group of Qimono (TM): one Linear initiative, one monorepo, one wiki.
+
+- **Linear initiative:** [FIDI](https://linear.app/qimono-workspace/initiative/fidi-06de30204be3)
+- **Rules:** [FUNDAMENTO](https://github.com/qimono-repos/fundamento)
+
+## What lives here
+
+| Folder | Member | What it is | Mascot | Linear project |
+|---|---|---|---|---|
+| root | FIDI core | the Guix channel and the Guile runtime (this repository root) | Elephant (proposed) | [FIDI](https://linear.app/qimono-workspace/project/fidi-b76be12248fb) |
+| [`arangxu/`](arangxu/) | ARANGXU | chemistry simulation and fleet routing engine | Ant (proposed) | [FIDI](https://linear.app/qimono-workspace/project/fidi-b76be12248fb) |
+| [`specs/zumi/`](specs/zumi/) | ZUMI | post-quantum alerts you can feel, on the phone and the wrist | Hummingbird (proposed) | [ZUMI](https://linear.app/qimono-workspace/project/zumi-9eabf9395921) |
+| [`dotfiles/`](dotfiles/) | dotfiles | the fleet: every machine, the Guix lobby, SSH and TLS settings | Hermit crab (proposed) | [dotfiles](https://linear.app/qimono-workspace/project/dotfiles-2cd38b72eaa3) |
+
+Each member keeps its own README, `AGENTS.md` and `wiki/` in its folder. Their
+full Git history came along: `git log -- <folder>` shows it.
+
+## The name
+
+**FIDI** is Esperanto for *to trust*.
+
+## The mascots
+
+- **Elephant** (FIDI core): holds the key and never forgets; elephants carry the world on the FUNDAMENTO turtle. Proposed on 2026-12-21; confirm it in STILo.
+- **Ant** (ARANGXU): arranges molecules and routes. Proposed on 2026-12-21; confirm it in STILo.
+- **Hummingbird** (ZUMI): buzzes (*zumi*). Proposed on 2026-12-21; confirm it in STILo.
+- **Hermit crab** (dotfiles): its shell is its config, and it changes homes. Proposed on 2026-12-21; confirm it in STILo.
+
+`dotfiles/downloads/` (vendored JDK, Android tools, .NET SDK and Gradle, stored in Git LFS) is not merged: those binaries stay in the archived `dotfiles` repository, and Q6 says build from source anyway.
+
+## How this repository works
+
+- **One monorepo per group.** No submodules, no subtrees: every member is a
+  plain folder with its history merged in.
+- **Agents start at** [AGENTS.md](AGENTS.md), then the [wiki](wiki/index.md).
+- **Work is tracked in Linear**, never in a file (FUNDAMENTO P13). Put the
+  issue key in the branch name (`qim-12-short-title`) and `Fixes QIM-12` in the
+  pull request.
+- **Anti-web** (FUNDAMENTO P8): every product here ships on a
+  non-conventional screen, mobile first.
+
+<!-- qimono-group -->
+---
+
+# FIDI core
+
 ![FIDI Logo](fidi-logo.png)
 # FIDI — A quantum-ready software suite by Qimono
 
@@ -13,14 +67,14 @@ FIDI brings together a suite of Guix packages whose software signatures can be v
 
 FIDI also exposes this capability through an MCP server, allowing users and AI agents to ask whether the package suite is quantum-ready, trigger the validation, and receive the result in natural language.
 
-> **Design basis: the Q-day game** ([docs/threat-model-qday.md](docs/threat-model-qday.md)):
+> **Design basis: the Q-day game** ([wiki/threat-model-qday.md](wiki/threat-model-qday.md)):
 > assume a quantum computer exists today and everything harvestable is already
 > harvested. Classical cryptography counts for nothing; fail fast, never fall back.
 >
 > **Status (2026-12-09, Paramaribo UTC-3): badge level 0, honestly.**
 > The verification machinery is real, but the Qimono (TM) release key has not
 > been generated yet and no release has been signed, so `fidi check` answers
-> "Not yet" with the reasons. See [docs/plan.md](docs/plan.md).
+> "Not yet" with the reasons. See [wiki/plan.md](wiki/plan.md).
 
 ## About the name
 
@@ -112,7 +166,7 @@ A channel introduction (first signed commit and key fingerprint) will be publish
 
 ## Public key
 
-The release certificate is embedded in the channel (`(fidi packages keyring)`) and published at `https://www.qimono.online/fidi/keyring.pgp`. Its fingerprint is listed on www.qimono.online and in this README, two independent places. The secret key lives offline on an encrypted SD card and is only used inside the Guix lobby ([docs/key-policy.md](docs/key-policy.md)).
+The release certificate is embedded in the channel (`(fidi packages keyring)`) and published at `https://www.qimono.online/fidi/keyring.pgp`. Its fingerprint is listed on www.qimono.online and in this README, two independent places. The secret key lives offline on an encrypted SD card and is only used inside the Guix lobby ([wiki/key-policy.md](wiki/key-policy.md)).
 
 ## Qimono quantum-ready badge
 
@@ -120,7 +174,7 @@ FIDI is designed so other developers can win the **Qimono quantum-ready badge** 
 
 ## Licence
 
-AGPL-3.0-or-later for the whole repository ([LICENSE](LICENSE), [docs/licensing.md](docs/licensing.md)).
+AGPL-3.0-or-later for the whole repository ([LICENSE](LICENSE), [wiki/licensing.md](wiki/licensing.md)).
 
 ## FIDI — by Qimono
 

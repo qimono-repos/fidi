@@ -1,7 +1,7 @@
 ;;; FIDI: a quantum-ready software suite by Qimono (TM)
 ;;; SPDX-License-Identifier: AGPL-3.0-or-later
 ;;;
-;;; Smoke test for a post-quantum capable sq (docs/howto-package-sequoia-sq-pqc.md).
+;;; Smoke test for a post-quantum capable sq (wiki/howto-package-sequoia-sq-pqc.md).
 ;;; Run from the repository root, with sq on PATH:
 ;;;   guile -L guile tests/sq-pqc-smoke.scm
 ;;;

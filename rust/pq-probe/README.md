@@ -4,7 +4,7 @@ Rust because: memory-safe TLS client that talks to untrusted servers, built on
 a rustls provider whose only key exchange group is post-quantum (language
 exception on record in `qimono-repos/fundamento`, `policies/P1-language.md`).
 
-Part A of [docs/proposals/rust-sim-core.md](../../docs/proposals/rust-sim-core.md).
+Part A of [wiki/proposals/rust-sim-core.md](../../wiki/proposals/rust-sim-core.md).
 It builds the Qimono (TM) post-quantum whitelist and will replace the OpenSSL
 subprocess in `scripts/pq-probe.scm` after one weekly cross-check in CI.
 

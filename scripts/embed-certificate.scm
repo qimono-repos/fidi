@@ -3,7 +3,7 @@
 ;;; FIDI: a quantum-ready software suite by Qimono (TM)
 ;;; SPDX-License-Identifier: AGPL-3.0-or-later
 ;;;
-;;; After the key ceremony (docs/key-policy.md): copy the armored public
+;;; After the key ceremony (wiki/key-policy.md): copy the armored public
 ;;; certificate from keys/qimono-release.cert into the channel module
 ;;; .guix/modules/fidi/packages/keyring.scm, so the channel pins exactly the
 ;;; file that is published.  Run from the repository root.

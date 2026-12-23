@@ -288,7 +288,7 @@ Exit codes: 0 success, 2 usage error, 3 invalid input, 4 solver failure,
 ## 7. Quantum-safe layer
 
 > **Superseded by FIDI (2026-12-09):** this section now lives in the FIDI
-> suite (`../docs/plan.md`, `../Qimono-quantum-ready-badge.md`). Kept for history.
+> suite (`../wiki/plan.md`, `../Qimono-quantum-ready-badge.md`). Kept for history.
 
 ### 7.1 Release signing (crypto-agility in practice)
 
@@ -341,7 +341,7 @@ fragmentation on radio links, which is the drone-fleet angle.
 ## 8. Packaging and publishing
 
 > **Superseded by FIDI (2026-12-09):** Guix-first packaging from signed
-> releases is defined in `../docs/release.md`; Debian and Arch are deferred. Kept for history.
+> releases is defined in `../wiki/release.md`; Debian and Arch are deferred. Kept for history.
 
 Common: `pyproject.toml` with setuptools (packaged in all three distributions),
 version in one place, release tarball from `git archive`, signatures per 7.1.

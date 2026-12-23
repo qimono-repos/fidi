@@ -13,7 +13,7 @@
             check-result->text))
 
 ;;; The suite check answers one question: is every FIDI package at badge
-;;; level 1 right now?  It plays by the Q-day game (docs/threat-model-qday.md):
+;;; level 1 right now?  It plays by the Q-day game (wiki/threat-model-qday.md):
 ;;; classical cryptography counts for nothing, and every missing piece is a
 ;;; failure, never a fallback.  Level 1 (Qimono-quantum-ready-badge.md) needs:
 ;;;
@@ -62,7 +62,7 @@ above itself; otherwise the current directory is used."
                 (else '(fail . "release certificate is not post-quantum (no ML-DSA key)")))))))))
 
 ;; Checks 3 and 4 need the attestation format of
-;; docs/proposals/channel-pqc-attestation.md, which is P1 work.  Until it
+;; wiki/proposals/channel-pqc-attestation.md, which is P1 work.  Until it
 ;; exists the honest answer is a failure, not a skip.
 (define (check-guix-pin)
   '(fail . "Guix revision attestation not implemented yet (P1); classical guix pull authentication does not count"))

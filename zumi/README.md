@@ -34,9 +34,9 @@ mobile and watches). Kotlin only inside third-party Flutter plugins.
 
 ## Start here
 
-- [docs/bootstrap-clojuredart.md](../docs/bootstrap-clojuredart.md): from an
+- [wiki/bootstrap-clojuredart.md](../wiki/bootstrap-clojuredart.md): from an
   empty folder to the app on the watch.
-- [docs/watch-debug-live-reload.md](../docs/watch-debug-live-reload.md): pair
+- [wiki/watch-debug-live-reload.md](../wiki/watch-debug-live-reload.md): pair
   the watch, debug, and change the greeting live.
 
 Licence: AGPL-3.0-or-later, like the rest of FIDI.

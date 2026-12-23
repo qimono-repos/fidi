@@ -1,0 +1,15 @@
+[Unit]
+Description=Qimono JupyterLab on 127.0.0.1:5005
+
+[Service]
+Type=simple
+WorkingDirectory=%h/quantum
+Environment=PATH=%h/quantum/.venv/bin:%h/.guix-profile/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/quantum/.venv/bin/jupyter lab --ip=127.0.0.1 --port=5005 --no-browser
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

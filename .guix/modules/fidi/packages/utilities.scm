@@ -2,7 +2,7 @@
 ;;; Copyright (C) 2026 Albert Gruning
 ;;; SPDX-License-Identifier: AGPL-3.0-or-later
 ;;;
-;;; The whole repository is AGPL-3.0-or-later (docs/licensing.md); combining
+;;; The whole repository is AGPL-3.0-or-later (wiki/licensing.md); combining
 ;;; it with Guix (GPL-3.0-or-later) is allowed by section 13 of both licences.
 
 (define-module (fidi packages utilities)

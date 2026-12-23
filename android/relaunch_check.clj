@@ -41,7 +41,7 @@
     (cond
       wanted (if (some #{wanted} online) wanted (fail wanted " is not online: " online))
       (= 1 (count online)) (first online)
-      (empty? online) (fail "no watch online. See docs/pair-wear-os-watch.md.")
+      (empty? online) (fail "no watch online. See wiki/pair-wear-os-watch.md.")
       :else (fail "several devices online, pass one serial: " online))))
 
 (defn verdict

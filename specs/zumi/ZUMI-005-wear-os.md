@@ -39,7 +39,7 @@ order, before the real screens:
 ### How to run task 1 (relaunch)
 
 It runs the same on the Mac mini and on the Windows laptop, where the shell
-lives in Arch on WSL2 (`docs/wsl-arch-setup.md`; keep an Arch terminal open).
+lives in Arch on WSL2 (`wiki/wsl-arch-setup.md`; keep an Arch terminal open).
 
 **Use the machine that installed the app last** (the Windows laptop, since
 2026-12-18 23:48). Each machine signs with its own debug key, so `adb install

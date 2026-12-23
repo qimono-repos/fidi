@@ -1,1 +1,1 @@
-refer to AGENTS.md
+Follow [AGENTS.md](AGENTS.md).

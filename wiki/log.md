@@ -1,0 +1,18 @@
+# Log
+
+Append-only. One entry per operation: `## [YYYY-MM-DD] op | title`.
+
+## [2026-12-21] refactor | docs/ becomes wiki/
+
+Renamed with `git mv` and updated the paths that pointed to it, following
+FUNDAMENTO P11 and P12. Added README, index and log. Page contents are unchanged.
+
+## [2026-12-21] refactor | FIDI becomes a group monorepo
+
+Asked for by Albert Gruning. ARANGXU, ZUMI, dotfiles merged with full history, one folder each.
+
+## [2026-12-23] merge | trunk into the group monorepo
+
+Merged trunk (watch debug and live reload, artwork, assets, the MCP how-to)
+into the monorepo branch. New pages from trunk moved into wiki/, and their
+links from docs/ to wiki/. Added watch-debug-live-reload to the index.
