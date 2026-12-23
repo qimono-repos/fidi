@@ -1,6 +1,6 @@
 # ZUMI-010: Name, mascot and artwork
 
-Status: accepted (name and mascot, 2026-12-15); artwork in progress
+Status: done 2026-12-23 (name and mascot 2026-12-15; ZUMI poster v2 accepted by Albert, FIDI keeps version 1 for now)
 Milestone: M4
 
 ## Name
@@ -116,6 +116,6 @@ badge `https://f-droid.org/badge/get-it-on.svg`.
 
 ## Acceptance criteria
 
-- [ ] AC1 Both images generated and stored under `docs/artwork/` with the
+- [x] AC1 Both images generated and stored under `docs/artwork/` with the
       prompt that made them.
 - [ ] AC2 No unentitled logo in any published version (ZUMI-009, AC3).
