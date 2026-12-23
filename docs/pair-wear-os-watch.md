@@ -1,5 +1,8 @@
 # Pair a Wear OS watch with the Mac for development
 
+The same menus, run from Arch on WSL2 (ARM) until the watch showed a
+reloaded line, are in [watch-debug-live-reload.md](watch-debug-live-reload.md).
+
 How a Galaxy Watch was paired with the Mac mini for ZUMI (ZUMI-011 runs on
 physical watches only, no emulators). Done on a Galaxy Watch5 Pro (SM-R920),
 One UI Watch on Android 16. The menus differ from older Wear OS guides, which
