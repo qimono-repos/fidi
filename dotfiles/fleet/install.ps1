@@ -4,7 +4,7 @@
 Usage (PowerShell, no WSL):
   irm https://qimono.online/install.ps1 | iex
   # raw pre-DNS:
-  irm https://raw.githubusercontent.com/qimono-repos/dotfiles/main/fleet/install.ps1 | iex
+  irm https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install.ps1 | iex
 
 Only Windows uses this path; Linux/macOS use fleet/install (curl | sh).
 This is deliberately THIN: it downloads the fleet kit tarball, extracts it
@@ -13,7 +13,7 @@ to $HOME\.qimono\fleet, and runs winget.ps1.
 $ErrorActionPreference = 'Stop'
 
 $Repo     = 'qimono-repos/dotfiles'
-$Branch   = 'main'
+$Branch   = 'trunk'
 $Tarball  = "https://github.com/$Repo/archive/refs/heads/$Branch.tar.gz"
 $KitDir   = Join-Path $HOME '.qimono\fleet'
 

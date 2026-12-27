@@ -8,10 +8,10 @@ Working Git access to `qimono-repos/dotfiles` was configured on 2026-11-22.
 user.name  Qimono
 user.email albert.tan.2.pi.0@gmail.com
 origin     git@github.com:qimono-repos/dotfiles.git
-main       tracks origin/main
+trunk      tracks origin/trunk
 ```
 
-Global extras: `init.defaultBranch=main`, `pull.rebase=false`, `push.autoSetupRemote=true`, `fetch.prune=true`.
+Global extras: `init.defaultBranch=trunk`, `pull.rebase=false`, `push.autoSetupRemote=true`, `fetch.prune=true`.
 
 ## SSH
 

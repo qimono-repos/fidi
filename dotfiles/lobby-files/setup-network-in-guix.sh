@@ -7,7 +7,7 @@ set -Eeuo pipefail
 
 PROJECT="qimono-network"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_RAW="https://raw.githubusercontent.com/qimono-repos/dotfiles/main/lobby-files"
+REPO_RAW="https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/lobby-files"
 RUN_VERSION="v1.1.1"
 BOOT_LOG="/var/log/qimono/network-$(date -u +%Y%m%dT%H%M%SZ).log"
 FIRMWARE_MODE="${QIMONO_FIRMWARE:-auto}"

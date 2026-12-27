@@ -17,7 +17,7 @@ set -euo pipefail
 QIMONO_SRC="${QIMONO_SRC:-${HOME}/source/repos/qimono-repos}"
 REPO_DIR="${QIMONO_SRC}/dotfiles"
 REPO_URL="https://github.com/qimono-repos/dotfiles.git"
-BRANCH="${BRANCH:-main}"
+BRANCH="${BRANCH:-trunk}"
 
 ok()   { printf '  %-40s OK    %s\n' "$1" "$2"; }
 bad()  { printf '  %-40s MISS  %s\n' "$1" "$2"; }

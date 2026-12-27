@@ -246,7 +246,7 @@ From the **root** shell already inside
 workflow. First test channel bootstrapping and config evaluation only:
 
 ```sh
-git pull --ff-only origin main &&
+git pull --ff-only origin trunk &&
   QIMONO_PREFLIGHT_ONLY=1 bash ./install-guix.sh
 ```
 
@@ -281,7 +281,7 @@ Use these independent acceptance levels, in order:
    real Git `ls-remote` against Codeberg with redirects forbidden. This can
    verify the **URL is reachable from GitHub Actions**, but not that the
    installer Guix's embedded Git implementation can fetch it.
-2. **Live installer bootstrap:** `git pull --ff-only origin main`, then
+2. **Live installer bootstrap:** `git pull --ff-only origin trunk`, then
    `QIMONO_PREFLIGHT_ONLY=1 bash ./install-guix.sh`. A successful
    authenticated `guix pull` and `guix system build --dry-run` must finish
    **on vi-wendy itself**, before touching eMMC partitions.

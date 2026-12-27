@@ -7,7 +7,7 @@ set -Eeuo pipefail
 
 NAME="qimono-kde"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_RAW="https://raw.githubusercontent.com/qimono-repos/dotfiles/main/lobby-files"
+REPO_RAW="https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/lobby-files"
 STAGED="/tmp/qimono-kde-$$.scm"
 KEY="/tmp/qimono-kde-nonguix-key-$$.pub"
 LOG="/var/log/qimono/kde-$(date -u +%Y%m%dT%H%M%SZ).log"

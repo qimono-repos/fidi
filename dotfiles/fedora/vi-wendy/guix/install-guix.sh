@@ -6,7 +6,7 @@
 set -Eeuo pipefail
 
 VERSION=v1.2.0
-RAW=https://raw.githubusercontent.com/qimono-repos/dotfiles/main/fedora/vi-wendy/guix
+RAW=https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fedora/vi-wendy/guix
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG=/tmp/vi-wendy-config-$.scm
 CHANNEL=/tmp/vi-wendy-channels-$.scm

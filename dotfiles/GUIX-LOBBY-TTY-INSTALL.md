@@ -112,13 +112,13 @@ Fetch it directly into the mounted target:
 
 ```sh
 mkdir -p /mnt/etc
-curl -fL https://raw.githubusercontent.com/qimono-repos/dotfiles/main/lobby-files/config.scm -o /mnt/etc/config.scm
+curl -fL https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/lobby-files/config.scm -o /mnt/etc/config.scm
 ```
 
 If `curl` isn't installed in the live environment, use `wget`:
 
 ```sh
-wget -O /mnt/etc/config.scm https://raw.githubusercontent.com/qimono-repos/dotfiles/main/lobby-files/config.scm
+wget -O /mnt/etc/config.scm https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/lobby-files/config.scm
 ```
 
 Read the embedded version and change summary after every download:
@@ -179,7 +179,7 @@ The post-install implementation and versioned Guix System variants are under [`l
 From the logged-in `qi` account:
 
 ```sh
-wget -O setup-network-in-guix.sh https://raw.githubusercontent.com/qimono-repos/dotfiles/main/lobby-files/setup-network-in-guix.sh
+wget -O setup-network-in-guix.sh https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/lobby-files/setup-network-in-guix.sh
 bash setup-network-in-guix.sh
 ```
 
@@ -207,7 +207,7 @@ Then the optional Plasma and Bluetooth stage:
 bash "$HOME/qimono-dotfiles/lobby-files/install-kde-by.sh"
 ```
 
-For subsequent script/config updates, pull from `main` rather than downloading files individually:
+For subsequent script/config updates, pull from `trunk` rather than downloading files individually:
 
 ```sh
 guix shell git -- git -C "$HOME/qimono-dotfiles" pull --ff-only

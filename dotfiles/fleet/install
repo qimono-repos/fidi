@@ -2,7 +2,7 @@
 # Qimono fleet bootstrap — bash entrypoint (curl | sh).
 #
 #   curl -fsSL https://qimono.online/install | sh
-#   # (raw, pre-DNS):  curl -fsSL https://raw.githubusercontent.com/qimono-repos/dotfiles/main/fleet/install | sh
+#   # (raw, pre-DNS):  curl -fsSL https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install | sh
 #
 # Only Linux/macOS use this path. Windows uses fleet/install.ps1 (irm | iex).
 # This script is deliberately THIN: it detects the OS and dispatches to a
@@ -21,7 +21,7 @@ set -euo pipefail
 
 # ---- config ----------------------------------------------------------------
 REPO="qimono-repos/dotfiles"
-BRANCH="main"
+BRANCH="trunk"
 BASE_URL="https://raw.githubusercontent.com/${REPO}/${BRANCH}/fleet"
 TARBALL_URL="https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz"
 KIT_DIR="${HOME}/.qimono/fleet"

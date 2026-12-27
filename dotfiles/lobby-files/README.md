@@ -23,11 +23,11 @@ The inspector prints the last `guix-packages-base` build-log messages, relevant 
 If `guix shell git` itself fails because a substitute download stalls (for example `python-minimal-3.11.14`), bootstrap the repository as a GitHub source snapshot instead. This uses only the existing `wget` and `tar` commands; it does not invoke Guix's package installer:
 
 ```sh
-wget --tries=5 --timeout=60 -O /tmp/qimono-dotfiles-main.tar.gz \
-  https://github.com/qimono-repos/dotfiles/archive/refs/heads/main.tar.gz
-tar -tzf /tmp/qimono-dotfiles-main.tar.gz >/dev/null &&
+wget --tries=5 --timeout=60 -O /tmp/qimono-dotfiles-trunk.tar.gz \
+  https://github.com/qimono-repos/dotfiles/archive/refs/heads/trunk.tar.gz
+tar -tzf /tmp/qimono-dotfiles-trunk.tar.gz >/dev/null &&
   mkdir -p "$HOME/qimono-dotfiles" &&
-  tar -xzf /tmp/qimono-dotfiles-main.tar.gz --strip-components=1 -C "$HOME/qimono-dotfiles"
+  tar -xzf /tmp/qimono-dotfiles-trunk.tar.gz --strip-components=1 -C "$HOME/qimono-dotfiles"
 ```
 
 The resulting directory contains the same working-tree files but is not a Git checkout; updates require downloading another archive until Git is available. Do not retry package installation just to read a diagnostic script. The archive path provides an independent way to continue investigating the original `guix pull` SIGSEGV and unstable Guix substitutes.
@@ -51,7 +51,7 @@ That is a different build mode, not a guaranteed cure for SIGSEGV. The script re
 Run as `qi` while Ethernet is available:
 
 ```sh
-wget -O setup-network-in-guix.sh https://raw.githubusercontent.com/qimono-repos/dotfiles/main/lobby-files/setup-network-in-guix.sh
+wget -O setup-network-in-guix.sh https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/lobby-files/setup-network-in-guix.sh
 bash setup-network-in-guix.sh
 ```
 
@@ -91,7 +91,7 @@ guix shell git -- git clone --depth 1 https://github.com/qimono-repos/dotfiles.g
 cd "$HOME/qimono-dotfiles/lobby-files"
 ```
 
-For later iterations, fetch the newest scripts and Scheme configuration from main:
+For later iterations, fetch the newest scripts and Scheme configuration from trunk:
 
 ```sh
 guix shell git -- git -C "$HOME/qimono-dotfiles" pull --ff-only

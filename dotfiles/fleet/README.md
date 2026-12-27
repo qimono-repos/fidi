@@ -13,8 +13,8 @@ no package manager or git setup required (the "chicken-and-egg" solver).
 
 **Raw URLs before DNS is wired** (same files, served by GitHub):
 
-  https://raw.githubusercontent.com/qimono-repos/dotfiles/main/fleet/install
-  https://raw.githubusercontent.com/qimono-repos/dotfiles/main/fleet/install.ps1
+  https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install
+  https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install.ps1
 
 The bash entrypoint self-fetches the whole `fleet/` kit (via the repo tarball) to
 `~/.qimono/fleet` and runs the per-OS bootstrap — so the kit is on-disk for
@@ -89,7 +89,7 @@ redirect from the apex (or `www`) to GitHub. Two options:
 ```text
 qimono.online.  CNAME  qimono-repos.github.io
 ```
-Then create a `gh-pages` branch (or Pages from `main`) whose root has `install`
+Then create a `gh-pages` branch (or Pages from `trunk`) whose root has `install`
 and `install.ps1` — or put GitHub Pages behind the repo with a
 `_redirects`/301 to `raw.githubusercontent.com`. Apex CNAME requires your
 registrar to support **CNAME flattening / ALIAS** (most do; otherwise use `www`).
