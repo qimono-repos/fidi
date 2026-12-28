@@ -3,12 +3,11 @@
 - **Happens with:** Qiskit 2.6.0 on Linux x86_64, imported together with packages
   that load `libgomp` (Qiskit Aer 0.17.2, SciPy). Sometimes the message names
   `libgomp` instead of `_accelerate`: whichever loads last fails.
-- **Does not happen with:** Qiskit 2.5.2.
-- **Seen on:** Ubuntu with glibc 2.44 and Python from Guix, 2026-10-16.
-- **Status:** reproduced on our machine. Upstream is
-  [Qiskit/qiskit#17213](https://github.com/Qiskit/qiskit/issues/17213), planned for
-  2.6.1 when we last read it (page of 2026-10-21). Check there first: a newer
-  Qiskit may not need this.
+- **Does not happen with:** Qiskit 2.5.2, 2.6.1 or 2.6.3, in the same test.
+- **Seen on:** Ubuntu with glibc 2.44 and Python from Guix, 2026-10-16. Linux
+  container with glibc 2.39 and Python 3.12 from uv, 2026-12-28.
+- **Status:** reproduced, and gone in 2.6.1. Upstream issue:
+  [Qiskit/qiskit#17213](https://github.com/Qiskit/qiskit/issues/17213).
 
 ## Cause
 
@@ -18,21 +17,26 @@ of it in 2.5.2 and 1544 in 2.6.0, so the next library no longer fits.
 
 ## Fix
 
-Set the reserve before Python starts:
+Upgrade: `pip install -U "qiskit>=2.6.1"`.
+
+If you must stay on 2.6.0, set the reserve before Python starts:
 
 ```sh
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=65536
 ```
 
-Or stay on the version before it: `pip install "qiskit<2.6"`.
-
 ## Check
 
+With Qiskit Aer 0.17.2 and scikit-learn installed:
+
 ```sh
-python -c "import scipy, qiskit, qiskit_aer; print('ok')"
+python -c "import qiskit_aer, sklearn, qiskit; print('ok')"
 ```
 
-It fails with the error above without the variable, and prints `ok` with it.
+On 2.6.0 it fails, and with the variable it prints `ok`. On 2.6.1 it prints `ok`
+without the variable. **The import order matters:** on the same container, 2.6.0
+with SciPy and Aer in two other orders did not fail. So "it works for me" proves
+little here.
 
 ## What does not work, and why
 
@@ -49,5 +53,4 @@ It fails with the error above without the variable, and prints `ok` with it.
   journal entry P6.6 in `dotfiles/JOURNAL-P3-P5.md`.
 - The byte counts: [Qrisp #976](https://github.com/eclipse-qrisp/Qrisp/pull/976).
 
-SIGNED Claude Opus 5.6, from the journal of 2026-10-16, on 2026-12-28. The
-one-line `export` is the short form of our shim and was not run again for this page.
+SIGNED Claude Opus 5.6, from the journal of 2026-10-16, tested again on 2026-12-28.
