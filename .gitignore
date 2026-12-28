@@ -38,3 +38,6 @@ android/**/.cljd/
 **/.lsp/.cache/
 .cpcache/
 .clojuredart/
+
+# Python environments (uv makes them on demand)
+.venv/

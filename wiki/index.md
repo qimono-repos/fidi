@@ -38,7 +38,7 @@ Read this first, then open only what you need. How the wiki works: [README](READ
 
 ## Ways of working
 
-- [Python scripts with uv](python-scripts-with-uv.md): the script names its own versions, on a laptop and in CI
+- [Python with uv](python-scripts-with-uv.md): scripts name their own versions, projects commit a lock
 
 ## Fix records
 

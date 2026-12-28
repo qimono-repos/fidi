@@ -19,3 +19,4 @@ links from docs/ to wiki/. Added watch-debug-live-reload to the index.
 
 - 2026-12-28: first fix record (`fixes/qiskit-2.6-static-tls.md`), and the README explains why there is no QUANTUM-READY.md yet.
 - 2026-12-28: the Iron Pair README became linked notes: `iron-pair`, `looking-sideways`, `one-qubit-per-iron`, `python-scripts-with-uv`.
+- 2026-12-28: ARANGXU runs with uv and a committed `uv.lock`; `python-scripts-with-uv` covers projects too.

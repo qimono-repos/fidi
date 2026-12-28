@@ -32,5 +32,5 @@ watch are the numbers of the circuit. The circuits are drawn in the
 
 - [Looking sideways](looking-sideways.md): why the two pairs differ in the last column.
 - [One qubit for each iron](one-qubit-per-iron.md): where the idea comes from, FeMoco.
-- [Python scripts with uv](python-scripts-with-uv.md): why one command is enough to run it.
+- [Python with uv](python-scripts-with-uv.md): why one command is enough to run it.
 - [Live reload](watch-debug-live-reload.md): how to put a new number on your wrist.
