@@ -1,4 +1,4 @@
-# Python scripts with uv
+# Python with uv
 
 A script that needs packages says so itself, in a comment at the top
 ([inline script metadata](https://docs.astral.sh/uv/guides/scripts/)):
@@ -30,6 +30,12 @@ the version in a comment. uv finds or downloads the Python that the script asks 
 
 The metadata pins Qiskit. The packages Qiskit brings are resolved on each run;
 `uv lock --script` pins those too, when a result depends on them.
+
+## A project with a pyproject.toml
+
+[ARANGXU](../arangxu/README.md) commits `uv.lock`: exact versions and hashes, for every
+platform. CI runs `uv run --locked`, which fails when the lock and `pyproject.toml` disagree.
+To change a version, edit `pyproject.toml`, run `uv lock`, and commit both.
 
 ## Follow the trail
 

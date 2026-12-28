@@ -76,14 +76,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.12"
-      - name: Install NumPy and SciPy
-        run: python -m pip install numpy scipy
+          version: "0.13.12"
+      # --locked: fail if arangxu/uv.lock does not match arangxu/pyproject.toml
       - name: Unit tests
         working-directory: arangxu
-        run: python -m unittest discover -s tests -v
+        run: uv run --locked --python 3.12 python -m unittest discover -s tests -v
 
   sq-pqc:
     name: Post-quantum sq smoke test (OpenSSL 3.5 backend)

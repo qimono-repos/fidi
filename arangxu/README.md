@@ -29,11 +29,10 @@ it stays verifiable after a cryptographically relevant quantum computer exists.
 ## Try it (M1)
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e .   # or: guix shell -m manifest.scm
-.venv/bin/arangxu chem h2 --bond 0.735 --solver all
-.venv/bin/arangxu chem h2 --shots 20000                # finite-shot estimate with standard error
-.venv/bin/arangxu chem scan h2                          # dissociation curve, HF vs exact vs VQE
-python3 -m unittest discover -s tests -v
+uv run arangxu chem h2 --bond 0.735 --solver all       # on Guix: guix shell -m manifest.scm
+uv run arangxu chem h2 --shots 20000                   # finite-shot estimate with standard error
+uv run arangxu chem scan h2                            # dissociation curve, HF vs exact vs VQE
+uv run python -m unittest discover -s tests -v
 ```
 
 ## Why one product

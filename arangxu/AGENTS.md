@@ -59,9 +59,10 @@ disagree, stop and report the conflict instead of choosing silently.
 - Guix fleet: `guix shell -m manifest.scm` gives Python, NumPy and SciPy built
   by Guix. Do not install NumPy or SciPy wheels with pip on Guix; do not export
   `LD_LIBRARY_PATH=$GUIX_PROFILE/lib`; do not hard-code `/gnu/store` paths.
-- Other systems: a virtual environment with `pip install -e .` or `uv` is fine.
+- Other systems: `uv run <command>`. Versions are in `uv.lock`; after changing
+  `pyproject.toml`, run `uv lock` and commit both.
 - Tests use the standard library `unittest`:
-  `python3 -m unittest discover -s tests -v`
+  `uv run python -m unittest discover -s tests -v` (on Guix, `python3 -m unittest ...`)
 - Post-quantum steps need OpenSSL >= 3.5 (`openssl version`) and, for RFC 9980,
   Sequoia `sq`/`sqv` built with an OpenSSL >= 3.5 backend.
 
