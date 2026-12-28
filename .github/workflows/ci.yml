@@ -60,6 +60,17 @@ jobs:
       - name: Tests
         run: BB=/usr/local/bin/bb bb tests/test-watch-skill.clj
 
+  iron-pair:
+    name: Iron Pair, the watch shows what Qiskit gives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install qiskit==2.6.3
+      - run: python lab/iron-pair/iron_pair.py --check
+
   arangxu:
     name: ARANGXU unit tests
     runs-on: ubuntu-latest

@@ -1,6 +1,7 @@
 (ns qimono.baza
   (:require ["package:flutter/material.dart" :as m]
-            [cljd.flutter :as f]))
+            [cljd.flutter :as f]
+            [qimono.iron-pair :as iron-pair]))
 
 (defn main []
   (f/run
@@ -10,7 +11,8 @@
    .home
    (m/Scaffold .backgroundColor m.Colors/black)
    .body
-   m/Center
-   (m/Text "Say Hello to Qimono"
-           .textAlign m/TextAlign.center
-           .style (m/TextStyle .color m.Colors/white .fontSize 20.0))))
+   ;; tap the greeting to see the Iron Pair
+   (iron-pair/screen
+    (m/Text "Say Hello to Qimono"
+            .textAlign m/TextAlign.center
+            .style (m/TextStyle .color m.Colors/white .fontSize 20.0)))))
