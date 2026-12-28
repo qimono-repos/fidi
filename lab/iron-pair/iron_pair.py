@@ -1,9 +1,15 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["qiskit==2.6.3"]
+# ///
 """The Iron Pair: two spins that prefer to point in opposite ways, in Qiskit.
 
 A toy model inspired by the iron atoms of FeMoco. Each iron becomes one qubit; the energy is S1.S2, lowest when the spins are opposite.
 
-    uv run --with qiskit==2.6.3 python lab/iron-pair/iron_pair.py          # write the watch's data
-    uv run --with qiskit==2.6.3 python lab/iron-pair/iron_pair.py --check  # the file still matches?
+    uv run lab/iron-pair/iron_pair.py          # write the watch's data
+    uv run lab/iron-pair/iron_pair.py --check  # the file still matches?
+
+The idea, in words: wiki/iron-pair.md
 """
 import sys
 from pathlib import Path
@@ -20,7 +26,15 @@ ENERGY = SparsePauliOp.from_list([("XX", 0.25), ("YY", 0.25), ("ZZ", 0.25)])  # 
 
 
 def quantum_pair():
-    """(|01> - |10>) / sqrt(2), up to a global sign. The minus is the relative phase."""
+    """Two spins that always disagree: (|01> - |10>) / sqrt(2), up to a global sign.
+
+    q0: ---[X]---[H]---o---
+                       |
+    q1: ---[X]--------(+)--
+
+    [X] flips a qubit, [H] puts it in superposition, and o--(+) is the CNOT that ties them.
+    The minus is the relative phase.
+    """
     qc = QuantumCircuit(2)
     qc.x([0, 1])
     qc.h(0)
@@ -29,13 +43,23 @@ def quantum_pair():
 
 
 def ordinary_pair():
-    """One up, one down, and nothing shared between them."""
+    """One up, one down, and nothing shared between them.
+
+    q0: ---[X]---
+    q1: ---------
+    """
     qc = QuantumCircuit(2)
     qc.x(0)
     return qc
 
 
 def percent_opposite(pair, sideways):
+    """How often the two spins come out opposite, in percent. M measures.
+
+    looking up:             looking sideways:
+    q0: ---[pair]---[M]     q0: ---[pair]---[H]---[M]
+    q1: ---[pair]---[M]     q1: ---[pair]---[H]---[M]
+    """
     qc = pair()
     if sideways:
         qc.h([0, 1])  # turn both spins, so that measuring asks about "sideways"

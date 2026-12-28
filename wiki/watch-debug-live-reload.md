@@ -86,7 +86,7 @@ flutter run -d <watch-ip>:<connect-port>
 
 `clojure -M:cljd compile` writes Dart under `lib/cljd-out/` (gitignored).
 `flutter run` builds the debug APK, installs it, and stays attached. Success
-is **Say Hello to Qimono** in white on black, and a line
+is **Tap to read the Iron Pair** in white on black, and a line
 `Syncing files to device SM R920`.
 
 One command does the compile, the run, and the reload on save:
@@ -103,12 +103,12 @@ Use it when you want the next edit to reload by itself.
 Edit the string in `baza/src/qimono/baza.cljd`:
 
 ```clojure
-(m/Text "Say Hello to Qimono"
+(m/Text "Tap to read\nthe Iron Pair"
 ```
 
-On 2026-12-23 that string became `Say Hello to Qimono, live`. The person
-read the new line on the watch. The committed source is back to
-`Say Hello to Qimono`. Put your test words here, then put the greeting back.
+On 2026-12-23 the string was `Say Hello to Qimono`. It became
+`Say Hello to Qimono, live`, and the person read the new line on the watch.
+Put your test words here, then put the committed text back.
 
 If you started `flutter run` yourself, the running process does not watch
 the Clojure file. After the edit:

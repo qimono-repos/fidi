@@ -1,6 +1,6 @@
 (ns qimono.iron-pair
   "Shows the Iron Pair on the watch. The numbers come from Qiskit: see
-  lab/iron-pair. The circuit runs on a computer and the watch displays the result."
+  wiki/iron-pair.md. The circuit runs on a computer and the watch displays the result."
   (:require ["package:flutter/material.dart" :as m]
             [cljd.flutter :as f]
             [qimono.iron-pair-data :as data]))

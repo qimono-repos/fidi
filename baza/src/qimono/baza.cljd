@@ -11,8 +11,8 @@
    .home
    (m/Scaffold .backgroundColor m.Colors/black)
    .body
-   ;; tap the greeting to see the Iron Pair
+   ;; a tap opens the Iron Pair: wiki/iron-pair.md
    (iron-pair/screen
-    (m/Text "Say Hello to Qimono"
+    (m/Text "Tap to read\nthe Iron Pair"
             .textAlign m/TextAlign.center
             .style (m/TextStyle .color m.Colors/white .fontSize 20.0)))))
