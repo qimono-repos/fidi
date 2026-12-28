@@ -60,6 +60,17 @@ jobs:
       - name: Tests
         run: BB=/usr/local/bin/bb bb tests/test-watch-skill.clj
 
+  iron-pair:
+    name: Iron Pair, the watch shows what Qiskit gives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      # The script names its own Python and Qiskit versions (wiki/python-scripts-with-uv.md)
+      - run: uv run lab/iron-pair/iron_pair.py --check
+
   arangxu:
     name: ARANGXU unit tests
     runs-on: ubuntu-latest

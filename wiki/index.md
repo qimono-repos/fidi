@@ -30,6 +30,16 @@ Read this first, then open only what you need. How the wiki works: [README](READ
 
 - [watch-connect](../skills/watch-connect/SKILL.md): connect a watch, with a person as your hands
 
+## Quantum on the watch
+
+- [The Iron Pair](iron-pair.md): a Qiskit result on a watch, what you see and how to run it
+- [Looking sideways](looking-sideways.md): how a Hadamard before measuring reveals the relative phase
+- [One qubit for each iron](one-qubit-per-iron.md): the simplification behind the Iron Pair
+
+## Ways of working
+
+- [Python scripts with uv](python-scripts-with-uv.md): the script names its own versions, on a laptop and in CI
+
 ## Fix records
 
 - [Fix records](fixes/index.md): errors we met, with the cause, the fix and a check

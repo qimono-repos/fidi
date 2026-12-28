@@ -87,7 +87,7 @@ Shell first: `cd android && nix develop` (on the ARM laptop: `qdev`).
    clojure -M:cljd flutter -d <watch-ip>:<connect-port>
 
 2. Live reload: change the string in baza/src/qimono/baza.cljd,
-   (m/Text \"Say Hello to Qimono\" ...). After a hand-started `flutter run`,
+   (m/Text \"Tap to read...\" ...). After a hand-started `flutter run`,
    compile again and press r (hot reload) or R (hot restart).
 
 3. VS Code, from inside the shell, in baza/:

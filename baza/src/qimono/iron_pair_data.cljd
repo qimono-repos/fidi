@@ -1,0 +1,9 @@
+;; Written by lab/iron-pair/iron_pair.py.
+;; Qiskit 2.6.3, simulator, 1000 shots per screen, seed 28.
+(ns qimono.iron-pair-data)
+
+(def screens
+  [{:pair "Quantum pair" :look "up" :percent 100}
+   {:pair "Quantum pair" :look "sideways" :percent 100}
+   {:pair "Ordinary pair" :look "up" :percent 100}
+   {:pair "Ordinary pair" :look "sideways" :percent 48}])

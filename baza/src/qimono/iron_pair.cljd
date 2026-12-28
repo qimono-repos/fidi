@@ -1,0 +1,48 @@
+(ns qimono.iron-pair
+  "Shows the Iron Pair on the watch. The numbers come from Qiskit: see
+  wiki/iron-pair.md. The circuit runs on a computer and the watch displays the result."
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]
+            [qimono.iron-pair-data :as data]))
+
+;; 0 is the greeting, then one step for each screen. A tap moves to the next.
+(def step (atom 0))
+
+(defn next-step [n]
+  (if (< n (count data/screens)) (inc n) 0))
+
+(defn line [text size color]
+  (m/Text text
+          .textAlign m/TextAlign.center
+          .style (m/TextStyle .color color .fontSize size)))
+
+(defn arrows [look percent]
+  (let [[left right] (cond
+                       (= look "up") [m/Icons.arrow_upward m/Icons.arrow_downward]
+                       (= percent 100) [m/Icons.arrow_back m/Icons.arrow_forward]
+                       ;; no agreement between them: each one points anywhere
+                       :else [m/Icons.swap_horiz m/Icons.swap_horiz])]
+    (m/Row
+     .mainAxisAlignment m/MainAxisAlignment.center
+     .children [(m/Icon left .size 48.0 .color m/Colors.deepOrangeAccent)
+                (m/SizedBox .width 12.0)
+                (m/Icon right .size 48.0 .color m/Colors.tealAccent)])))
+
+(defn result [{:keys [pair look percent]}]
+  (m/Column
+   .mainAxisAlignment m/MainAxisAlignment.center
+   .children [(line pair 14.0 m/Colors.white70)
+              (arrows look percent)
+              (line (str percent "%") 32.0 m/Colors.white)
+              (line (str "opposite, " look) 14.0 m/Colors.white70)]))
+
+(defn screen [greeting]
+  (f/widget
+   (m/GestureDetector
+    .behavior m/HitTestBehavior.opaque
+    .onTap (fn [] (swap! step next-step) nil))
+   m/Center
+   :watch [n step]
+   (if (zero? n)
+     greeting
+     (result (nth data/screens (dec n))))))
