@@ -5,8 +5,8 @@ fertilizer, has seven iron atoms. Each one behaves like a small magnet, and
 neighbours prefer to point in opposite ways. This is the smallest version of that
 disagreement: two spins, two qubits.
 
-**It is a toy inspired by FeMoco, not a simulation of FeMoco.** The circuit runs on a
-simulator on your computer. The watch shows the result; it does not run the circuit.
+It is a toy model inspired by FeMoco. The circuit runs on the Qiskit simulator on your
+computer, and the watch shows the result.
 
 ## What you see
 

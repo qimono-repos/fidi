@@ -1,4 +1,4 @@
-;; Written by lab/iron-pair/iron_pair.py, not by hand.
+;; Written by lab/iron-pair/iron_pair.py.
 ;; Qiskit 2.6.3, simulator, 1000 shots per screen, seed 28.
 (ns qimono.iron-pair-data)
 

@@ -1,7 +1,6 @@
 """The Iron Pair: two spins that prefer to point in opposite ways, in Qiskit.
 
-A toy inspired by the iron atoms of FeMoco, not a simulation of FeMoco. Each iron
-becomes one qubit; the energy is S1.S2, lowest when the spins are opposite.
+A toy model inspired by the iron atoms of FeMoco. Each iron becomes one qubit; the energy is S1.S2, lowest when the spins are opposite.
 
     uv run --with qiskit==2.6.3 python lab/iron-pair/iron_pair.py          # write the watch's data
     uv run --with qiskit==2.6.3 python lab/iron-pair/iron_pair.py --check  # the file still matches?
@@ -57,7 +56,7 @@ def screens():
 
 def as_cljd(rows):
     body = "\n   ".join(f'{{:pair "{n}" :look "{l}" :percent {p}}}' for n, l, p in rows)
-    return (";; Written by lab/iron-pair/iron_pair.py, not by hand.\n"
+    return (";; Written by lab/iron-pair/iron_pair.py.\n"
             f";; Qiskit {qiskit.__version__}, simulator, {SHOTS} shots per screen, seed {SEED}.\n"
             "(ns qimono.iron-pair-data)\n\n"
             f"(def screens\n  [{body}])\n")
