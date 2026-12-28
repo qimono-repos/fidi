@@ -86,6 +86,6 @@ Work is tracked in Linear, team QIM, initiative FIDI (policy P13).
 
 - Agent commits use the author `Claude_at_Qimono <claude@qimono.vip>` unless the human committing says otherwise.
 - Dev shell with every test dependency: `guix shell -m manifest.scm` (Guile, guile-json, NumPy, SciPy, Rust, and the inputs to build a post-quantum `sq`; the file says how, until `sequoia-sq-pqc` is in the channel).
-- Tests: `cd rust && cargo test` (Rust workspace, offline TLS servers), `guile -L guile tests/test-mcp.scm`, `guile -L guile tests/sq-pqc-smoke.scm` (needs a PQ-capable sq) and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
+- Tests: `bash tests/test-fleet-install.sh` (fleet installer, offline), `cd rust && cargo test` (Rust workspace, offline TLS servers), `guile -L guile tests/test-mcp.scm`, `guile -L guile tests/sq-pqc-smoke.scm` (needs a PQ-capable sq) and, for ARANGXU, `cd arangxu && python3 -m unittest discover -s tests`.
 - Report exactly what ran. Say plainly what could not be verified (for example Guix package definitions when no `guix` is available).
 - Finish substantial work with a HANDOFF block (Task, Completed, Files changed, Commands run and results, Decisions, Open questions, Next step), written into a new session file in `wiki/journal/` named by the session's start time (`YYYY-MM-DDTHHMM-topic.md`, Paramaribo time; rules in `wiki/journal/README.md`).

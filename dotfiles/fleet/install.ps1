@@ -6,7 +6,7 @@ Usage (PowerShell, no WSL):
   # raw pre-DNS:
   irm https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install.ps1 | iex
 
-Only Windows uses this path; Linux/macOS use fleet/install (curl | sh).
+Only Windows uses this path; Linux/macOS use fleet/install (curl | bash).
 This is deliberately THIN: it downloads the fleet kit tarball, extracts it
 to $HOME\.qimono\fleet, and runs winget.ps1.
 #>

@@ -61,6 +61,18 @@ jobs:
         working-directory: arangxu
         run: python -m unittest discover -s tests -v
 
+  fleet-install:
+    name: Fleet installer (pins, tampering, cut downloads)
+    strategy:
+      matrix:
+        # macOS because /bin/bash there is 3.2, which is what users have.
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Offline tests
+        run: PATH="/bin:/usr/bin:$PATH" bash tests/test-fleet-install.sh
+
   sq-pqc:
     name: Post-quantum sq smoke test (OpenSSL 3.5 backend)
     runs-on: ubuntu-latest
