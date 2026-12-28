@@ -7,3 +7,4 @@ the reason is in [Experience is scarce](https://github.com/qimono-repos/fundamen
 - [Qiskit 2.6: cannot allocate memory in static TLS block](qiskit-2.6-static-tls.md)
 - [Qiskit 1.0 and later: installed in an invalid environment](qiskit-1-invalid-environment.md)
 - [Old Qiskit code: cannot import name 'execute', 'Aer' and others](qiskit-old-code.md)
+- [ClojureDart: compile hangs with Dart 3.14 (Flutter 3.50)](clojuredart-dart-3.14-hangs.md)

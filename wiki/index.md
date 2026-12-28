@@ -26,6 +26,10 @@ Read this first, then open only what you need. How the wiki works: [README](READ
 - [Windows laptop: Arch Linux on WSL2 with Nix and Guix](wsl-arch-setup.md)
 - [Pair the watch, debug, and reload a text change](watch-debug-live-reload.md)
 
+## Skills for agents
+
+- [watch-connect](../skills/watch-connect/SKILL.md): connect a watch, with a person as your hands
+
 ## Fix records
 
 - [Fix records](fixes/index.md): errors we met, with the cause, the fix and a check

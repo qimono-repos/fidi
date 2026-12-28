@@ -105,7 +105,9 @@ Another machine installed the app last? `adb uninstall com.example.cljd_baza` fi
    adb connect <watch-ip>:<connect-port>
    adb devices -l
 
-Pairing port and connect port are different numbers. Same Wi-Fi is not enough: the two must reach each other (a phone hotspot works). `offline`: turn Wireless debugging off and on, then `adb disconnect <ip>:<port>`."))
+Pairing port and connect port are different numbers. Same Wi-Fi is not enough: the two must reach each other (a phone hotspot works). `offline`: turn Wireless debugging off and on, then `adb disconnect <ip>:<port>`.
+
+It does not connect? Follow skills/watch-connect/SKILL.md: its program finds the cause and gives one next step."))
 
     ((id . "quantum-ready")
      (title . "Check whether the suite is quantum-ready")

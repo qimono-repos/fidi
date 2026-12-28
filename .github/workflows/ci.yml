@@ -47,6 +47,19 @@ jobs:
           name: fidi-check-report
           path: check.json
 
+  watch-skill:
+    name: Watch skill, every state with a simulated adb
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Babashka, hash pinned
+        run: |
+          curl -fsSL -o bb.tgz https://github.com/babashka/babashka/releases/download/v1.12.215/babashka-1.12.215-linux-amd64-static.tar.gz
+          echo "b1b975a54bff97d2ec1b0d712b34368d6add00bf5d3ca56fb2fa5f8f88526d45  bb.tgz" | sha256sum -c
+          sudo tar -xzf bb.tgz -C /usr/local/bin bb
+      - name: Tests
+        run: BB=/usr/local/bin/bb bb tests/test-watch-skill.clj
+
   arangxu:
     name: ARANGXU unit tests
     runs-on: ubuntu-latest
