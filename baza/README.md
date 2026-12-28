@@ -1,17 +1,14 @@
-# cljd_baza
+# baza
 
-A new Flutter project.
+*Baza* is Esperanto for "basic". It is the smallest ClojureDart app that proves our
+watch path: it starts on a real Wear OS watch and shows **Say Hello to Qimono**.
+ZUMI is built on what we learn here.
 
-## Getting Started
+- **Code:** one file, [`src/qimono/baza.cljd`](src/qimono/baza.cljd).
+- **From zero to the watch:** [bootstrap](../wiki/bootstrap-clojuredart.md).
+- **Change a text and see it on the watch:** [live reload](../wiki/watch-debug-live-reload.md).
+- **The watch does not connect:** [watch-connect skill](../skills/watch-connect/SKILL.md).
+- **The compile hangs:** [ClojureDart and Dart 3.14](../wiki/fixes/clojuredart-dart-3.14-hangs.md).
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Seen running on a Galaxy Watch5 Pro. No emulators: a change counts when somebody
+reads it on a watch.
