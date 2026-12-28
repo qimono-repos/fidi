@@ -76,6 +76,14 @@ FIDI also exposes this capability through an MCP server, allowing users and AI a
 > been generated yet and no release has been signed, so `fidi check` answers
 > "Not yet" with the reasons. See [wiki/plan.md](wiki/plan.md).
 
+### Where is QUANTUM-READY.md?
+
+It does not exist yet, and that is the honest answer. A program writes that file,
+never a person, and only for a release that passes its ML-DSA signature check. If
+the file is here, the check passed. PROXORA has the first generator
+(`packaging/write-quantum-ready.sh`); FIDI gets its own with `fidi verify`
+([QIM-60](https://linear.app/qimono-workspace/issue/QIM-60)).
+
 ## About the name
 
 FIDI takes its name from the Esperanto verb **fidi**, meaning **to trust**, **to rely on**, or **to have confidence in**.
