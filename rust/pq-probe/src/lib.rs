@@ -15,6 +15,35 @@
 //! - `classical`: the server answered but refused a post-quantum-only offer;
 //! - `down`: no TCP connection, a timeout, or a broken handshake. Not a
 //!   verdict about the server.
+//!
+//! # How a verdict is reached
+//!
+//! ```text
+//! client                                   server
+//!   |---- ClientHello, one group: ML-KEM ---->|
+//!   |<--- ServerHello with that group --------|  Status::Pq
+//!   |<--- alert: handshake_failure -----------|  Status::Classical
+//!   |          (silence, reset)               |  Status::Down
+//! ```
+//!
+//! # Examples
+//!
+//! Probe one host. This needs the network, so it is compiled and not run:
+//!
+//! ```no_run
+//! use fidi_pq_probe::{probe, Mode, Status};
+//! use std::time::Duration;
+//!
+//! # fn main() -> Result<(), fidi_pq_probe::FatalError> {
+//! let result = probe("qimono.online", Mode::Hybrid, Duration::from_secs(10), None)?;
+//! if result.status == Status::Pq {
+//!     println!("{} speaks {}", result.host, result.group);
+//! }
+//! # Ok(())
+//! # }
+//! ```
+
+#![warn(missing_docs)]
 
 use std::fmt;
 use std::io::{self, Write};
@@ -41,6 +70,7 @@ pub enum Mode {
 }
 
 impl Mode {
+    /// The one key exchange group this mode offers, as rustls knows it.
     pub fn group(self) -> &'static dyn SupportedKxGroup {
         match self {
             Mode::Hybrid => aws_lc_rs::kx_group::X25519MLKEM768,
@@ -48,6 +78,7 @@ impl Mode {
         }
     }
 
+    /// The group's name as TLS writes it, for example `X25519MLKEM768`.
     pub fn group_name(self) -> &'static str {
         match self {
             Mode::Hybrid => "X25519MLKEM768",
@@ -55,6 +86,9 @@ impl Mode {
         }
     }
 
+    /// The mode's name on the command line and in the reports.
+    ///
+    /// [`Mode::parse`] reads it back.
     pub fn as_str(self) -> &'static str {
         match self {
             Mode::Hybrid => "hybrid",
@@ -62,6 +96,16 @@ impl Mode {
         }
     }
 
+    /// Reads a mode from its name. Any other text gives `None`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use fidi_pq_probe::Mode;
+    ///
+    /// assert_eq!(Mode::parse("pure"), Some(Mode::Pure));
+    /// assert_eq!(Mode::parse("classical"), None);
+    /// ```
     pub fn parse(s: &str) -> Option<Mode> {
         match s {
             "hybrid" => Some(Mode::Hybrid),
@@ -80,10 +124,14 @@ impl Mode {
     }
 }
 
+/// The verdict about one host.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
+    /// The server negotiated the post-quantum group. It goes on the whitelist.
     Pq,
+    /// The server answered, and refused an offer without classical groups.
     Classical,
+    /// Nothing to judge: no connection, a timeout, or a broken handshake.
     Down,
 }
 
@@ -100,14 +148,19 @@ impl fmt::Display for Status {
 /// One probed host. The first five fields match the Guile probe's CSV.
 #[derive(Clone, Debug)]
 pub struct ProbeResult {
+    /// The entry from the hosts file, with its port if it had one.
     pub host: String,
+    /// The verdict.
     pub status: Status,
     /// Negotiated key exchange group, empty unless `Pq`.
     pub group: String,
     /// TLS 1.3 CertificateVerify scheme (authentication), empty unless known.
     pub signature: String,
+    /// Why the host did not pass, in words. Empty when it passed.
     pub detail: String,
+    /// The offer that was made.
     pub mode: Mode,
+    /// Milliseconds from connecting to a finished handshake, for hosts that passed.
     pub handshake_ms: Option<u128>,
     /// "valid" if the chain verifies against the Mozilla roots, else the reason.
     pub cert_check: String,
@@ -116,8 +169,11 @@ pub struct ProbeResult {
 /// Errors that stop the whole run (fail fast), as opposed to a host result.
 #[derive(Debug)]
 pub enum FatalError {
+    /// The program was called or configured wrongly.
     Usage(String),
+    /// This build cannot offer the post-quantum group, so no verdict would be true.
     NoPostQuantum(String),
+    /// A file or directory could not be read or written.
     Io(io::Error),
 }
 
@@ -138,8 +194,26 @@ impl From<io::Error> for FatalError {
 }
 
 /// A crypto provider whose ONLY key exchange group is `mode`'s group.
-/// Fails if the group cannot be used for TLS 1.3 (never report every host as
-/// classical because the client itself is broken).
+///
+/// This is where "never fall back" is enforced: a group that is not in the
+/// list cannot be negotiated.
+///
+/// # Errors
+///
+/// [`FatalError::NoPostQuantum`] if the group cannot be used for TLS 1.3. The
+/// run must stop then, or a broken client would report every host as classical.
+///
+/// # Examples
+///
+/// ```
+/// use fidi_pq_probe::{pq_only_provider, Mode};
+///
+/// # fn main() -> Result<(), fidi_pq_probe::FatalError> {
+/// let provider = pq_only_provider(Mode::Pure)?;
+/// assert_eq!(provider.kx_groups.len(), 1);
+/// # Ok(())
+/// # }
+/// ```
 pub fn pq_only_provider(mode: Mode) -> Result<CryptoProvider, FatalError> {
     let group = mode.group();
     if !group.usable_for_version(rustls::ProtocolVersion::TLSv1_3) {
@@ -223,7 +297,16 @@ impl ServerCertVerifier for RecordingVerifier {
     }
 }
 
-/// Split "host" or "host:port" (port defaults to 443).
+/// Splits `host` or `host:port`. The port is 443 when none is given.
+///
+/// # Examples
+///
+/// ```
+/// use fidi_pq_probe::split_host_port;
+///
+/// assert_eq!(split_host_port("qimono.online"), ("qimono.online".to_string(), 443));
+/// assert_eq!(split_host_port("localhost:8443"), ("localhost".to_string(), 8443));
+/// ```
 pub fn split_host_port(entry: &str) -> (String, u16) {
     if let Some((h, p)) = entry.rsplit_once(':') {
         if let Ok(port) = p.parse::<u16>() {
@@ -233,7 +316,17 @@ pub fn split_host_port(entry: &str) -> (String, u16) {
     (entry.to_string(), 443)
 }
 
-/// One host per line, `#` starts a comment, blank lines ignored.
+/// Reads a hosts file: one host per line, `#` starts a comment, blank lines
+/// are ignored.
+///
+/// # Examples
+///
+/// ```
+/// use fidi_pq_probe::parse_hosts;
+///
+/// let hosts = parse_hosts("# ours\nqimono.online\n\ngithub.com  # code\n");
+/// assert_eq!(hosts, ["qimono.online", "github.com"]);
+/// ```
 pub fn parse_hosts(text: &str) -> Vec<String> {
     text.lines()
         .map(|l| l.split('#').next().unwrap_or("").trim())
@@ -293,7 +386,18 @@ fn connect(host: &str, port: u16, timeout: Duration) -> io::Result<TcpStream> {
     Err(last)
 }
 
-/// Probe one host. Never panics on network trouble; returns `Down` instead.
+/// Probes one host with an offer that holds only `mode`'s group.
+///
+/// Network trouble is a result, [`Status::Down`], and never an error. Pass
+/// `roots` to check certificates against your own authorities, or `None` for
+/// Mozilla's. A bad certificate is recorded in
+/// [`cert_check`](ProbeResult::cert_check) and does not change the verdict,
+/// which is about the key exchange.
+///
+/// # Errors
+///
+/// - [`FatalError::NoPostQuantum`] if this build cannot make the offer.
+/// - [`FatalError::Usage`] if `roots` is empty, so no verifier can be built.
 pub fn probe(
     entry: &str,
     mode: Mode,
@@ -396,6 +500,7 @@ pub fn probe(
     Ok(result)
 }
 
+/// The first line of the CSV file, matching [`csv_line`].
 pub const CSV_HEADER: &str =
     "host,status,group,signature,detail,tested_at,mode,handshake_ms,cert_check";
 
@@ -407,6 +512,8 @@ fn csv_escape(s: &str) -> String {
     }
 }
 
+/// One result as a CSV line, without the line break.
+///
 /// The first six columns are exactly the Guile probe's CSV; the rest are new.
 pub fn csv_line(r: &ProbeResult, stamp: &str) -> String {
     [
@@ -492,7 +599,19 @@ pub fn whitelist_markdown(results: &[ProbeResult], mode: Mode, stamp: &str) -> S
     s
 }
 
-/// UTC timestamp like 2026-12-13T22:15:00Z, without a date crate.
+/// UTC timestamp like `2026-12-13T22:15:00Z`, without a date crate.
+///
+/// A time before 1970 gives the first second of 1970.
+///
+/// # Examples
+///
+/// ```
+/// use fidi_pq_probe::utc_stamp;
+/// use std::time::{Duration, UNIX_EPOCH};
+///
+/// let one_day = Duration::from_secs(86_400);
+/// assert_eq!(utc_stamp(UNIX_EPOCH + one_day), "1970-01-02T00:00:00Z");
+/// ```
 pub fn utc_stamp(t: SystemTime) -> String {
     let secs = t
         .duration_since(UNIX_EPOCH)
@@ -540,8 +659,17 @@ pub fn status_code(s: Status) -> u8 {
     }
 }
 
-/// Escape a label value: backslash, double quote and newline, as the
-/// exposition format requires.
+/// Escapes a label value: backslash, double quote and newline, as the
+/// exposition format requires. Without it, a strange host name could break
+/// the whole file.
+///
+/// # Examples
+///
+/// ```
+/// use fidi_pq_probe::prom_label;
+///
+/// assert_eq!(prom_label(r#"say "hi""#), r#"say \"hi\""#);
+/// ```
 pub fn prom_label(v: &str) -> String {
     v.replace('\\', "\\\\")
         .replace('"', "\\\"")
@@ -613,9 +741,14 @@ pub fn prometheus_text(runs: &[(Mode, Vec<ProbeResult>)], unix_secs: u64) -> Str
     s
 }
 
-/// Write `PROM_FILE` into `dir` atomically: write a temporary file, then
-/// rename. node_exporter may read the directory at any moment and must
-/// never see half a file.
+/// Writes [`PROM_FILE`] into `dir` atomically and returns its path.
+///
+/// It writes a temporary file, then renames it: node_exporter may read the
+/// directory at any moment and must never see half a file.
+///
+/// # Errors
+///
+/// [`FatalError::Io`] if `dir` cannot be created or the file cannot be written.
 pub fn write_prometheus_file(
     dir: &std::path::Path,
     runs: &[(Mode, Vec<ProbeResult>)],
@@ -632,7 +765,15 @@ pub fn write_prometheus_file(
     Ok(dst)
 }
 
-/// Probe every host and write the CSV and Markdown files into `out_dir`.
+/// Probes every host and writes the CSV and Markdown files into `out_dir`.
+///
+/// Prints one line for each host as it goes. The file names come from
+/// [`Mode::file_stem`].
+///
+/// # Errors
+///
+/// - Any error of [`probe`], which stops the run at that host.
+/// - [`FatalError::Io`] if the files cannot be written.
 pub fn run(
     hosts: &[String],
     mode: Mode,
