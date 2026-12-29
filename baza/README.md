@@ -11,5 +11,8 @@ ZUMI is built on what we learn here.
 - **The watch does not connect:** [watch-connect skill](../skills/watch-connect/SKILL.md).
 - **The compile hangs:** [ClojureDart and Dart 3.14](../wiki/fixes/clojuredart-dart-3.14-hangs.md).
 
-Seen running on a Galaxy Watch5 Pro, with its first text, "Say Hello to Qimono". No emulators: a change counts when somebody
+![The Iron Pair on a Galaxy Watch5 Pro: Quantum pair, 100%, opposite, up.](../assets/compositions/iron-pair-galaxy-watch5-pro.jpg)
+
+Seen running on a Galaxy Watch5 Pro: its first text, "Say Hello to Qimono", on 2026-12-23, and
+the Iron Pair on 2026-12-29. No emulators: a change counts when somebody
 reads it on a watch.
