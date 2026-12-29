@@ -1,0 +1,87 @@
+host,status,group,signature,detail,tested_at,mode,handshake_ms,cert_check
+qimono.online,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,194,valid
+qimono.vip,down,,,timeout,2026-12-17T06:23:45Z,hybrid,,
+github.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:45Z,hybrid,,
+codeberg.org,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,311,valid
+gitlab.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,34,valid
+guix.gnu.org,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,380,valid
+ci.guix.gnu.org,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,366,valid
+kernel.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:45Z,hybrid,,
+pypi.org,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,30,valid
+crates.io,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,15,valid
+registry.npmjs.org,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,28,valid
+deb.debian.org,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,29,valid
+ubuntu.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:45Z,hybrid,,
+brew.sh,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,147,valid
+letsencrypt.org,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,65,valid
+acme-v02.api.letsencrypt.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:45Z,hybrid,,
+kms.us-east-1.amazonaws.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,136,valid
+s3.amazonaws.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,147,valid
+aws.amazon.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,34,valid
+cloudflare.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,54,valid
+azure.microsoft.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,98,valid
+cloud.google.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,45,valid
+quantum.cloud.ibm.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,81,valid
+qiskit.org,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,62,valid
+ionq.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,94,valid
+rigetti.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:45Z,hybrid,,
+mit.edu,classical,,,refused a post-quantum-only offer (ProtocolVersion),2026-12-17T06:23:45Z,hybrid,,
+anthropic.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,52,valid
+openai.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,58,valid
+google.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,35,valid
+youtube.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,102,valid
+wikipedia.org,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,71,valid
+linkedin.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,36,valid
+slack.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,25,valid
+apple.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,29,valid
+microsoft.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,18,valid
+namecheap.com,pq,X25519MLKEM768,ECDSA_NISTP384_SHA384,,2026-12-17T06:23:45Z,hybrid,94,valid
+hostinger.com,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,53,valid
+registry-1.docker.io,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,119,valid
+ghcr.io,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:45Z,hybrid,,
+grafana.com,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,14,valid
+downloads.claude.ai,pq,X25519MLKEM768,RSA_PSS_SHA256,,2026-12-17T06:23:45Z,hybrid,14,valid
+claude.ai,pq,X25519MLKEM768,ECDSA_NISTP256_SHA256,,2026-12-17T06:23:45Z,hybrid,37,valid
+qimono.online,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+qimono.vip,down,,,timeout,2026-12-17T06:23:59Z,pure,,
+github.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+codeberg.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+gitlab.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+guix.gnu.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+ci.guix.gnu.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+kernel.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+pypi.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+crates.io,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+registry.npmjs.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+deb.debian.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+ubuntu.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+brew.sh,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+letsencrypt.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+acme-v02.api.letsencrypt.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+kms.us-east-1.amazonaws.com,down,,,connection reset during handshake,2026-12-17T06:23:59Z,pure,,
+s3.amazonaws.com,down,,,connection reset during handshake,2026-12-17T06:23:59Z,pure,,
+aws.amazon.com,down,,,timeout,2026-12-17T06:23:59Z,pure,,
+cloudflare.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+azure.microsoft.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+cloud.google.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+quantum.cloud.ibm.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+qiskit.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+ionq.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+rigetti.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+mit.edu,classical,,,refused a post-quantum-only offer (ProtocolVersion),2026-12-17T06:23:59Z,pure,,
+anthropic.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+openai.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+google.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+youtube.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+wikipedia.org,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+linkedin.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+slack.com,down,,,timeout,2026-12-17T06:23:59Z,pure,,
+apple.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+microsoft.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+namecheap.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+hostinger.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+registry-1.docker.io,down,,,connection closed during handshake,2026-12-17T06:23:59Z,pure,,
+ghcr.io,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+grafana.com,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+downloads.claude.ai,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
+claude.ai,classical,,,refused a post-quantum-only offer (HandshakeFailure),2026-12-17T06:23:59Z,pure,,
