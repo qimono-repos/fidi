@@ -22,3 +22,4 @@ links from docs/ to wiki/. Added watch-debug-live-reload to the index.
 - 2026-12-28: ARANGXU runs with uv and a committed `uv.lock`; `python-scripts-with-uv` covers projects too.
 - 2026-12-28: nine linked notes on post-quantum cryptography, starting at `post-quantum-map`, asked for by Albert in the review of pull request 49. The Rust docs link to them.
 - 2026-12-29: `pq-memory`: the probe's results are kept in git, with MongoDB as a copy that we can lose. Asked for by Albert.
+- 2026-12-29: the first photo of a Qiskit result on our watch, in `iron-pair` and the journal.
