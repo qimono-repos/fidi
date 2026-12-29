@@ -18,6 +18,16 @@ had to change.
 Albert also photographed the last screen, "Ordinary pair, 48%, opposite, sideways", and I read
 it in the photo. That closes the photo that the previous entry left open.
 
+## Answers to the previous entry
+
+It left questions for the person. Two photos answer two of them:
+
+- **Does the round edge cut any text?** No. The photos show the first and the last result
+  screens. Between them they show every line that the four screens use, and the longest one,
+  "opposite, sideways", has room on both sides. The greeting is not in a photo.
+- **Is it easy to read?** Every word can be read in both photos, one bright and one in the dark.
+  The small gray lines are the weakest part in the dark.
+
 ## Who did what
 
 | Who | Where | Part |
@@ -44,7 +54,7 @@ were the map for this session.
 
 ## Still open
 
-- Does the round edge cut any text? In the photo, nothing is cut on that screen.
+- Does a tap near the edge work?
 - The live reload test.
 - `baza/test/widget_test.dart` is still Flutter's template. It tests a counter that we do not
   have, and the editor marks it as an error.
