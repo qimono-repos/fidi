@@ -26,6 +26,7 @@ Read this first, then open only what you need. How the wiki works: [README](READ
 - [ML-KEM](ml-kem.md): equations with small mistakes
 - [Hybrid key agreement](hybrid-key-agreement.md): two agreements at once, and why it is no fallback
 - [Post-quantum signatures](post-quantum-signatures.md): ML-DSA, and why it is another job
+- [The memory of the probe](pq-memory.md): which host changed, and when. Also how to lose a database and get it back
 - [NIST and its standards](nist-standards.md): who decides, what is final, and the dates
 
 ## Setting up machines
