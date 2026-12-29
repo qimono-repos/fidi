@@ -5,6 +5,10 @@ two qubits, always pointing in opposite ways. It is the first Qiskit result we s
 a watch. The circuit runs on the Qiskit simulator on a computer, and the watch shows
 the result.
 
+![A Galaxy Watch5 Pro on a wrist shows "Quantum pair, 100%, opposite, up", a Qiskit result, in front of its ClojureDart source code.](../assets/compositions/iron-pair-galaxy-watch5-pro.jpg)
+
+*Running on a Galaxy Watch5 Pro, 2026-12-29. Built with Qiskit, ClojureDart and Flutter.*
+
 ## What you see
 
 Open `baza` and tap the text, then tap to go on.
@@ -30,6 +34,7 @@ watch are the numbers of the circuit. The circuits are drawn in the
 
 ## Follow the trail
 
+- [The first time on a wrist](journal/2026-12-29T0036-first-quantum-on-the-wrist.md): how two agents and a person got it there.
 - [Looking sideways](looking-sideways.md): why the two pairs differ in the last column.
 - [One qubit for each iron](one-qubit-per-iron.md): where the idea comes from, FeMoco.
 - [Python with uv](python-scripts-with-uv.md): why one command is enough to run it.

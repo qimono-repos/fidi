@@ -35,6 +35,7 @@ next to it as the record of how it was made.
 | `components/fidi-wordmark.pending.md` | pending, set by hand |
 | `components/nist-logo.pending.md` | pending: NIST's permission. Until then we write the name |
 | `compositions/hybrid-key-agreement.svg` | done (drawn in code), used by `wiki/post-quantum-map.md` |
+| `compositions/iron-pair-galaxy-watch5-pro.jpg` | done (photo by Albert Gruning, 2026-12-29), used by `wiki/iron-pair.md` |
 | `components/qimono-logotype.pending.md` | pending: official file from `qimono-repos/stilo`, never generated; shared with ZUMI |
 
 Palette: `qimono-repos/stilo`, `skills/qimono-palette`.
