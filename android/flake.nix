@@ -65,6 +65,9 @@
               pkgs.flutter
               jdk
               (pkgs.clojure.override { inherit jdk; })
+              # Runs skills/watch-connect/scripts/watch.clj, which diagnoses
+              # the watch connection from inside this shell.
+              pkgs.babashka
               androidSdk
             ];
 
