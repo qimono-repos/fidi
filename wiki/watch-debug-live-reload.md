@@ -98,6 +98,11 @@ clojure -M:cljd flutter -d <watch-ip>:<connect-port>
 That is the same watcher as [bootstrap-clojuredart.md](bootstrap-clojuredart.md).
 Use it when you want the next edit to reload by itself.
 
+Run with no terminal (an agent in the background), it prints a
+`NullPointerException` from `cljd.build` (`build.clj:712`). Only the thread
+that passes the keyboard to Flutter dies; the app still installs and runs
+([2026-12-28](journal/2026-12-28T2343-iron-pair-on-the-watch.md)).
+
 ### The file to change
 
 Edit the string in `baza/src/qimono/baza.cljd`:
