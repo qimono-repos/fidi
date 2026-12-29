@@ -8,6 +8,8 @@ Part A of [wiki/proposals/rust-sim-core.md](../../wiki/proposals/rust-sim-core.m
 It builds the Qimono (TM) post-quantum whitelist and will replace the OpenSSL
 subprocess in `scripts/pq-probe.scm` after one weekly cross-check in CI.
 
+New to the words? Start at [the post-quantum map](../../wiki/post-quantum-map.md).
+
 ## What it does
 
 For each host it opens a TLS 1.3 connection whose ClientHello offers exactly

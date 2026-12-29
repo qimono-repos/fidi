@@ -16,6 +16,11 @@
 //! - `down`: no TCP connection, a timeout, or a broken handshake. Not a
 //!   verdict about the server.
 //!
+//! New to this? [The post-quantum map][map] explains the words, from public keys
+//! to ML-KEM, and the rule behind each verdict.
+//!
+//! [map]: https://github.com/qimono-repos/fidi/blob/trunk/wiki/post-quantum-map.md
+//!
 //! # How a verdict is reached
 //!
 //! ```text
@@ -61,11 +66,22 @@ use rustls::{
 };
 
 /// Which post-quantum offer the client makes.
+///
+/// Both are safe against a quantum computer. Why there are two, and why an
+/// offer never includes the old way alone: [hybrid key agreement][hybrid].
+///
+/// [hybrid]: https://github.com/qimono-repos/fidi/blob/trunk/wiki/hybrid-key-agreement.md
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
-    /// Offer only `X25519MLKEM768` (RFC 10024): ML-KEM-768 combined with X25519.
+    /// The new way and the old way together: an attacker must break both.
+    ///
+    /// TLS calls it `X25519MLKEM768`.
     Hybrid,
-    /// Offer only `MLKEM768`: no classical component at all.
+    /// The new way alone: [ML-KEM][mlkem], with no classical part.
+    ///
+    /// TLS calls it `MLKEM768`.
+    ///
+    /// [mlkem]: https://github.com/qimono-repos/fidi/blob/trunk/wiki/ml-kem.md
     Pure,
 }
 
@@ -154,7 +170,10 @@ pub struct ProbeResult {
     pub status: Status,
     /// Negotiated key exchange group, empty unless `Pq`.
     pub group: String,
-    /// TLS 1.3 CertificateVerify scheme (authentication), empty unless known.
+    /// How the server proved who it is, empty unless known. Reported and not
+    /// judged: [signatures are another question][sig].
+    ///
+    /// [sig]: https://github.com/qimono-repos/fidi/blob/trunk/wiki/post-quantum-signatures.md
     pub signature: String,
     /// Why the host did not pass, in words. Empty when it passed.
     pub detail: String,

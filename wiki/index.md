@@ -16,6 +16,18 @@ Read this first, then open only what you need. How the wiki works: [README](READ
 - [Licensing](licensing.md)
 - [How to package a post-quantum `sq` for the FIDI channel](howto-package-sequoia-sq-pqc.md)
 
+## Post-quantum cryptography, explained
+
+- [The post-quantum map](post-quantum-map.md): start here, from the code to the rule
+- [Public and private keys](public-and-private-keys.md): symmetric, asymmetric, and Diffie-Hellman with small numbers
+- [RSA](rsa.md): easy to multiply, hard to split
+- [Elliptic curves](elliptic-curves.md): and what 25519 means
+- [Shor's algorithm](shors-algorithm.md): what a quantum computer breaks, and what it does not
+- [ML-KEM](ml-kem.md): equations with small mistakes
+- [Hybrid key agreement](hybrid-key-agreement.md): two agreements at once, and why it is no fallback
+- [Post-quantum signatures](post-quantum-signatures.md): ML-DSA, and why it is another job
+- [NIST and its standards](nist-standards.md): who decides, what is final, and the dates
+
 ## Setting up machines
 
 - [Bootstrap a ClojureDart app on a Wear OS watch, from zero](bootstrap-clojuredart.md)
