@@ -1,6 +1,6 @@
 # QA — fleet bootstrap, macOS (Homebrew → darwin pack)
 
-Scope: `curl -fsSL https://qimono.online/install | sh | bash fleet/brew.sh` path.
+Scope: `curl -fsSL https://raw.githubusercontent.com/qimono-repos/fidi/trunk/dotfiles/fleet/install | bash`, which runs `fleet/brew.sh`.
 Human + AI checklists. The darwin pack (stow, Apple Container, Podman, dev
 machine, Guix-in-container) owns the deeper checks in `darwin/QA/`; this file
 covers the fleet-level macOS run.

@@ -1,118 +1,139 @@
 #!/usr/bin/env bash
-# Qimono fleet bootstrap — bash entrypoint (curl | sh).
+# Qimono (TM) fleet bootstrap: one line, Linux and macOS. Pipe to bash, not sh:
 #
-#   curl -fsSL https://qimono.online/install | sh
-#   # (raw, pre-DNS):  curl -fsSL https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install | sh
+#   curl -fsSL https://raw.githubusercontent.com/qimono-repos/fidi/trunk/dotfiles/fleet/install | bash
 #
-# Only Linux/macOS use this path. Windows uses fleet/install.ps1 (irm | iex).
-# This script is deliberately THIN: it detects the OS and dispatches to a
-# per-OS bootstrap in the same fleet/ directory, which are downloaded as a
-# tarball so the whole fleet/ kit lands on-disk for inspection/rerun.
+# Windows uses fleet/install.ps1 instead.
 #
-# Steps (handled downstream):
-#   Linux/Ubuntu -> fleet/guix.sh   (apt prereqs -> clone -> Guix-first -> pack bootstrap)
-#   macOS        -> fleet/brew.sh   (Xcode CLT -> Homebrew -> brew bundle -> clone -> darwin pack:
-#                                    macOS 26 Tahoe gate -> stow shell -> Apple Container +
-#                                    Podman -> dev machine -> Guix-in-container generators)
+# This script is deliberately thin. It downloads the kit files listed in
+# kit_pins, checks the SHA-256 of each one, and only then runs the one for this
+# system:
+#   Linux -> guix.sh    macOS -> brew.sh (reads Brewfile)
 #
-# Idempotent: safe to re-run anywhere. Never fetches a binary you cannot read.
+# Changed a kit file? Update its line in kit_pins in the same commit.
+# tests/test-fleet-install.sh fails until you do.
+#
+# What this does NOT prove: the pins protect the kit, but nothing here protects
+# this script itself. That needs the ML-DSA signature of QIM-58. What guix.sh
+# and brew.sh download afterwards is their own responsibility.
 
-set -euo pipefail
-
-# ---- config ----------------------------------------------------------------
-REPO="qimono-repos/dotfiles"
-BRANCH="trunk"
-BASE_URL="https://raw.githubusercontent.com/${REPO}/${BRANCH}/fleet"
-TARBALL_URL="https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz"
-KIT_DIR="${HOME}/.qimono/fleet"
-DRY_RUN=0
-
-# ---- status helpers (mirrors llm/install-ollama-stack.sh) -----------------
-ok()   { printf '  %-40s OK    %s\n' "$1" "$2"; }
-bad()  { printf '  %-40s MISS  %s\n' "$1" "$2"; }
-warn() { printf '  %-40s WAIT  %s\n' "$1" "$2"; }
-plan() { printf '  %-40s PLAN  %s\n' "$1" "$2"; }
-
-usage() {
-  cat <<'EOF'
-Qimono fleet bootstrap (bash entrypoint)
-
-Usage:
-  curl -fsSL https://qimono.online/install | sh
-  curl -fsSL .../fleet/install | sh -- --dry-run
-
-Options (pass after `| sh --`):
-  --dry-run   Probe only; download the kit but change nothing.
-  --help      Show this help.
-EOF
-  exit 0
-}
-
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --dry-run) DRY_RUN=1; shift ;;
-    -h|--help) usage ;;
-    *) echo "unknown arg: $1 (see --help)" >&2; exit 2 ;;
-  esac
-done
-
-echo "=== qimono fleet bootstrap — $(date '+%Y-%m-%d %H:%M') ==="
-echo
-
-# ---- require the base tools this script itself needs ----------------------
-MISSING=()
-: "${curl:=}" && command -v curl >/dev/null 2>&1 || MISSING+=(curl)
-: "${tar:=}"  && command -v tar  >/dev/null 2>&1 || MISSING+=(tar)
-: "${uname:=}"&& command -v uname>/dev/null 2>&1 || MISSING+=(uname)
-if (( ${#MISSING[@]} )); then
-  echo "error: this bootstrap needs: ${MISSING[*]}. On Debian/Ubuntu:" >&2
-  echo "  sudo apt update && sudo apt install -y curl tar" >&2
+# Must stay above any bash-only syntax: dash (sh on Debian and Ubuntu) reads
+# line by line, so it gets this message instead of a riddle about pipefail.
+if [ -z "${BASH_VERSION:-}" ]; then
+  echo "error: this script needs bash. Use: curl -fsSL <url> | bash" >&2
   exit 2
 fi
 
-# ---- download the fleet kit (whole tree) to $HOME/.qimono/fleet -----------
-echo "--- fetching fleet kit -------------------------------------------------"
-mkdir -p "${KIT_DIR}"
-KIT_TMP="$(mktemp -d)"
-if ! curl -fsSL "$TARBALL_URL" -o "${KIT_TMP}/dotfiles.tar.gz"; then
-  bad "download kit" "$TARBALL_URL"
-  exit 1
-fi
-tar -xzf "${KIT_TMP}/dotfiles.tar.gz" -C "${KIT_TMP}"
-PKG_DIR="$(find "${KIT_TMP}" -maxdepth 1 -type d -name 'dotfiles-*' | head -1)"
-if [[ -z "$PKG_DIR" || ! -d "${PKG_DIR}/fleet" ]]; then
-  bad "fleet dir" "not present in downloaded kit"
-  exit 1
-fi
-cp -f "${PKG_DIR}/fleet"/* "${KIT_DIR}/" 2>/dev/null || true
-chmod +x "${KIT_DIR}/install" "${KIT_DIR}/guix.sh" "${KIT_DIR}/brew.sh" 2>/dev/null || true
-rm -rf "${KIT_TMP}"
-ok "fleet kit" "fetched to ${KIT_DIR}"
+set -euo pipefail
 
-# ---- dispatch by OS ---------------------------------------------------------
-OS="$(uname -s)"
-case "$OS" in
-  Linux*)
-    ok "platform" "Linux ($(uname -m))"
-    if (( DRY_RUN )); then
-      plan "run" "bash ${KIT_DIR}/guix.sh"
-    else
-      bash "${KIT_DIR}/guix.sh"
-    fi
-    ;;
-  Darwin*)
-    ok "platform" "macOS ($(uname -m))"
-    if (( DRY_RUN )); then
-      plan "run" "bash ${KIT_DIR}/brew.sh"
-    else
-      bash "${KIT_DIR}/brew.sh"
-    fi
-    ;;
-  *)
-    bad "platform" "$OS — use fleet/install.ps1 on Windows"
-    exit 2
-    ;;
-esac
+# Overridable for tests and mirrors. Safe: the pins below still decide.
+BASE_URL="${QIMONO_FLEET_BASE_URL:-https://raw.githubusercontent.com/qimono-repos/fidi/trunk/dotfiles/fleet}"
+KIT_DIR="${HOME}/.qimono/fleet"
+KIT_TMP=""
 
-echo
-echo "=== done. Reopen your shell (or: source ~/.zshrc) and continue from the dotfiles repo. ==="
+# sha256  file
+kit_pins() {
+  cat <<'PINS'
+9b1b181bda23b1412a45850726448c3a52bdd0586e59bb441836b31351c5c10e  guix.sh
+21dc1923a77d4fd351681950c0d6a1983fc6f31a6973732d804e78deecce8a01  brew.sh
+fefa9bdaad47098a609bee0f03ef06ddad19ffdc8ade9ce7f923e88ede00b1c2  Brewfile
+PINS
+}
+
+ok()   { printf '  %-40s OK    %s\n' "$1" "$2"; }
+bad()  { printf '  %-40s FAIL  %s\n' "$1" "$2" >&2; }
+plan() { printf '  %-40s PLAN  %s\n' "$1" "$2"; }
+
+usage() {
+  cat <<'USAGE'
+Qimono (TM) fleet bootstrap (Linux and macOS)
+
+Usage:
+  curl -fsSL <url> | bash
+  curl -fsSL <url> | bash -s -- --dry-run
+
+Options:
+  --dry-run   Download and check the kit, print the plan, run nothing.
+  --help      Show this help.
+USAGE
+}
+
+cleanup() { if [ -n "$KIT_TMP" ]; then rm -rf "$KIT_TMP"; fi; }
+
+# Linux ships sha256sum, macOS ships shasum. Neither: stop, never skip.
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | cut -d' ' -f1
+  elif command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$1" | cut -d' ' -f1
+  else
+    echo "error: no sha256sum or shasum, so nothing can be checked." >&2
+    return 1
+  fi
+}
+
+fetch_kit() {
+  local want file got
+  KIT_TMP="$(mktemp -d)"
+  trap cleanup EXIT
+  # Check every file before installing any: no half-checked kit on disk.
+  while read -r want file; do
+    if ! curl -fsSL "${BASE_URL}/${file}" -o "${KIT_TMP}/${file}"; then
+      bad "$file" "download failed: ${BASE_URL}/${file}"
+      return 1
+    fi
+    got="$(sha256_of "${KIT_TMP}/${file}")"
+    if [ "$got" != "$want" ]; then
+      bad "$file" "SHA-256 mismatch, nothing was run"
+      printf '    expected %s\n    got      %s\n' "$want" "$got" >&2
+      echo "    If the kit was updated minutes ago, fetch this script again." >&2
+      return 1
+    fi
+    ok "$file" "sha256 ${got:0:12}..."
+  done < <(kit_pins)
+  mkdir -p "$KIT_DIR"
+  while read -r want file; do
+    cp -f "${KIT_TMP}/${file}" "${KIT_DIR}/${file}"
+  done < <(kit_pins)
+  chmod +x "${KIT_DIR}/guix.sh" "${KIT_DIR}/brew.sh"
+  ok "fleet kit" "checked, in ${KIT_DIR}"
+}
+
+# Everything runs from here, and main is called on the last line, so a
+# download cut in half defines some functions and runs nothing. The braces
+# there matter: a bare `main "$@"` cut after "main" would run without --dry-run.
+main() {
+  local dry_run=0 script
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --) ;;
+      --dry-run) dry_run=1 ;;
+      -h|--help) usage; return 0 ;;
+      *) echo "unknown option: $1 (see --help)" >&2; return 2 ;;
+    esac
+    shift
+  done
+
+  case "$(uname -s)" in
+    Linux*)  script="guix.sh" ;;
+    Darwin*) script="brew.sh" ;;
+    *) bad "platform" "$(uname -s): use fleet/install.ps1 on Windows"; return 2 ;;
+  esac
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "error: curl is missing. On Debian or Ubuntu: sudo apt install curl" >&2
+    return 2
+  fi
+
+  echo "=== Qimono (TM) fleet bootstrap, $(date '+%Y-%m-%d %H:%M') ==="
+  ok "platform" "$(uname -s) ($(uname -m))"
+  fetch_kit
+
+  if [ "$dry_run" -eq 1 ]; then
+    plan "run" "bash ${KIT_DIR}/${script}"
+    return 0
+  fi
+  bash "${KIT_DIR}/${script}"
+  echo "=== done. Open a new shell and continue from the dotfiles repository. ==="
+}
+
+{ main "$@"; }

@@ -1,17 +1,17 @@
 # QA — fleet bootstrap, Linux / Ubuntu (Guix-first)
 
-Scope: `curl -fsSL https://qimono.online/install | sh` on a fresh Ubuntu box.
+Scope: `curl -fsSL https://raw.githubusercontent.com/qimono-repos/fidi/trunk/dotfiles/fleet/install | bash` on a fresh Ubuntu box.
 Human + AI checklists (`- [ ]` / `- [x]`).
 
 ## Pre-flight (fresh box)
 
 - [ ] Machine has `curl` + `tar` (or the script's apt step installs them)
 - [ ] User has `sudo` and can type a password
-- [ ] DNS: `https://qimono.online/install` resolves (or use raw URL)
+- [ ] The URL answers 200 (`https://qimono.online/install` only after `publish-installer.sh`)
 
 ## Linux run
 
-- [ ] Entrypoint downloads the fleet kit to `~/.qimono/fleet`
+- [ ] Entrypoint prints three sha256 OK lines, then puts the kit in `~/.qimono/fleet`
 - [ ] `guix.sh` apt-installs `curl git zsh tar` (only missing ones)
 - [ ] Repo cloned to `~/source/repos/qimono-repos/dotfiles` (HTTPS, no auth)
 - [ ] Pack detected correctly (ARM64/AMD64/hp-pro/mini-pc/ubuntu)

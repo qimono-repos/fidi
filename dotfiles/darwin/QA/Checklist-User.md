@@ -6,7 +6,7 @@ Human-owned steps (macOS update, admin sudo, GUI dialogs). Print + pen or edit i
 
 - [ ] **Both Macs updated to macOS 26 (Tahoe)** — Software Update; verify `sw_vers`
 - [ ] User is an Administrator on both
-- [ ] `curl -fsSL https://qimono.online/install | sh` (or raw fleet URL) ran
+- [ ] `curl -fsSL https://raw.githubusercontent.com/qimono-repos/fidi/trunk/dotfiles/fleet/install | bash` ran
 - [ ] `container system start` kernel-install prompt accepted (one-time)
 - [ ] Rosetta 2 installed (System Settings → Software Update → install) — needed to BUILD images
 - [ ] `container machine run -n qi-dev -- bash` entered the machine with a prompt

@@ -1,4 +1,4 @@
-# qimono fleet bootstrap — `curl -fsSL https://qimono.online/install | sh`
+# Qimono (TM) fleet bootstrap: one line, one machine
 
 One URL to take a **brand-new machine** from nothing to a working Qimono dev box,
 no package manager or git setup required (the "chicken-and-egg" solver).
@@ -7,18 +7,26 @@ no package manager or git setup required (the "chicken-and-egg" solver).
 
 | Platform | Command | Dispatches to |
 |----------|---------|---------------|
-| Linux (Ubuntu) | `curl -fsSL https://qimono.online/install \| sh` | `fleet/guix.sh` |
-| macOS | `curl -fsSL https://qimono.online/install \| sh` | `fleet/brew.sh` |
+| Linux (Ubuntu) | `curl -fsSL https://raw.githubusercontent.com/qimono-repos/fidi/trunk/dotfiles/fleet/install \| bash` | `fleet/guix.sh` |
+| macOS | `curl -fsSL https://raw.githubusercontent.com/qimono-repos/fidi/trunk/dotfiles/fleet/install \| bash` | `fleet/brew.sh` |
 | Windows (no WSL) | `irm https://qimono.online/install.ps1 \| iex` | `fleet/winget.ps1` |
 
-**Raw URLs before DNS is wired** (same files, served by GitHub):
+Pipe to `bash`, never `sh`: on Ubuntu `sh` is dash, and the script refuses it.
+To look before you leap, add `-s -- --dry-run` after `bash`.
 
-  https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install
-  https://raw.githubusercontent.com/qimono-repos/dotfiles/trunk/fleet/install.ps1
+`https://qimono.online/install` answered 404 on 2026-12-28. It works once
+`vps-ubuntu/scripts/publish-installer.sh` has run on the VPS, and then only for
+clients with post-quantum TLS (P3). Which address becomes the public one is
+Albert's decision in [QIM-72](https://linear.app/qimono-workspace/issue/QIM-72).
 
-The bash entrypoint self-fetches the whole `fleet/` kit (via the repo tarball) to
-`~/.qimono/fleet` and runs the per-OS bootstrap — so the kit is on-disk for
-inspection and reruns.
+`install` downloads `guix.sh`, `brew.sh` and `Brewfile` to `~/.qimono/fleet`,
+checks the SHA-256 of each against the pins inside it, and runs the one for this
+system. A mismatch stops everything. **Changed one of those files? Update its
+pin in `install` in the same commit**; `tests/test-fleet-install.sh` checks.
+
+The pins cover the kit only. Not covered yet: `install` itself (needs the ML-DSA
+signature of [QIM-58](https://linear.app/qimono-workspace/issue/QIM-58)),
+`install.ps1`, and what `guix.sh` and `brew.sh` download later.
 
 ## Why it solves the chicken-and-egg
 
@@ -56,7 +64,7 @@ Because the repo is **public**, no SSH key / token is needed to fetch it. The
 
 | File | Role |
 |------|------|
-| `install` | bash `curl\|sh` entrypoint (Linux + macOS dispatch) |
+| `install` | bash entrypoint, checks the kit (Linux + macOS dispatch) |
 | `install.ps1` | PowerShell `irm\|iex` entrypoint (Windows) |
 | `guix.sh` | Linux/Ubuntu: apt prereqs → clone → Guix-first → pack bootstrap |
 | `brew.sh` | macOS: Xcode CLT → Homebrew → `brew bundle` → clone → darwin pack |
@@ -72,7 +80,10 @@ Because the repo is **public**, no SSH key / token is needed to fetch it. The
 
 ```bash
 # Dry-run the bash entrypoint without touching the system:
-bash fleet/install -- --dry-run     # fetches kit to ~/.qimono/fleet, prints plan
+bash fleet/install --dry-run        # fetches and checks the kit, prints the plan
+
+# Offline tests, from the monorepo root (pins, tampering, dash, cut downloads):
+bash tests/test-fleet-install.sh
 
 # Syntax checks
 bash -n fleet/install fleet/guix.sh fleet/brew.sh
@@ -80,33 +91,17 @@ bash -n fleet/install fleet/guix.sh fleet/brew.sh
 #   pwsh -Command " [System.Management.Automation.Language.Parser]::ParseFile('fleet/install.ps1',[ref]$null,[ref]$null)"
 ```
 
-## DNS/redirect setup (registrar side — you apply this, I can't touch it)
+## Serving it from qimono.online
 
-For `qimono.online/install` and `qimono.online/install.ps1` to work, add a
-redirect from the apex (or `www`) to GitHub. Two options:
+DNS points at the VPS, where nginx serves `/var/www/qimono.online` over
+post-quantum TLS only. On the VPS, from an up-to-date clone:
 
-**Option A — GitHub Pages (recommended):** point `qimono.online` at Pages.
-```text
-qimono.online.  CNAME  qimono-repos.github.io
-```
-Then create a `gh-pages` branch (or Pages from `trunk`) whose root has `install`
-and `install.ps1` — or put GitHub Pages behind the repo with a
-`_redirects`/301 to `raw.githubusercontent.com`. Apex CNAME requires your
-registrar to support **CNAME flattening / ALIAS** (most do; otherwise use `www`).
-
-**Option B — raw redirect:** some registrars let you URL-forward
-`qimono.online/install` → the raw GitHub URL above. Simpler, but depends on the
-registrar's forwarder (often a 302 frame/page).
-
-**Caveat:** `raw.githubusercontent.com` serves `Content-Type: text/plain`, so a
-bare `curl | sh` works, but a browser hitting `/install` will show text unless
-you wrap it in Pages (which lets you set the right headers) — hence Option A is
-cleanest for a "branded" installer.
-
-After wiring DNS, verify:
 ```bash
-curl -fsSL https://qimono.online/install | head -5   # should show the script
+sudo bash vps-ubuntu/scripts/publish-installer.sh
 ```
+
+It copies `install`, fetches it back through the public URL and compares hashes.
+Run it again after every change: the copy does not follow git.
 
 ## SSH clients
 
