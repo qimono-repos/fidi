@@ -1,0 +1,81 @@
+# The memory of the post-quantum probe (wiki/pq-memory.md).
+#
+# drill: tests, and a real MongoDB that is loaded, deleted and restored.
+# keep:  saves one CSV file for each day in lab/pq-memory/history/, before
+#        GitHub deletes the artifacts of the ci workflow (after 90 days).
+#        It is the only job here that can write, and it never runs for a
+#        pull request.
+name: pq-memory
+
+on:
+  pull_request:
+    paths: ["lab/pq-memory/**", "tests/test-pq-memory.clj", ".github/workflows/pq-memory.yml"]
+  push:
+    branches: [trunk]
+    paths: ["lab/pq-memory/memory.clj", "tests/test-pq-memory.clj", ".github/workflows/pq-memory.yml"]
+  workflow_run: # after the weekly probe, however late GitHub starts it
+    workflows: [ci]
+    types: [completed]
+    branches: [trunk]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drill:
+    name: Lose the database, get it back
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - &babashka
+        name: Install Babashka, hash pinned
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/bb.tgz" https://github.com/babashka/babashka/releases/download/v1.12.215/babashka-1.12.215-linux-amd64-static.tar.gz
+          echo "b1b975a54bff97d2ec1b0d712b34368d6add00bf5d3ca56fb2fa5f8f88526d45  $RUNNER_TEMP/bb.tgz" | sha256sum -c
+          sudo tar -xzf "$RUNNER_TEMP/bb.tgz" -C /usr/local/bin bb
+      - name: Start MongoDB
+        run: bb lab/pq-memory/memory.clj up
+      - name: Tests
+        run: bb tests/test-pq-memory.clj --mongo
+      - name: Collect the real results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bb lab/pq-memory/memory.clj collect
+      - name: Drill with the real results
+        run: |
+          bb lab/pq-memory/memory.clj drill
+          bb lab/pq-memory/memory.clj changes | tee changes.txt
+          { echo "## Which hosts changed"; echo '```'; cat changes.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  keep:
+    name: Keep the history in git
+    needs: drill
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/trunk'
+    runs-on: ubuntu-latest
+    concurrency: pq-memory-keep
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: trunk
+      - *babashka
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bb lab/pq-memory/memory.clj collect
+      - name: Commit the new days
+        run: |
+          git add lab/pq-memory/history
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(pq-memory): keep the probe results"
+          git pull --rebase origin trunk
+          git push origin HEAD:trunk

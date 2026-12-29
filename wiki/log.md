@@ -21,3 +21,4 @@ links from docs/ to wiki/. Added watch-debug-live-reload to the index.
 - 2026-12-28: the Iron Pair README became linked notes: `iron-pair`, `looking-sideways`, `one-qubit-per-iron`, `python-scripts-with-uv`.
 - 2026-12-28: ARANGXU runs with uv and a committed `uv.lock`; `python-scripts-with-uv` covers projects too.
 - 2026-12-28: nine linked notes on post-quantum cryptography, starting at `post-quantum-map`, asked for by Albert in the review of pull request 49. The Rust docs link to them.
+- 2026-12-29: `pq-memory`: the probe's results are kept in git, with MongoDB as a copy that we can lose. Asked for by Albert.
